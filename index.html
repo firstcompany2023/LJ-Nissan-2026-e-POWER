@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>NISSAN</title>
+    <meta name="description" content="NISSAN" />
+    <link rel="icon" href="./assets/img/favicon/favicon.ico" sizes="any" />
+    <link
+      rel="shortcut icon"
+      href="./assets/img/favicon/favicon.ico"
+      type="image/x-icon"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="NISSAN" />
+    <meta property="og:description" content="NISSAN" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image" content="./assets/img/favicon/fb.jpg" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="apple-touch-icon" href="./assets/img/icon/logo.svg" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="stylesheet" href="./assets/css/main.css" />
+    <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css" />
+    <script src="./assets/js/tailwindcss.js"></script>
+    <script src="./assets/js/swiper-bundle.min.js"></script>
+    <!-- <version>202612040000000000</version> -->
+  </head>
+
+  <body>
+    <style></style>
+
+    <section id="section-banner"></section>
+    <section id="section-tvc">
+      <h1>NISSAN 獨家電驅科技</h1>
+      <div class="star" aria-hidden="true"><i></i></div>
+
+      <div class="swiper" id="sw">
+        <div class="swiper-wrapper" id="wrap"></div>
+      </div>
+
+      <nav class="nav" id="nav" aria-label="電驅科技">
+        <span class="dot" id="dot"></span>
+        <button type="button">e-4ORCE</button
+        ><button type="button">e-POWER</button
+        ><button type="button">e-Pedal</button>
+      </nav>
+    </section>
+    <section id="section-epower"></section>
+    <section id="section-5in1"></section>
+    <section id="section-car"></section>
+    <section id="section-question"></section>
+
+    <script>
+      (function () {
+        // 影片來源：填入 mp4 網址即可自動播放（靜音、循環）；留空則顯示示意動畫
+        var data = [
+          {
+            en: "e-4ORCE",
+            zh: "電子四驅穩定系統",
+            cap: "e-4ORCE",
+            video: "",
+            h: "高頻動態調控，過彎更穩、乘坐更舒適",
+            p: "透過前後電動馬達每秒 1 萬次的扭矩即時微調輸出，精準掌握四輪抓地力，不論彎道或濕滑路況，都能有效降低車身晃動與俯仰，守護全家人的平穩舒適。",
+          },
+          {
+            en: "e-POWER",
+            zh: "動力系統",
+            cap: "e-POWER evolves to the third generation.",
+            video: "",
+            h: "電力自造 100% 純電驅動，無須充電的電馭快感",
+            p: "搭載獨家先進 e-POWER 智能發電系統，全程由電動馬達100%驅動車輪。旅程中無須尋覓充電樁，結合高扭力輸出與高效發電，讓您輕鬆享有純電休旅的寧靜、平順與即時加速反應。",
+          },
+          {
+            en: "e-Pedal",
+            zh: "油門煞車整合控制系統",
+            cap: "實現精準順暢的油門控制",
+            video: "",
+            h: "單一踏板輕鬆駕馭，減速加氣、智慧省力",
+            p: "透過油門踏板的操作即可進行加速、減速或停車，踩油門減速時還能發電回收電力，大幅減少腳部切換的操作與疲勞感，讓城市通勤更加自然輕鬆。",
+          },
+        ];
+        var N = data.length,
+          wrap = document.getElementById("wrap");
+        // 渲染兩輪（共 6 張），讓 loop 兩側永遠有完整內容
+        for (var r = 0; r < 4; r++)
+          data.forEach(function (d, i) {
+            var m = d.video
+              ? '<video src="' +
+                d.video +
+                '" autoplay muted loop playsinline></video>'
+              : '<div class="car"></div><em>' + d.cap + "</em>";
+            var el = document.createElement("div");
+            el.className = "swiper-slide";
+            el.dataset.i = i;
+            el.innerHTML =
+              '<div class="tab"><b>' +
+              d.en +
+              "</b><span>" +
+              d.zh +
+              '</span></div><div class="card"><div class="video" data-t="' +
+              i +
+              '">' +
+              m +
+              "</div><h2>" +
+              d.h +
+              "</h2><p>" +
+              d.p +
+              "</p></div>";
+            wrap.appendChild(el);
+          });
+        var btns = [].slice.call(document.querySelectorAll("#nav button")),
+          dot = document.getElementById("dot");
+        function cur(s) {
+          return +s.slides[s.activeIndex].dataset.i;
+        }
+        function sync(s) {
+          var i = cur(s);
+          btns.forEach(function (b, k) {
+            b.classList.toggle("on", k === i);
+          });
+          var r = btns[i].getBoundingClientRect(),
+            n = document.getElementById("nav").getBoundingClientRect();
+          dot.style.left = r.left + r.width / 2 - n.left + "px";
+        }
+        var sw = new Swiper("#sw", {
+          effect: "coverflow",
+          loop: true,
+          loopAdditionalSlides: 3,
+          grabCursor: true,
+          centeredSlides: true,
+          slidesPerView: "auto",
+          initialSlide: 1,
+          speed: 650,
+          slideToClickedSlide: true,
+          keyboard: { enabled: true },
+          coverflowEffect: {
+            rotate: -20,
+            stretch: 0,
+            depth: 80,
+            modifier: 1,
+            scale: 0.85,
+            slideShadows: false,
+          },
+          on: { init: sync, slideChange: sync },
+        });
+        // 點按鈕：以目前位置為基準，往最短方向相對移動，不跨越 loop 邊界，避免跳頁
+        btns.forEach(function (b, i) {
+          b.addEventListener("click", function () {
+            if (sw.animating) return;
+            var delta = (i - cur(sw) + N) % N;
+            if (delta === 0) return;
+            var off = delta <= N / 2 ? delta : delta - N;
+            sw.slideTo(sw.activeIndex + off, 650);
+          });
+        });
+        window.addEventListener("resize", function () {
+          sync(sw);
+        });
+      })();
+    </script>
+  </body>
+</html>
