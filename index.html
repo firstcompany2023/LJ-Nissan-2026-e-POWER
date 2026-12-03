@@ -32,10 +32,103 @@
   </head>
 
   <body>
-    <style></style>
 
-    <section id="section-banner"></section>
-    <section id="section-tvc">
+
+    <style>
+        /* ==========================================================================
+           1. 基礎與通用樣式 (Base & Utilities)
+           ========================================================================== */
+        html {
+            scroll-behavior: smooth;
+            background-color: black;
+        }
+
+        html, body {
+            width: 100%;
+            height: auto !important;
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+            position: relative;
+        }
+
+        #web-header {
+            display: flex;
+            transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+        }
+
+        .mobile-menu-link {
+            cursor: pointer;
+        }
+
+        .svg-mask {
+            display: inline-block;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-position: center;
+            -webkit-mask-size: contain;
+            mask-size: contain;
+        }
+
+        /* specific sizes for the two logos */
+        .svg-mask--logo {
+            width: 96px;
+            height: 96px;
+            background-color: #FFF;
+            -webkit-mask-image: url('./assets/img/icon/logo_circle_light.svg');
+            mask-image: url('./assets/img/icon/logo_circle_light.svg');
+        }
+
+        .svg-mask--logo-text {
+            width: 120px;
+            height: 15px;
+            background-color: #FFF;
+            -webkit-mask-image: url('./assets/img/icon/logo_text_light.svg');
+            mask-image: url('./assets/img/icon/logo_text_light.svg');
+        }
+
+    </style>
+
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full z-[100] bg-transparent transition-all duration-300">
+        <div id="web-header" class="absolute w-full mx-auto flex flex-row items-center justify-between px-12 py-6 gap-x-0">
+            <div id="web-logo" class="block">
+                <a href="#" class="w-[96px] block transition-transform duration-300 hover:scale-105" aria-label="NISSAN LOGO">
+                    <span class="svg-mask svg-mask--logo" role="img" aria-label="NISSAN LOGO"></span>
+                </a>
+            </div>
+            <nav id="web-menu" class="flex items-center gap-x-4 md:order-2">
+                <a href="#" class="px-[2.5rem] py-2 text-base font-normal text-white bg-[#2F1F1526] hover:bg-[#2F1F1580] border border-white rounded-full transition-all duration-300 brightness-125 text-center shadow-[0px_0px_20px_0px_#FFFFFF]">KICKS <span class="block text-xs">MOMIJI</span></a>
+                <a href="#" class="px-[2.5rem] py-2 text-base font-normal text-white bg-[#2F1F1526] hover:bg-[#2F1F1580] border border-white rounded-full transition-all duration-300 brightness-125 text-center shadow-[0px_0px_20px_0px_#FFFFFF]">SENTRA <span class="block text-xs">MOMIJI</span></a>
+                <a href="#" class="px-[2.5rem] py-2 text-base font-normal text-white bg-[#2F1F1526] hover:bg-[#2F1F1580] border border-white rounded-full transition-all duration-300 brightness-125 text-center shadow-[0px_0px_20px_0px_#FFFFFF]">MOMIJI <span class="block text-xs">遇見燦爛</span></a>
+            </nav>
+        </div>
+        <div id="mobile-header" class="absolute mx-auto inline-flex flex-row items-center justify-start px-6 py-6 gap-x-4">
+            <button id="mobile-menu" type="button" class="flex items-center justify-center w-10 h-10 rounded-full border border-white/50 bg-black/80 transition-all duration-300 focus:outline-none" aria-label="Toggle Menu">
+                <img src="./assets/img/icon/menu-burger.svg" class="w-4 h-4 brightness-0 invert" alt="menu icon">
+            </button>
+            <div id="mobile-logo" class="block transition-transform duration-300 hover:scale-105">
+                <a href="#" class="w-[120px] block transition-transform duration-300 hover:scale-105" aria-label="NISSAN LOGO">
+                    <span class="svg-mask svg-mask--logo-text" role="img" aria-label="NISSAN LOGO"></span>
+                </a>
+            </div>
+            <div id="mobile-dropdown-menu" class="hidden absolute top-full left-6 bg-[#0A0A0A]/85 z-[150] px-6 py-8">
+                <nav class="flex flex-col gap-y-6">
+                    <a href="#" class="mobile-menu-link text-base font-normal transition-colors duration-300 block text-center hover:brightness-125" style="color: #BEA894;">KICKS <span class="block text-xs">MOMIJI</span></a>
+                    <a href="#" class="mobile-menu-link text-base font-normal transition-colors duration-300 block text-center hover:brightness-125" style="color: #BEA894;">SENTRA <span class="block text-xs">MOMIJI</a>
+                    <a href="#" class="mobile-menu-link text-base font-normal transition-colors duration-300 block text-center hover:brightness-125" style="color: #BEA894;">MOMIJI <span class="block text-xs">遇見燦爛</span></a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    
+    <section id="section-banner-s1">
+
+        <div class=""></div>
+    </section>
+    <section id="section-tvc-s2">
       <h1>NISSAN 獨家電驅科技</h1>
       <div class="star" aria-hidden="true"><i></i></div>
 
@@ -50,118 +143,286 @@
         ><button type="button">e-Pedal</button>
       </nav>
     </section>
-    <section id="section-epower"></section>
-    <section id="section-5in1"></section>
-    <section id="section-car"></section>
-    <section id="section-question"></section>
+    <section id="section-epower-s3"></section>
+    <section id="section-5in1-s4"></section>
+    <section id="section-car-s6"></section>
+    <section id="section-question-s7"></section>
 
     <script>
-      (function () {
-        // 影片來源：填入 mp4 網址即可自動播放（靜音、循環）；留空則顯示示意動畫
-        var data = [
-          {
-            en: "e-4ORCE",
-            zh: "電子四驅穩定系統",
-            cap: "e-4ORCE",
-            video: "",
-            h: "高頻動態調控，過彎更穩、乘坐更舒適",
-            p: "透過前後電動馬達每秒 1 萬次的扭矩即時微調輸出，精準掌握四輪抓地力，不論彎道或濕滑路況，都能有效降低車身晃動與俯仰，守護全家人的平穩舒適。",
-          },
-          {
-            en: "e-POWER",
-            zh: "動力系統",
-            cap: "e-POWER evolves to the third generation.",
-            video: "",
-            h: "電力自造 100% 純電驅動，無須充電的電馭快感",
-            p: "搭載獨家先進 e-POWER 智能發電系統，全程由電動馬達100%驅動車輪。旅程中無須尋覓充電樁，結合高扭力輸出與高效發電，讓您輕鬆享有純電休旅的寧靜、平順與即時加速反應。",
-          },
-          {
-            en: "e-Pedal",
-            zh: "油門煞車整合控制系統",
-            cap: "實現精準順暢的油門控制",
-            video: "",
-            h: "單一踏板輕鬆駕馭，減速加氣、智慧省力",
-            p: "透過油門踏板的操作即可進行加速、減速或停車，踩油門減速時還能發電回收電力，大幅減少腳部切換的操作與疲勞感，讓城市通勤更加自然輕鬆。",
-          },
-        ];
-        var N = data.length,
-          wrap = document.getElementById("wrap");
-        // 渲染兩輪（共 6 張），讓 loop 兩側永遠有完整內容
-        for (var r = 0; r < 4; r++)
-          data.forEach(function (d, i) {
-            var m = d.video
-              ? '<video src="' +
-                d.video +
-                '" autoplay muted loop playsinline></video>'
-              : '<div class="car"></div><em>' + d.cap + "</em>";
-            var el = document.createElement("div");
-            el.className = "swiper-slide";
-            el.dataset.i = i;
-            el.innerHTML =
-              '<div class="tab"><b>' +
-              d.en +
-              "</b><span>" +
-              d.zh +
-              '</span></div><div class="card"><div class="video" data-t="' +
-              i +
-              '">' +
-              m +
-              "</div><h2>" +
-              d.h +
-              "</h2><p>" +
-              d.p +
-              "</p></div>";
-            wrap.appendChild(el);
-          });
-        var btns = [].slice.call(document.querySelectorAll("#nav button")),
-          dot = document.getElementById("dot");
-        function cur(s) {
-          return +s.slides[s.activeIndex].dataset.i;
+        // 工具函式：Debounce 防抖
+        function debounce(func, wait = 100) {
+            let timeout;
+            return function(...args) {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => func.apply(this, args), wait);
+            };
         }
-        function sync(s) {
-          var i = cur(s);
-          btns.forEach(function (b, k) {
-            b.classList.toggle("on", k === i);
-          });
-          var r = btns[i].getBoundingClientRect(),
-            n = document.getElementById("nav").getBoundingClientRect();
-          dot.style.left = r.left + r.width / 2 - n.left + "px";
-        }
-        var sw = new Swiper("#sw", {
-          effect: "coverflow",
-          loop: true,
-          loopAdditionalSlides: 3,
-          grabCursor: true,
-          centeredSlides: true,
-          slidesPerView: "auto",
-          initialSlide: 1,
-          speed: 650,
-          slideToClickedSlide: true,
-          keyboard: { enabled: true },
-          coverflowEffect: {
-            rotate: -20,
-            stretch: 0,
-            depth: 80,
-            modifier: 1,
-            scale: 0.85,
-            slideShadows: false,
-          },
-          on: { init: sync, slideChange: sync },
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 影片自動靜音與 IntersectionObserver 控管
+            const allVideos = document.querySelectorAll('video');
+            allVideos.forEach(v => { v.muted = true; });
+
+            if (allVideos.length > 0 && 'IntersectionObserver' in window) {
+                const videoObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        const video = entry.target;
+                        if (entry.isIntersecting) {
+                            if (video.dataset.src && !video.src) {
+                                video.src = video.dataset.src;
+                                video.load();
+                            }
+                            if (document.visibilityState === 'visible') video.play().catch(() => {});
+                        } else {
+                            if (!video.paused) video.pause();
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                allVideos.forEach(v => videoObserver.observe(v));
+
+                document.addEventListener('visibilitychange', () => {
+                    allVideos.forEach(video => {
+                        if (document.hidden) {
+                            if (!video.paused) video.pause();
+                        } else {
+                            const rect = video.getBoundingClientRect();
+                            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                                video.play().catch(() => {});
+                            }
+                        }
+                    });
+                });
+            }
+
+            // Additional: scroll/resize listener to ensure videos only play when actually visible
+            // This preserves the IntersectionObserver logic above but adds a debounced safeguard
+            // for environments where IO may be delayed or to further reduce data usage.
+            function isElementVisibleInViewport(el, threshold = 0.25) {
+                if (!el) return false;
+                const rect = el.getBoundingClientRect();
+                const vh = window.innerHeight || document.documentElement.clientHeight;
+                const vw = window.innerWidth || document.documentElement.clientWidth;
+
+                // Completely off-screen
+                if (rect.bottom <= 0 || rect.top >= vh || rect.right <= 0 || rect.left >= vw) return false;
+
+                // Compute visible area ratio (approx)
+                const visibleHeight = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
+                const visibleWidth = Math.min(rect.right, vw) - Math.max(rect.left, 0);
+                const visibleArea = Math.max(0, visibleHeight) * Math.max(0, visibleWidth);
+                const totalArea = Math.max(1, rect.width * rect.height);
+                const ratio = visibleArea / totalArea;
+                return ratio >= threshold;
+            }
+
+            const evaluateVideosVisibility = debounce(() => {
+                allVideos.forEach(video => {
+                    try {
+                        const shouldBePlaying = isElementVisibleInViewport(video, 0.25) && document.visibilityState === 'visible';
+                        if (shouldBePlaying) {
+                            // lazy-load src if needed (keep parity with IntersectionObserver behavior)
+                            if (video.dataset.src && !video.src) {
+                                video.src = video.dataset.src;
+                                video.load();
+                            }
+                            if (video.paused) video.play().catch(() => {});
+                        } else {
+                            if (!video.paused) video.pause();
+                        }
+                    } catch (e) {
+                        // ignore per-video errors
+                    }
+                });
+            }, 150);
+
+            window.addEventListener('scroll', evaluateVideosVisibility, { passive: true });
+            window.addEventListener('resize', evaluateVideosVisibility);
+            setTimeout(evaluateVideosVisibility, 120);
+
+
+            // 行動裝置主選單
+            const toggleBtn = document.getElementById('mobile-menu');
+            const dropdownMenu = document.getElementById('mobile-dropdown-menu');
+
+            if (toggleBtn && dropdownMenu) {
+                toggleBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    dropdownMenu.classList.toggle('hidden');
+                });
+
+                document.querySelectorAll('.mobile-menu-link').forEach(link => {
+                    link.addEventListener('click', () => dropdownMenu.classList.add('hidden'));
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!dropdownMenu.classList.contains('hidden') && !toggleBtn.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                        dropdownMenu.classList.add('hidden');
+                    }
+                });
+            }
+
+          // Header 與浮動按鈕捲動顯示控制
+            const webHeader = document.getElementById('web-header');
+            const mobileHeader = document.getElementById('mobile-header');
+            const topBtn = document.getElementById('top-btn');
+            const sideBtn = document.getElementById('side-btn');
+            const tvcSection = document.getElementById('section-tvc-s2');
+            const uspSection = document.getElementById('section-epower-s3');
+
+            const isMobilePortrait = () => window.matchMedia('(orientation: portrait)').matches && window.innerWidth < 1199;
+            const getChosenSection = () => (isMobilePortrait() && uspSection) ? uspSection : tvcSection;
+
+            const handleScrollToggles = () => {
+                const chosen = getChosenSection();
+                if (!chosen) return;
+                const rect = chosen.getBoundingClientRect();
+                const isPassed = rect.top <= window.innerHeight * 0.8;
+
+                if (webHeader) {
+                    webHeader.style.transform = isPassed ? 'translateY(-100%)' : 'translateY(0)';
+                    webHeader.style.opacity = isPassed ? '0' : '1';
+                    webHeader.style.pointerEvents = isPassed ? 'none' : 'auto';
+                }
+                if (mobileHeader && !isMobilePortrait()) {
+                    mobileHeader.style.transform = isPassed ? 'translateY(0)' : 'translateY(-100%)';
+                    mobileHeader.style.opacity = isPassed ? '1' : '0';
+                    mobileHeader.style.pointerEvents = isPassed ? 'auto' : 'none';
+                } else {
+                    if (mobileHeader) {
+                        mobileHeader.style.transform = 'translateY(0)';
+                        mobileHeader.style.opacity = '1';
+                        mobileHeader.style.pointerEvents = 'auto';
+                    }
+                    if(!isPassed && mobileHeader) {
+                        document.body.classList.add('banner-in-view');
+                    } else {
+                        document.body.classList.remove('banner-in-view');
+                    }
+                }
+
+                if (sideBtn) sideBtn.classList.toggle('show', isPassed);
+            };
+
+            window.addEventListener('scroll', handleScrollToggles, { passive: true });
+            window.addEventListener('resize', debounce(handleScrollToggles, 100));
+            if (topBtn) {
+                topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+            }
+            handleScrollToggles();
+
+
+            // Swiper 初始化函式
+          (function () {
+                  // 影片來源：填入 mp4 網址即可自動播放（靜音、循環）；留空則顯示示意動畫
+                  var data = [
+                    {
+                      en: "e-4ORCE",
+                      zh: "電子四驅穩定系統",
+                      cap: "e-4ORCE",
+                      video: "",
+                      h: "高頻動態調控，過彎更穩、乘坐更舒適",
+                      p: "透過前後電動馬達每秒 1 萬次的扭矩即時微調輸出，精準掌握四輪抓地力，不論彎道或濕滑路況，都能有效降低車身晃動與俯仰，守護全家人的平穩舒適。",
+                    },
+                    {
+                      en: "e-POWER",
+                      zh: "動力系統",
+                      cap: "e-POWER evolves to the third generation.",
+                      video: "",
+                      h: "電力自造 100% 純電驅動，無須充電的電馭快感",
+                      p: "搭載獨家先進 e-POWER 智能發電系統，全程由電動馬達100%驅動車輪。旅程中無須尋覓充電樁，結合高扭力輸出與高效發電，讓您輕鬆享有純電休旅的寧靜、平順與即時加速反應。",
+                    },
+                    {
+                      en: "e-Pedal",
+                      zh: "油門煞車整合控制系統",
+                      cap: "實現精準順暢的油門控制",
+                  video: "",
+                  h: "單一踏板輕鬆駕馭，減速加氣、智慧省力",
+                  p: "透過油門踏板的操作即可進行加速、減速或停車，踩油門減速時還能發電回收電力，大幅減少腳部切換的操作與疲勞感，讓城市通勤更加自然輕鬆。",
+                },
+              ];
+              var N = data.length,
+                wrap = document.getElementById("wrap");
+              // 渲染兩輪（共 6 張），讓 loop 兩側永遠有完整內容
+              for (var r = 0; r < 4; r++)
+                data.forEach(function (d, i) {
+                  var m = d.video
+                    ? '<video src="' +
+                      d.video +
+                      '" autoplay muted loop playsinline></video>'
+                    : '<div class="car"></div><em>' + d.cap + "</em>";
+                  var el = document.createElement("div");
+                  el.className = "swiper-slide";
+                  el.dataset.i = i;
+                  el.innerHTML =
+                    '<div class="tab"><b>' +
+                    d.en +
+                    "</b><span>" +
+                    d.zh +
+                    '</span></div><div class="card"><div class="video" data-t="' +
+                    i +
+                    '">' +
+                    m +
+                    "</div><h2>" +
+                    d.h +
+                    "</h2><p>" +
+                    d.p +
+                    "</p></div>";
+                  wrap.appendChild(el);
+                });
+              var btns = [].slice.call(document.querySelectorAll("#nav button")),
+                dot = document.getElementById("dot");
+              function cur(s) {
+                return +s.slides[s.activeIndex].dataset.i;
+              }
+              function sync(s) {
+                var i = cur(s);
+                btns.forEach(function (b, k) {
+                  b.classList.toggle("on", k === i);
+                });
+                var r = btns[i].getBoundingClientRect(),
+                  n = document.getElementById("nav").getBoundingClientRect();
+                dot.style.left = r.left + r.width / 2 - n.left + "px";
+              }
+              var sw = new Swiper("#sw", {
+                effect: "coverflow",
+                loop: true,
+                loopAdditionalSlides: 3,
+                grabCursor: true,
+                centeredSlides: true,
+                slidesPerView: "auto",
+                initialSlide: 1,
+                speed: 650,
+                slideToClickedSlide: true,
+                keyboard: { enabled: true },
+                coverflowEffect: {
+                  rotate: -20,
+                  stretch: 0,
+                  depth: 80,
+                  modifier: 1,
+                  scale: 0.85,
+                  slideShadows: false,
+                },
+                on: { init: sync, slideChange: sync },
+              });
+              // 點按鈕：以目前位置為基準，往最短方向相對移動，不跨越 loop 邊界，避免跳頁
+              btns.forEach(function (b, i) {
+                b.addEventListener("click", function () {
+                  if (sw.animating) return;
+                  var delta = (i - cur(sw) + N) % N;
+                  if (delta === 0) return;
+                  var off = delta <= N / 2 ? delta : delta - N;
+                  sw.slideTo(sw.activeIndex + off, 650);
+                });
+              });
+              window.addEventListener("resize", function () {
+                sync(sw);
+              });
+            })();
+
         });
-        // 點按鈕：以目前位置為基準，往最短方向相對移動，不跨越 loop 邊界，避免跳頁
-        btns.forEach(function (b, i) {
-          b.addEventListener("click", function () {
-            if (sw.animating) return;
-            var delta = (i - cur(sw) + N) % N;
-            if (delta === 0) return;
-            var off = delta <= N / 2 ? delta : delta - N;
-            sw.slideTo(sw.activeIndex + off, 650);
-          });
-        });
-        window.addEventListener("resize", function () {
-          sync(sw);
-        });
-      })();
+
+
     </script>
   </body>
 </html>
