@@ -539,11 +539,8 @@
     }
 
     #sw .swiper-slide {
-      width: clamp(280px, 42vw, 760px);
-      transition:
-        opacity 0.5s,
-        filter 0.5s;
-      padding-top: 34px;
+      width: clamp(280px, 55vw, 1000px);
+      transition:  opacity 0.5s, filter 0.5s;
       text-align: center;
     }
 
@@ -552,41 +549,103 @@
       filter: brightness(0.55);
     }
 
+    /* 上方標題 */
     .tab {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
+      position: relative;
       width: 62%;
-      padding: 8px 0 14px;
-      background: linear-gradient(#8d9694, #3d4745);
-      clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+      margin: 0 auto;
+      padding: 8px 0 7px;
+      border-radius: 30% 30% 0 0;
+      background: linear-gradient(139.09deg, rgba(255, 255, 255, 0.3) 10%, rgba(255, 255, 255, 0.5) 49.96%, rgba(255, 255, 255, 0.2) 89.92%);
+      border: 1px solid #ffffff66;
+      border-bottom: 0;
+      box-shadow:
+        0 0 20px 0 #ffffff99,
+        inset 0 0 10px 0 #ffffff66;
       color: #fff;
-      font-size: clamp(11px, 1.1vw, 16px);
+      z-index: 2;
     }
 
-    .tab b {
+    .tab > b.tn {
       display: block;
-      font-weight: 400;
+      font-size: 45px;
       letter-spacing: 0.3em;
     }
 
-    .tab span {
+    .tab > span.tz {
       display: block;
-      font-size: 0.9em;
+      font-size: 40px;
       letter-spacing: 0.1em;
     }
 
+    /* 標題兩側三角形 */
+    .tab .wing {
+      position: absolute;
+      bottom: 0;
+      width: 16%;
+      height: clamp(12px, 1.9vw, 28px);
+      /* 不使用半透明外發光，避免三角形視覺上被背景顏色影響 */
+      isolation: isolate;
+      pointer-events: none;
+    }
+
+    .tab .wing.l {
+      right: calc(100% + 1px);
+    }
+
+    .tab .wing.r {
+      left: calc(100% + 1px);
+    }
+
+    /* 三角形：外層淺色三角形 + 內層模糊的 #7E7E7E 小三角形 = 沿三條邊的內發光 */
+    .tab .wing b {
+      display: block;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #bdbdbd;
+      overflow: hidden;
+    }
+
+    .tab .wing.l b,
+    .tab .wing.r b {
+      clip-path: polygon(0 100%, 100% 0, 100% 100%);
+    }
+
+    /* 右側三角形 = 左側的水平鏡射，確保兩邊幾何與顏色完全一致 */
+    .tab .wing.r {
+      transform: scaleX(-1);
+    }
+
+    .tab .wing u {
+      position: absolute;
+      inset: 0;
+      filter: blur(3px);
+    }
+
+    .tab .wing u::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #7e7e7e;
+    }
+
+    .tab .wing u::before {
+      clip-path: polygon(8% 96%, 96% 8%, 96% 96%);
+    }
+
+
+    /* 幻燈片內容 */
     .card {
       position: relative;
-      margin-top: -6px;
-      border-radius: 26px;
+      border-radius: 22px;
       padding: clamp(10px, 1.4vw, 22px);
-      background: linear-gradient(#0e1816, #07100e);
-      border: 5px solid #59625f;
+      background: linear-gradient(139.09deg, rgba(255, 255, 255, 0.1) 10%, rgba(255, 255, 255, 0.2) 49.96%, rgba(255, 255, 255, 0.05) 89.92%);
+      border: 1px solid #ffffff66;
       box-shadow:
-        inset 0 0 0 1px #aab4b1,
-        0 20px 50px #000a;
+        0 0 20px 0 #ffffff99,
+        inset 0 0 10px 0 #ffffff66;
+      backdrop-filter: blur(4px);
     }
 
     .card .video {
@@ -632,12 +691,25 @@
       margin: 0 8%;
     }
 
+    /* 換頁圓點（同 S1 樣式）+ 背後水平線 */
     .nav {
       display: flex;
       justify-content: center;
       gap: clamp(48px, 9vw, 140px);
-      margin-top: 40px;
+      margin-top: 36px;
       position: relative;
+    }
+
+    .nav::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 15px;
+      width: 100vw;
+      height: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(85, 214, 222, 0.2) 0%, rgba(85, 214, 222, 0.5) 50%, rgba(105, 229, 236, 0.2) 100%);
+      pointer-events: none;
     }
 
     .nav button {
@@ -646,39 +718,52 @@
       color: #6e8782;
       font-size: 10px;
       letter-spacing: 0.15em;
-      padding-top: 16px;
+      padding: 30px 6px 0;
       position: relative;
+      z-index: 1;
+      cursor: pointer;
       transition: color 0.3s;
     }
 
     .nav button:before {
       content: "";
       position: absolute;
-      top: 0;
+      top: 10px;
       left: 50%;
-      width: 4px;
-      height: 4px;
-      margin-left: -2px;
+      width: 10px;
+      height: 10px;
+      margin-left: -5px;
       border-radius: 50%;
-      background: #2f8a74;
-      box-shadow: 0 0 6px #2f8a74;
+      background: radial-gradient(50% 50% at 50% 50%, #358585 0%, #2f7276 34%, rgba(23, 80, 86, 0.85) 70%, rgba(19, 76, 81, 0) 100%);
     }
 
     .nav button.on {
       color: #bff5e8;
     }
 
+    /* 移動中的 active 圓點 */
     .nav .dot {
       position: absolute;
-      top: -4px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: #bff5e8;
-      box-shadow: 0 0 14px 4px #5fe0c6;
+      top: 0;
+      width: 30px;
+      height: 30px;
       transform: translateX(-50%);
       transition: left 0.5s;
       pointer-events: none;
+      z-index: 2;
+      border-radius: 50%;
+      background: radial-gradient(50% 50% at 50% 50%, rgba(45, 202, 216, 0.43) 0%, rgba(45, 202, 216, 0.2322) 22%, rgba(45, 202, 216, 0) 100%);
+    }
+
+    .nav .dot::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(50% 50% at 50% 50%, #c8ffff 0%, #8beef3 34%, rgba(76, 199, 211, 0.85) 70%, rgba(76, 199, 211, 0) 100%);
     }
 
     /* ==========================================================================
@@ -2039,9 +2124,9 @@
             el.className = "swiper-slide";
             el.dataset.i = i;
             el.innerHTML =
-              '<div class="tab"><b>' +
+              '<div class="tab"><i class="wing l"><b><u></u></b></i><i class="wing r"><b><u></u></b></i><b class="tn">' +
               d.en +
-              "</b><span>" +
+              '</b><span class="tz">' +
               d.zh +
               '</span></div><div class="card"><div class="video" data-t="' +
               i +
