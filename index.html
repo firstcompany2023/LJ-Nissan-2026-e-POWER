@@ -940,6 +940,53 @@
       stroke-linejoin: round;
     }
 
+    /* S3：單一幻燈片，一頁 = 標題 + 3 張圖文 */
+    .hl .swiper {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .hl .swiper-slide {
+      height: auto;
+    }
+
+    .hl .swiper-slide h4.t {
+      text-align: center;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      color: #17463a;
+      font-size: clamp(14px, 1.5vw, 22px);
+      margin: 0 0 clamp(18px, 2.4vw, 34px);
+    }
+
+    .hl-card {
+      border-radius: 10px;
+      border-width: 2px;
+      overflow: hidden;
+    }
+
+    .hl-card.on {
+      border-color: #8fd1c3;
+    }
+
+    .hl-card h5 {
+      background: linear-gradient(90deg, #efefef 0%, rgba(239, 239, 239, 0) 60%);
+      margin: -6px -6px 4px;
+      padding: 8px 14px;
+      min-height: 34px;
+    }
+
+    .hl-card.on h5 {
+      background: linear-gradient(90deg, #e1f1f4 0%, rgba(225, 241, 244, 0) 60%);
+    }
+
+    .arr {
+      background: linear-gradient(180deg, #2f7a68, #1a4d40);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
     /* ==========================================================================
        7. S4 - 5-in-1 電動單元 (5-in-1 Power Unit)
        ========================================================================== */
@@ -1620,6 +1667,12 @@
         max-width: none;
       }
 
+      .hl .swiper {
+        width: 100%;
+        order: 1;
+        flex: none;
+      }
+
       .hl .arr {
         order: 2;
         width: 34px;
@@ -1787,12 +1840,13 @@
       </p>
     </div>
     <div class="light">
-      <h4 class="t">e-POWER與其他動力系統差異</h4>
-      <div class="hl" id="hl1"></div>
-    </div>
-    <div class="light">
-      <h4 class="t">e-POWER 驅動技術</h4>
-      <div class="hl" id="hl2"></div>
+      <div class="hl" id="s3hl">
+        <button class="arr l" aria-label="上一頁"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="swiper" id="s3sw">
+          <div class="swiper-wrapper" id="s3wrap"></div>
+        </div>
+        <button class="arr r" aria-label="下一頁"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </div>
   </section>
 
@@ -1812,7 +1866,7 @@
       <h3>搭載車型</h3>
       <div class="cars">
         <button class="cb q on" data-k="q">
-          <img class="c" src="./assets/img/car/QASHQAI_1.png" alt="QASHQAI" />
+          <img class="c" src="./assets/img/car/QASHQAI 1.png" alt="QASHQAI" />
           <div class="lb">
             <div>
               <img src="./assets/img/icon/e-color.png" alt="e-POWER" /><img src="./assets/img/icon/q.png"
@@ -1821,7 +1875,7 @@
             <span>時尚前衛</span>
           </div>
         </button><button class="cb x" data-k="x">
-          <img class="c" src="./assets/img/car/X-TRAIL_1.png" alt="X-TRAIL" />
+          <img class="c" src="./assets/img/car/X-TRAIL 1.png" alt="X-TRAIL" />
           <div class="lb">
             <div>
               <img src="./assets/img/icon/e-color.png" alt="e-POWER" /><img src="./assets/img/icon/x.png"
@@ -2230,91 +2284,96 @@
         });
       })();
 
-      // ===== S3 輪播（≥1200 三欄；平板直式左右箭頭；手機直式下方箭頭） =====
-      function hlInit(id, items, tx) {
-        var el = document.getElementById(id),
-          a = 1,
-          c = '<svg viewBox="0 0 24 24"><path d="';
-        el.innerHTML =
-          '<button class="arr l" aria-label="上一個">' +
-          c +
-          'M15 5l-7 7 7 7"/></svg></button><div class="hl-track"></div><button class="arr r" aria-label="下一個">' +
-          c +
-          'M9 5l7 7-7 7"/></svg></button>';
-        var tr = el.querySelector(".hl-track");
-        function draw() {
-          var n = items.length,
-            o = [(a + n - 1) % n, a, (a + 1) % n];
-          tr.innerHTML = o
-            .map(function (k) {
-              var d = items[k];
-              var h = tx
-                ? ""
-                : "<h5>" +
-                (d.logo
-                  ? '<img src="./assets/img/icon/e-color.png" alt="e-POWER">'
-                  : d.t) +
-                "</h5>";
-              return (
-                '<div class="hl-card' +
-                (tx ? " tx" : k === a ? " on" : "") +
-                '">' +
-                h +
-                '<img class="m" src="' +
-                d.img +
-                '" alt="' +
-                d.t +
-                '">' +
-                (tx ? "<h6>" + d.t + "</h6><p>" + d.p + "</p>" : "") +
-                "</div>"
-              );
-            })
-            .join("");
-        }
-        el.querySelector(".l").onclick = function () {
-          a = (a + items.length - 1) % items.length;
-          draw();
+      // ===== S3 單一幻燈片：一頁 = 標題 + 3 張圖文 =====
+      (function () {
+        var E = "./assets/img/epower/";
+        var pages = [
+          {
+            title: "e-POWER與其他動力系統差異",
+            tx: false,
+            on: 1,
+            items: [
+              { t: "純電動車", img: E + "動力-純電動車.jpg" },
+              { t: "e-POWER", logo: 1, img: E + "動力-e-POWER.jpg" },
+              { t: "油電混合車", img: E + "動力-油電混合車.jpg" },
+            ],
+          },
+          {
+            title: "e-POWER 驅動技術",
+            tx: true,
+            items: [
+              {
+                t: "以汽油為燃料，以電力驅動",
+                img: E + "以汽油為燃料以電力驅動.jpg",
+                p: "引擎僅負責發電，不直接驅動車輪，由電動馬達 100% 驅動，帶來更平順安靜的駕馭感受。",
+              },
+              {
+                t: "行駛途中自動充電",
+                img: E + "行駛途中自動充電.jpg",
+                p: "e-POWER 在行駛中由引擎帶動發電機自動發電並儲存於電池，無須外接充電，使用上更加便利。",
+              },
+              {
+                t: "回收煞車時產生的能量",
+                img: E + "回收煞車時產生的能量.jpg",
+                p: "減速與煞車時回收動能轉換為電力，再次利用，進一步提升整體能源效率。",
+              },
+            ],
+          },
+        ];
+        document.getElementById("s3wrap").innerHTML = pages
+          .map(function (pg) {
+            return (
+              '<div class="swiper-slide"><h4 class="t">' +
+              pg.title +
+              '</h4><div class="hl-track">' +
+              pg.items
+                .map(function (d, i) {
+                  var h = pg.tx
+                    ? ""
+                    : "<h5>" +
+                      (d.logo
+                        ? '<img src="./assets/img/icon/e-color.png" alt="e-POWER">'
+                        : d.t) +
+                      "</h5>";
+                  return (
+                    '<div class="hl-card' +
+                    (pg.tx ? " tx" : i === pg.on ? " on" : "") +
+                    '">' +
+                    h +
+                    '<img class="m" src="' +
+                    d.img +
+                    '" alt="' +
+                    d.t +
+                    '">' +
+                    (pg.tx ? "<h6>" + d.t + "</h6><p>" + d.p + "</p>" : "") +
+                    "</div>"
+                  );
+                })
+                .join("") +
+              "</div></div>"
+            );
+          })
+          .join("");
+        var s3 = new Swiper("#s3sw", {
+          slidesPerView: 1,
+          spaceBetween: 30,
+          autoHeight: true,
+          rewind: true,
+          speed: 500,
+        });
+        var hl = document.getElementById("s3hl");
+        hl.querySelector(".arr.l").onclick = function () {
+          s3.slidePrev();
         };
-        el.querySelector(".r").onclick = function () {
-          a = (a + 1) % items.length;
-          draw();
+        hl.querySelector(".arr.r").onclick = function () {
+          s3.slideNext();
         };
-        draw();
-      }
-      hlInit(
-        "hl1",
-        [
-          { t: "純電動車", img: "./assets/img/epower/cmp-ev.jpg" },
-          {
-            t: "e-POWER",
-            logo: 1,
-            img: "./assets/img/epower/cmp-epower.jpg",
-          },
-          { t: "油電混合車", img: "./assets/img/epower/cmp-hybrid.jpg" },
-        ],
-        false,
-      );
-      hlInit(
-        "hl2",
-        [
-          {
-            t: "以汽油為燃料，以電力驅動",
-            img: "./assets/img/epower/drive-fuel.jpg",
-            p: "引擎僅負責發電，不直接驅動車輪，由電動馬達 100% 驅動，帶來更平順安靜的駕馭感受。",
-          },
-          {
-            t: "行駛途中自動充電",
-            img: "./assets/img/epower/drive-charge.jpg",
-            p: "e-POWER 在行駛中由引擎帶動發電機自動發電並儲存於電池，無須外接充電，使用上更加便利。",
-          },
-          {
-            t: "回收煞車時產生的能量",
-            img: "./assets/img/epower/drive-regen.jpg",
-            p: "減速與煞車時回收動能轉換為電力，再次利用，進一步提升整體能源效率。",
-          },
-        ],
-        true,
-      );
+        // 圖片載入後重新計算高度
+        hl.querySelectorAll("img.m").forEach(function (im) {
+          if (!im.complete) im.addEventListener("load", function () { s3.updateAutoHeight(0); });
+        });
+        window.addEventListener("load", function () { s3.update(); });
+      })();
 
       // ===== S4 5-in-1 爆炸圖手風琴 =====
       (function () {
