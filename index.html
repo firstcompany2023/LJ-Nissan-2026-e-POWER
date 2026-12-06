@@ -991,8 +991,11 @@
        7. S4 - 5-in-1 電動單元 (5-in-1 Power Unit)
        ========================================================================== */
     #section-5in1-s4 {
-      background: #020b09 url(./assets/img/5in1/glow.jpg) center/cover;
-      background-blend-mode: multiply;
+      background-color: #020b09;
+      background-image: url(./assets/img/5in1/背景光暈.png);
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
       color: #fff;
       padding: clamp(80px, 9vw, 150px) clamp(16px, 6vw, 110px);
       overflow: hidden;
@@ -2457,7 +2460,7 @@
             '.png" alt="e-POWER 電動單元"><i class="dotc"></i>' +
             P.map(function (x, i) {
               var f =
-                "item0" + (i + 1) + (i === cur && x.h ? "-h" : "") + "_1.png";
+                "item0" + (i + 1) + (i === cur && x.h ? "-h" : "") + " 1.png";
               return (
                 '<img class="pt' +
                 (i === cur ? " on" : "") +
