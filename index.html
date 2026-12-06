@@ -1200,6 +1200,172 @@
       margin-bottom: 2px;
     }
 
+    /* ---- S4 動態：展開轉場 / 零件互動 / 手風琴 ---- */
+    .stage {
+      perspective: 900px;
+    }
+
+    .stage .ring {
+      transition: opacity 1s ease;
+    }
+
+    .stage .eng-wrap {
+      position: absolute;
+      left: 21%;
+      top: 25%;
+      width: 56%;
+      transition: opacity 1s ease 0.25s;
+    }
+
+    .stage .eng-wrap .eng {
+      transition:
+        opacity 0.7s ease,
+        transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-origin: 50% 55%;
+      backface-visibility: hidden;
+    }
+
+    .stage .eng.a {
+      position: relative;
+      display: block;
+      width: 100%;
+      left: auto;
+      top: auto;
+    }
+
+    .stage .eng.b {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      transform: rotateY(-32deg) scale(0.92);
+    }
+
+    /* 滑入零件：主圖由角度 1 轉到對應角度 */
+    .stage.rot .eng.a {
+      opacity: 0;
+      transform: rotateY(32deg) scale(0.92);
+    }
+
+    .stage.rot .eng.b {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* 零件：預設 / hover 亮色 */
+    .stage .pt {
+      position: absolute;
+      cursor: pointer;
+      filter: drop-shadow(0 4px 6px #0008);
+      transition:
+        translate 1s cubic-bezier(0.16, 1, 0.3, 1) var(--pd, 0s),
+        scale 0.35s ease,
+        opacity 0.5s ease var(--pd, 0s),
+        filter 0.35s ease;
+    }
+
+    .stage .pt img {
+      display: block;
+      width: 100%;
+    }
+
+    .stage .pt img.h {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .stage .pt.on {
+      scale: 1.12;
+      filter: drop-shadow(0 0 12px #6fe3cb) drop-shadow(0 4px 6px #0008);
+    }
+
+    .stage .pt.on img.h {
+      opacity: 1;
+    }
+
+    .stage .pt.on img.base {
+      opacity: 0.35;
+    }
+
+    .stage .pt.nohl.on img.base {
+      opacity: 1;
+      filter: brightness(1.35) saturate(1.4) hue-rotate(-10deg);
+    }
+
+    /* 圓環上亮點 */
+    .stage .dotc {
+      opacity: 0;
+      width: 9px;
+      height: 9px;
+      margin: -4.5px 0 0 -4.5px;
+      background: radial-gradient(#e6ffff 0%, #8beef3 45%, rgba(76, 199, 211, 0) 100%);
+      box-shadow: 0 0 12px 4px rgba(111, 227, 203, 0.8);
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .stage .dotc.show {
+      opacity: 1;
+    }
+
+    /* 零件 tips 淡入淡出 */
+    .info {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .info.show {
+      opacity: 1;
+    }
+
+    /* 手風琴：預設全部收合 */
+    .ai .hd {
+      cursor: pointer;
+    }
+
+    .ai.open {
+      border-color: #6fe3cb88;
+    }
+
+    /* 進場前狀態 */
+    #section-5in1-s4.s4-pre .ring,
+    #section-5in1-s4.s4-pre .eng-wrap {
+      opacity: 0;
+    }
+
+    #section-5in1-s4.s4-pre .pt {
+      translate: var(--dx, 0) var(--dy, 0);
+      scale: 0.2;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* 左側五特點：依序微微由下往上淡入 */
+    .ai {
+      transition:
+        opacity 0.7s ease var(--ad, 0s),
+        transform 0.7s ease var(--ad, 0s),
+        border-color 0.3s;
+    }
+
+    #section-5in1-s4.s4-pre .ai {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #section-5in1-s4 * {
+        transition-duration: 0.01s !important;
+        transition-delay: 0s !important;
+      }
+    }
+
     /* ==========================================================================
        8. S6 - 搭載車型 (Car Models)
        ========================================================================== */
@@ -2378,7 +2544,7 @@
         window.addEventListener("load", function () { s3.update(); });
       })();
 
-      // ===== S4 5-in-1 爆炸圖手風琴 =====
+      // ===== S4 5-in-1 爆炸圖：展開轉場 / 零件互動 / 手風琴 =====
       (function () {
         var I = "./assets/img/5in1/",
           P = [
@@ -2428,67 +2594,185 @@
               h: 1,
             },
           ];
-        var cur = 0,
-          open = -1,
+        var sec = document.getElementById("section-5in1-s4"),
           acc = document.getElementById("acc"),
           st = document.getElementById("stage");
-        function draw() {
-          acc.innerHTML = P.map(function (x, i) {
+
+        // ---- 建立 DOM（只建一次，之後只切換 class） ----
+        acc.innerHTML = P.map(function (x, i) {
+          return (
+            '<div class="ai" data-i="' + i + '" style="--ad:' + (0.7 + i * 0.13).toFixed(2) + 's">' +
+            '<button class="hd" type="button"><img class="n" src="./assets/img/icon/page_' + (i + 1) + '.png" alt="' + (i + 1) + '">' +
+            x.t +
+            '<img class="c" src="./assets/img/icon/plus.svg" alt=""></button><div class="bd">' + x.d + "</div></div>"
+          );
+        }).join("");
+        st.innerHTML =
+          '<div class="ring r1"></div><div class="ring r2"></div>' +
+          '<div class="eng-wrap"><img class="eng a" src="' + I + '1.png" alt="e-POWER 電動單元"><img class="eng b" src="' + I + '1.png" alt=""></div>' +
+          '<i class="dotc"></i>' +
+          P.map(function (x, i) {
+            var n = "item0" + (i + 1);
             return (
-              '<div class="ai' +
-              (i === open ? " open" : "") +
-              '" data-i="' +
-              i +
-              '"><button class="hd"><img class="n" src="./assets/img/icon/page_' +
-              (i + 1) +
-              '.png" alt="' +
-              (i + 1) +
-              '">' +
-              x.t +
-              '<img class="c" src="./assets/img/icon/' +
-              (i === open ? "delete" : "plus") +
-              '.svg" alt=""></button><div class="bd">' +
-              x.d +
-              "</div></div>"
+              '<div class="pt' + (x.h ? "" : " nohl") + '" data-i="' + i + '" style="width:' + x.w + "%;" + x.pos + ';--pd:' + (0.5 + i * 0.06).toFixed(2) + 's">' +
+              '<img class="base" src="' + I + n + ' 1.png" alt="">' +
+              (x.h ? '<img class="h" src="' + I + n + '-h 1.png" alt="">' : "") +
+              "</div>"
             );
-          }).join("");
-          var p = P[cur];
-          st.innerHTML =
-            '<div class="ring r1"></div><div class="ring r2"></div><img class="eng" src="' +
-            I +
-            p.eng +
-            '.png" alt="e-POWER 電動單元"><i class="dotc"></i>' +
-            P.map(function (x, i) {
-              var f =
-                "item0" + (i + 1) + (i === cur && x.h ? "-h" : "") + " 1.png";
-              return (
-                '<img class="pt' +
-                (i === cur ? " on" : "") +
-                '" style="width:' +
-                x.w +
-                "%;" +
-                x.pos +
-                '" src="' +
-                I +
-                f +
-                '" alt="">'
-              );
-            }).join("") +
-            '<div class="info"><b>' +
-            p.n +
-            "</b>" +
-            p.d +
-            "</div>";
+          }).join("") +
+          '<div class="info"></div>';
+
+        var parts = [].slice.call(st.querySelectorAll(".pt")),
+          items = [].slice.call(acc.querySelectorAll(".ai")),
+          info = st.querySelector(".info"),
+          dot = st.querySelector(".dotc"),
+          engB = st.querySelector(".eng.b");
+
+        // ---- 展開轉場：零件由中心向外噴出 ----
+        function measure() {
+          var cx = st.offsetWidth / 2,
+            cy = st.offsetHeight / 2;
+          parts.forEach(function (p) {
+            p.style.setProperty("--dx", cx - (p.offsetLeft + p.offsetWidth / 2) + "px");
+            p.style.setProperty("--dy", cy - (p.offsetTop + p.offsetHeight / 2) + "px");
+          });
         }
-        acc.addEventListener("click", function (e) {
-          var a = e.target.closest(".ai");
-          if (!a) return;
-          var i = +a.dataset.i;
-          cur = i;
-          open = open === i ? -1 : i;
-          draw();
+        sec.classList.add("s4-pre");
+        measure();
+        window.addEventListener("resize", measure);
+        function play() {
+          measure();
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              sec.classList.remove("s4-pre");
+            });
+          });
+        }
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(
+            function (es) {
+              if (es[0].isIntersecting) {
+                io.disconnect();
+                play();
+              }
+            },
+            { threshold: 0.35 },
+          );
+          io.observe(sec);
+        } else play();
+
+        // ---- 零件互動 ----
+        var active = -1;
+        function setPart(i) {
+          if (i === active) return;
+          active = i;
+          parts.forEach(function (p, k) {
+            p.classList.toggle("on", k === i);
+          });
+          if (i < 0) {
+            st.classList.remove("rot");
+            info.classList.remove("show");
+            dot.classList.remove("show");
+            dotHideAt = performance.now();
+            return;
+          }
+          var x = P[i];
+          engB.src = I + x.eng + ".png";
+          st.classList.add("rot");
+          info.innerHTML = "<b>" + x.n + "</b>" + x.d;
+          placeTip(parts[i]);
+          info.classList.add("show");
+          // 圓環上亮點：沿圓環弧線移動到「中心 → 零件」方向與圓環的交會處
+          var W = st.offsetWidth,
+            p = parts[i],
+            px = p.offsetLeft + p.offsetWidth / 2 - W / 2,
+            py = p.offsetTop + p.offsetHeight / 2 - st.offsetHeight / 2;
+          moveDot(Math.atan2(py, px));
+          dot.classList.add("show");
+        }
+        // TIP 顯示在該零件正下方（水平置中，限制左右不超出舞台太多）
+        function placeTip(p) {
+          if (getComputedStyle(info).position !== "absolute") {
+            info.style.left = info.style.top = "";
+            return;
+          }
+          var W = st.offsetWidth,
+            gap = 10,
+            tw = info.offsetWidth,
+            left = p.offsetLeft + p.offsetWidth / 2 - tw / 2,
+            top = p.offsetTop + p.offsetHeight + gap;
+          left = Math.max(-W * 0.1, Math.min(left, W * 1.1 - tw));
+          info.style.left = left + "px";
+          info.style.top = top + "px";
+        }
+        // 亮點沿圓環走最短弧線
+        var dotAng = null,
+          dotRaf = 0,
+          dotHideAt = 0;
+        function placeDot(a) {
+          var W = st.offsetWidth,
+            R = W * 0.33 - 4;
+          dot.style.left = W / 2 + Math.cos(a) * R + "px";
+          dot.style.top = st.offsetHeight / 2 + Math.sin(a) * R + "px";
+        }
+        function moveDot(to) {
+          cancelAnimationFrame(dotRaf);
+          // 第一次出現，或已消失一段時間：直接就位，不做移動
+          if (dotAng === null || performance.now() - dotHideAt > 700) {
+            dotAng = to;
+            placeDot(to);
+            return;
+          }
+          var from = dotAng,
+            diff = Math.atan2(Math.sin(to - from), Math.cos(to - from)), // -π ~ π 最短方向
+            t0 = performance.now(),
+            dur = 100 + Math.min(Math.abs(diff) / Math.PI, 1) * 600;
+          (function step(now) {
+            var k = Math.min((now - t0) / dur, 1),
+              e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; // easeInOut
+            dotAng = from + diff * e;
+            placeDot(dotAng);
+            if (k < 1) dotRaf = requestAnimationFrame(step);
+          })(t0);
+        }
+        parts.forEach(function (p, i) {
+          p.addEventListener("pointerenter", function (e) {
+            if (e.pointerType === "mouse") setPart(i);
+          });
+          p.addEventListener("pointerleave", function (e) {
+            if (e.pointerType === "mouse") setPart(-1);
+          });
+          p.addEventListener("click", function (e) {
+            if (e.pointerType === "mouse") return;
+            setPart(active === i ? -1 : i);
+          });
         });
-        draw();
+
+        // ---- 左側手風琴：預設全收合；桌機 hover、平板/手機 click ----
+        var desk = window.matchMedia("(min-width: 1200px) and (hover: hover)");
+        function setOpen(i) {
+          items.forEach(function (it, k) {
+            var on = k === i;
+            it.classList.toggle("open", on);
+            it.querySelector("img.c").src = "./assets/img/icon/" + (on ? "delete" : "plus") + ".svg";
+          });
+        }
+        items.forEach(function (it, i) {
+          it.addEventListener("mouseenter", function () {
+            if (desk.matches) setOpen(i);
+          });
+          it.addEventListener("mouseleave", function () {
+            if (desk.matches) setOpen(-1);
+          });
+          it.querySelector(".hd").addEventListener("click", function () {
+            if (desk.matches) return;
+            setOpen(it.classList.contains("open") ? -1 : i);
+          });
+        });
+        if (desk.addEventListener)
+          desk.addEventListener("change", function () {
+            setOpen(-1);
+          });
       })();
 
       // ===== S6 車型切換 + 影片輪播（佔位圖） =====
