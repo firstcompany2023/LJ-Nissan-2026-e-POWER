@@ -90,18 +90,22 @@
       mask-image: url("./assets/img/icon/logo_text_light.svg");
     }
 
+    /* ---- 右側浮動按鈕（預約試乘 / 規格配備表） ---- */
     .side-btn {
       position: fixed;
-      right: 16px;
-      bottom: 24px;
+      right: 0;
+      top: 58%;
       z-index: 90;
       display: flex;
       flex-direction: column;
+      align-items: flex-end;
       gap: 10px;
       opacity: 0;
-      transform: translateX(70px);
+      transform: translateX(40px);
       pointer-events: none;
-      transition: 0.4s;
+      transition:
+        opacity 0.4s,
+        transform 0.4s;
     }
 
     .side-btn.show {
@@ -110,26 +114,76 @@
       pointer-events: auto;
     }
 
-    .side-btn a,
-    .side-btn button {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--g2), var(--g1));
-      border: 1px solid #ffffff60;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 4px 14px #0006;
+    .side-btn a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 22px 14px 18px;
+      color: #eeebe6;
+      font-size: 16px;
+      line-height: 1.2;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+      text-decoration: none;
+      border-radius: 10px 0 0 10px;
+      background: linear-gradient(96.42deg, rgba(9, 29, 25, 0.8) 0%, rgba(10, 36, 30, 0.8) 50%, rgba(9, 29, 25, 0.8) 100%);
+      box-shadow: 0 0 10px 0 #ffffff40;
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
     }
 
-    .side-btn svg {
-      width: 20px;
-      height: 20px;
-      fill: none;
-      stroke: #fff;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+    .side-btn a:hover {
+      box-shadow: 0 0 14px 0 #ffffff66;
+    }
+
+    .side-btn a img {
+      width: 30px;
+      height: 30px;
+      flex: none;
+      display: block;
+    }
+
+    /* 手機：窄版直式按鈕（圖示在上、文字直排） */
+    @media (max-width: 767px) {
+      .side-btn {
+        top: auto;
+        bottom: 18%;
+        gap: 8px;
+      }
+
+      .side-btn a {
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px 0;
+        width: 36px;
+        justify-content: flex-start;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        border-radius: 8px 0 0 8px;
+      }
+
+      /* 直排：一字一行（避免 writing-mode 在 flex 中高度被壓縮） */
+      .side-btn a span {
+        display: block;
+        width: 1em;
+        white-space: normal;
+        word-break: break-all;
+        line-height: 1.2;
+        letter-spacing: 0;
+        text-align: center;
+      }
+
+      .side-btn a img {
+        width: 20px;
+        height: 20px;
+      }
+
+      .side-btn a:hover {
+        transform: none;
+      }
     }
 
     /* ==========================================================================
@@ -2089,16 +2143,8 @@
   <footer class="ft">© Nissan Taiwan</footer>
 
   <div class="side-btn" id="side-btn">
-    <a href="#section-car-s6" aria-label="搭載車型"><svg viewBox="0 0 24 24">
-        <path d="M3 14l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v4h-3M3 14v4h3M3 14h18M8 18h8" />
-        <circle cx="7.5" cy="16.5" r=".6" />
-        <circle cx="16.5" cy="16.5" r=".6" />
-      </svg></a>
-    <button id="top-btn" aria-label="回到頂端">
-      <svg viewBox="0 0 24 24">
-        <path d="M6 15l6-6 6 6" />
-      </svg>
-    </button>
+    <a href="#" id="btn-reserve"><img src="./assets/img/icon/car_btn.svg" alt="" /><span>預約試乘</span></a>
+    <a href="#" id="btn-spec"><img src="./assets/img/icon/reserve_btn.svg" alt="" /><span>規格配備表</span></a>
   </div>
 
   <script>
@@ -2246,13 +2292,13 @@
       const topBtn = document.getElementById("top-btn");
       const sideBtn = document.getElementById("side-btn");
       const tvcSection = document.getElementById("section-tvc-s2");
-      const uspSection = document.getElementById("section-epower-s3");
+      const ePowerSection = document.getElementById("section-epower-s3");
 
       const isMobilePortrait = () =>
         window.matchMedia("(orientation: portrait)").matches &&
         window.innerWidth < 1199;
       const getChosenSection = () =>
-        isMobilePortrait() && uspSection ? uspSection : tvcSection;
+        isMobilePortrait() && ePowerSection ? ePowerSection : tvcSection;
 
       const handleScrollToggles = () => {
         const chosen = getChosenSection();
@@ -2286,7 +2332,8 @@
           }
         }
 
-        if (sideBtn) sideBtn.classList.toggle("show", isPassed);
+        const sidePassed = rect.top <= window.innerHeight * (isMobilePortrait() ?  1 : 0.25);
+        if (sideBtn) sideBtn.classList.toggle("show", sidePassed);
       };
 
       window.addEventListener("scroll", handleScrollToggles, {
