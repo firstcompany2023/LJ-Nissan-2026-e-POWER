@@ -224,7 +224,7 @@
       position: absolute;
       right: 5%;
       bottom: 14%;
-      width: min(15vw, 260px);
+      width: 216px;
       aspect-ratio: 16/9;
       isolation: isolate;
       cursor: pointer;
@@ -419,7 +419,7 @@
       position: absolute;
       left: 3.5%;
       top: 5.5%;
-      width: clamp(130px, 22vw, 430px);
+      width: 317px;
     }
 
     .modal .lc {
@@ -430,7 +430,7 @@
       position: absolute;
       right: 3.5%;
       bottom: 5.5%;
-      height: clamp(26px, 4.6vw, 52px);
+      height: 52px;
       filter: brightness(0) invert(1);
     }
 
@@ -438,7 +438,8 @@
     .modal .vf {
       position: relative;
       isolation: isolate;
-      width: min(70vw, calc((100dvh - 220px) * 16 / 9));
+      width: 70vw;
+      max-width: calc((100dvh - 220px) * 16 / 9);
       aspect-ratio: 16 / 9;
     }
 
@@ -477,10 +478,10 @@
 
     .modal .x {
       position: absolute;
-      right: clamp(14px, 2.4vw, 46px);
-      top: clamp(14px, 2.4vw, 40px);
-      width: clamp(18px, 1.6vw, 30px);
-      height: clamp(18px, 1.6vw, 30px);
+      right: 35px;
+      top: 35px;
+      width: 23px;
+      height: 23px;
       border: 0;
       background: none;
       padding: 0;
@@ -574,7 +575,7 @@ left: 115%;
     }
 
     #sw .swiper-slide {
-      width: clamp(280px, 55vw, 1000px);
+      width: 792px;
       transition:  opacity 0.5s, filter 0.5s;
       text-align: center;
     }
@@ -594,9 +595,9 @@ left: 115%;
       align-items: center;
       gap: 10px;
       /* Figma：padding 30/80、上方圓角 60px；小螢幕等比縮小 */
-      padding: clamp(12px, 2.1vw, 30px) clamp(16px, 5.5vw, 80px);
-      border-top-left-radius: clamp(24px, 4.2vw, 60px);
-      border-top-right-radius: clamp(24px, 4.2vw, 60px);
+      padding: 30px 79px;
+      border-top-left-radius: 60px;
+      border-top-right-radius: 60px;
       border-bottom-left-radius: 0;
       border-bottom-right-radius: 0;
       background: linear-gradient(139.09deg, rgba(255, 255, 255, 0.3) 10%, rgba(255, 255, 255, 0.5) 49.96%, rgba(255, 255, 255, 0.2) 89.92%);
@@ -616,14 +617,14 @@ left: 115%;
 
     .tab > b.tn {
       display: block;
-      font-size: 45px;
-      letter-spacing: 0.3em;
+      font-size: 33.67px;
+      letter-spacing: 70%;
     }
 
     .tab > span.tz {
       display: block;
-      font-size: 40px;
-      letter-spacing: 0.1em;
+      font-size: 29.93px;
+      letter-spacing: 25%;
     }
 
     /* 標題兩側三角形 */
@@ -631,7 +632,7 @@ left: 115%;
       position: absolute;
       bottom: 0;
       width: 16%;
-      height: clamp(12px, 1.9vw, 28px);
+      height: 27px;
       /* 不使用半透明外發光，避免三角形視覺上被背景顏色影響 */
       isolation: isolate;
       pointer-events: none;
@@ -687,7 +688,7 @@ left: 115%;
     .card {
       position: relative;
       border-radius: 22px;
-      padding: clamp(10px, 1.4vw, 22px);
+      padding: 20px;
       background: linear-gradient(139.09deg, rgba(255, 255, 255, 0.1) 10%, rgba(255, 255, 255, 0.2) 49.96%, rgba(255, 255, 255, 0.05) 89.92%);
       border: 1px solid #ffffff66;
       box-shadow:
@@ -719,7 +720,7 @@ left: 115%;
       right: 0;
       bottom: 0;
       font-style: normal;
-      font-size: clamp(8px, 0.8vw, 12px);
+      font-size: 12px;
       padding: 4px;
       background: #000b;
       color: #ddd;
@@ -728,13 +729,13 @@ left: 115%;
     .card h2 {
       color: #fff;
       font-weight: 500;
-      font-size: clamp(13px, 1.45vw, 22px);
-      margin: clamp(10px, 1.4vw, 22px) 0 8px;
+      font-size: 30px;
+      margin: 20px 0 8px;
     }
 
     .card p {
       color: #9aa5a2;
-      font-size: clamp(9px, 0.78vw, 13px);
+      font-size: 15px;
       line-height: 1.7;
       margin: 0 8%;
     }
@@ -743,7 +744,7 @@ left: 115%;
     .nav {
       display: flex;
       justify-content: center;
-      gap: clamp(48px, 9vw, 140px);
+      gap: 130px;
       margin-top: 36px;
       position: relative;
     }
@@ -849,13 +850,13 @@ left: 115%;
     }
 
     .band img {
-      height: clamp(30px, 30px, 50px);
+      height: 30px;
       filter: brightness(0) invert(1);
     }
 
     .band h3 {
       margin: 0;
-      font-size: clamp(30px, 30px, 40px);
+      font-size: 30px;
       font-weight: 400;
       letter-spacing: 0.12em;
     }
@@ -863,14 +864,14 @@ left: 115%;
     .band p {
       max-width: 760px;
       margin: 14px auto 0;
-      font-size: clamp(16px, 16px, 20px);
+      font-size: 16px;
       line-height: 1.9;
       color: #e4f3f0;
     }
 
     .light {
       background: #f4f8f7;
-      padding: clamp(28px, 3.5vw, 56px) clamp(16px, 5vw, 90px) clamp(30px, 4vw, 60px);
+      padding: 50px 72px 58px;
     }
 
     .light + .light {
@@ -882,14 +883,14 @@ left: 115%;
       font-weight: 400;
       letter-spacing: 0.2em;
       color: #17463a;
-      font-size: clamp(14px, 1.5vw, 22px);
-      margin: 0 0 clamp(18px, 2.4vw, 34px);
+      font-size: 22px;
+      margin: 0 0 34px;
     }
 
     .hl {
       display: flex;
       align-items: center;
-      gap: clamp(8px, 1.4vw, 22px);
+      gap: 20px;
       max-width: 1180px;
       margin: 0 auto;
     }
@@ -899,7 +900,7 @@ left: 115%;
       min-width: 0;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: clamp(10px, 1.4vw, 20px);
+      gap: 20px;
       align-items: start;
     }
 
@@ -921,7 +922,7 @@ left: 115%;
     .hl-card h5 {
       margin: 0;
       padding: 4px 6px 2px;
-      font-size: clamp(11px, 1vw, 14px);
+      font-size: 14px;
       font-weight: 500;
       color: #333;
       display: flex;
@@ -946,21 +947,21 @@ left: 115%;
 
     .hl-card h6 {
       margin: 8px 6px 2px;
-      font-size: clamp(11px, 1vw, 14px);
+      font-size: 14px;
       font-weight: 500;
       color: #333;
     }
 
     .hl-card p {
       margin: 0 6px 8px;
-      font-size: clamp(8px, 0.72vw, 11px);
+      font-size: 10px;
       line-height: 1.7;
       color: #666;
     }
 
     .arr {
-      width: clamp(24px, 2.2vw, 32px);
-      height: clamp(40px, 3.4vw, 50px);
+      width: 32px;
+      height: 49px;
       flex: none;
       border-radius: 4px;
       border: 0;
@@ -995,8 +996,8 @@ left: 115%;
       font-weight: 400;
       letter-spacing: 0.2em;
       color: #17463a;
-      font-size: clamp(14px, 1.5vw, 22px);
-      margin: 0 0 clamp(18px, 2.4vw, 34px);
+      font-size: 22px;
+      margin: 0 0 34px;
     }
 
     .hl-card {
@@ -1031,9 +1032,9 @@ left: 115%;
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      width: clamp(26px, 3.1vw, 60px);
-      height: clamp(44px, 5.2vw, 100px);
-      border-radius: clamp(6px, 0.6vw, 10px);
+      width: 45px;
+      height: 75px;
+      border-radius: 9px;
       background: linear-gradient(201.04deg, #1f5446 8.71%, #2a7068 50.16%, #1f5446 91.61%);
       border-bottom: 2.31px solid #0e2b25;
       box-shadow: none;
@@ -1056,8 +1057,8 @@ left: 115%;
     }
 
     .hl .arr svg {
-      width: clamp(14px, 1.4vw, 26px);
-      height: clamp(14px, 1.4vw, 26px);
+      width: 20px;
+      height: 20px;
       stroke-width: 3.4;
     }
 
@@ -1071,7 +1072,7 @@ left: 115%;
       background-size: cover;
       background-repeat: no-repeat;
       color: #fff;
-      padding: clamp(80px, 9vw, 150px) clamp(16px, 6vw, 110px);
+      padding: 130px 86px;
       overflow: hidden;
       overflow: clip;
       overflow-clip-margin: 0px;
@@ -1083,44 +1084,44 @@ left: 115%;
       position: absolute;
       left: -5%;
       width: 110%;
-      height: clamp(24px, 3.2vw, 50px);
+      height: 46px;
       background: #f4f8f7;
       z-index: 2;
     }
 
     #section-5in1-s4:before {
       top: -1px;
-      height: calc(clamp(24px, 3.2vw, 50px) + 1px);
+      height: calc(46px + 1px);
       border-radius: 0 0 50% 50% / 0 0 100% 100%;
       box-shadow: 0 3px 14px #4fd6bd99;
     }
 
     #section-5in1-s4:after {
       bottom: -1px;
-      height: calc(clamp(24px, 3.2vw, 50px) + 1px);
+      height: calc(46px + 1px);
       border-radius: 50% 50% 0 0 / 100% 100% 0 0;
       box-shadow: 0 -3px 14px #4fd6bd99;
     }
 
     .s4h {
       max-width: 1180px;
-      margin: 0 auto clamp(30px, 5vw, 70px);
+      margin: 0 auto 70px;
       position: relative;
       z-index: 1;
     }
 
     .s4h i {
       display: block;
-      width: clamp(48px, 5.6vw, 80px);
+      width: 80px;
       height: 3px;
       background: linear-gradient(120.17deg, #669ea0 13.24%, #315558 86.76%);
-      margin-bottom: clamp(14px, 1.8vw, 26px);
+      margin-bottom: 26px;
     }
 
     .s4h span {
       display: inline-flex;
       align-items: center;
-      font-size: clamp(28px, 3.5vw, 40px);
+      font-size: 40px;
       line-height: 1;
       letter-spacing: 0.15em;
     }
@@ -1137,8 +1138,8 @@ left: 115%;
       max-width: 1180px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(300px, 34%) 1fr;
-      gap: clamp(20px, 4vw, 60px);
+      grid-template-columns: minmax(300px, 40%) 1fr;
+      gap: 58px;
       align-items: center;
       position: relative;
       z-index: 1;
@@ -1153,16 +1154,35 @@ left: 115%;
     .ai {
       padding-top: 8px;
       padding-bottom: 8px;
-      border-radius: 5px;
+      border-radius: 16px;
       overflow: hidden;
       cursor: pointer;
       border: 1px solid #ffffff14;
-      background: linear-gradient(90deg, #122c36, #143744);
+      background: linear-gradient(120.17deg, #23363A 13.24%, #1B292D 86.76%);
+      border: 1px solid;
+      border-image-source: linear-gradient(120.17deg, rgba(92, 132, 136, 0.85) 13.24%, rgba(49, 73, 78, 0.85) 86.76%);
     }
 
-    .ai:nth-child(3),
+    .ai:nth-child(2) {
+      background: linear-gradient(90deg, #204653 0%, #142C36 100%);
+      border: 1px solid;
+      border-image-source: linear-gradient(120.17deg, rgba(62, 92, 98, 0.85) 13.24%, rgba(49, 73, 78, 0.85) 86.76%);
+    }
+
+    .ai:nth-child(3) {
+      background: linear-gradient(90deg, #1B5653 0%, #103532 100%);
+      border: 1px solid;
+      border-image-source: linear-gradient(120.17deg, rgba(62, 92, 98, 0.85) 13.24%, rgba(49, 73, 78, 0.85) 86.76%);
+    }
+    .ai:nth-child(4) {
+      background: linear-gradient(90deg, #204653 0%, #142C36 100%);
+      border: 1px solid;
+      border-image-source: linear-gradient(120.17deg, rgba(62, 92, 98, 0.85) 13.24%, rgba(49, 73, 78, 0.85) 86.76%);
+    }
     .ai:nth-child(5) {
-      background: linear-gradient(90deg, #10453d, #135b50);
+      background: linear-gradient(90deg, #24636A 0%, #133C43 100%);
+      border: 1px solid;
+      border-image-source: linear-gradient(120.17deg, rgba(62, 92, 98, 0.85) 13.24%, rgba(49, 73, 78, 0.85) 86.76%);
     }
 
     .ai.on {
@@ -1175,21 +1195,22 @@ left: 115%;
       align-items: center;
       gap: 14px;
       min-height: 50px;
-      padding: 12px 16px 12px 64px;
-      font-size: clamp(11px, 1vw, 14px);
+      padding: 12px 16px 12px 80px;
+      font-size: 25px;
       letter-spacing: 0.1em;
       width: 100%;
       background: none;
       border: 0;
       color: #fff;
       text-align: left;
+      cursor: pointer;
     }
 
     .ai .hd img.n {
       position: absolute;
       left: 14px;
       top: 9px;
-      height: 14px;
+      height: 25px;
       width: auto;
       opacity: 0.9;
     }
@@ -1198,7 +1219,7 @@ left: 115%;
     .ai .hd::before {
       content: "";
       position: absolute;
-      left: 38px;
+      left: 45px;
       top: 0;
       bottom: 0;
       border-left: 1px solid #72989c66;
@@ -1217,21 +1238,22 @@ left: 115%;
       max-height: 0;
       overflow: hidden;
       transition: max-height 0.4s;
-      font-size: clamp(9px, 0.8vw, 11px);
+      font-size: 20px;
       line-height: 1.8;
       color: #9fb8b3;
       padding: 0 16px 0 64px;
     }
 
     .ai.open .bd {
-      max-height: 120px;
+      max-height: 200px;
       padding-bottom: 12px;
     }
 
     .stage {
       position: relative;
       aspect-ratio: 1;
-      width: min(100%, 460px);
+      width: 100%;
+      max-width: 460px;
       margin: auto;
     }
 
@@ -1319,7 +1341,7 @@ left: 115%;
       background: #0a1614f2;
       border-radius: 4px;
       padding: 8px 10px;
-      font-size: clamp(7px, 0.66vw, 10px);
+      font-size: 10px;
       line-height: 1.7;
       color: #cfe0dc;
       z-index: 3;
@@ -1456,11 +1478,6 @@ left: 115%;
       opacity: 1;
     }
 
-    /* 手風琴：預設全部收合 */
-    .ai .hd {
-      cursor: pointer;
-    }
-
     .ai.open {
       border-color: #6fe3cb88;
     }
@@ -1500,18 +1517,18 @@ left: 115%;
     }
 
     .s6t {
-      padding: clamp(40px, 5vw, 90px) 20px 0;
+      padding: 72px 20px 0;
     }
 
     .s6t > img {
-      width: clamp(170px, 19vw, 310px);
+      width: 274px;
       margin: 0 auto;
       display: block;
     }
 
     .s6t h3 {
-      margin: 6px 0 clamp(14px, 2vw, 30px);
-      font-size: clamp(12px, 1.4vw, 22px);
+      margin: 6px 0 29px;
+      font-size: 20px;
       color: #2b3a36;
       font-weight: 600;
       letter-spacing: 0.35em;
@@ -1520,7 +1537,7 @@ left: 115%;
     .cars {
       display: flex;
       justify-content: center;
-      gap: clamp(20px, 6vw, 110px);
+      gap: 86px;
       max-width: 1000px;
       margin: auto;
     }
@@ -1533,7 +1550,8 @@ left: 115%;
       background: none;
       border: 0;
       padding: 0;
-      width: min(42%, 420px);
+      width: 42%;
+      max-width: 420px;
     }
 
     /* 車圖下方眩光：梯形，從車身下緣延伸到標題 */
@@ -1585,12 +1603,12 @@ left: 115%;
     }
 
     .cb .lb div img {
-      height: clamp(9px, 0.9vw, 13px);
+      height: 13px;
     }
 
     .cb .lb span {
       display: block;
-      font-size: clamp(14px, 14px, 20px);
+      font-size: 14px;
       color: #555;
       letter-spacing: 0.2em;
       margin-top: 3px;
@@ -1603,8 +1621,8 @@ left: 115%;
     .band6 {
       position: relative;
       isolation: isolate;
-      margin-top: clamp(0px, 0px, 5px);
-      padding: clamp(26px, 3.4vw, 56px) clamp(14px, 4vw, 70px) clamp(30px, 4vw, 60px);
+      margin-top: 0px;
+      padding: 49px 58px 58px;
       background-image: url(./assets/img/epower/bg.jpg);
       background-position: center;
       background-size: cover;
@@ -1629,7 +1647,7 @@ left: 115%;
     .s6w {
       display: flex;
       align-items: center;
-      gap: clamp(6px, 1.4vw, 24px);
+      gap: 20px;
       max-width: 1180px;
       margin: auto;
     }
@@ -1644,8 +1662,8 @@ left: 115%;
     .s6a {
       position: relative;
       flex: none;
-      width: clamp(22px, 2.2vw, 40px);
-      height: clamp(40px, 3.6vw, 64px);
+      width: 32px;
+      height: 52px;
       padding: 0;
       border: 0;
       background: none;
@@ -1656,7 +1674,7 @@ left: 115%;
       position: absolute;
       inset: 0;
       margin: auto;
-      width: clamp(12px, 1.1vw, 20px);
+      width: 16px;
       height: auto;
       display: block;
       transition: opacity 300ms ease-out;
@@ -1705,8 +1723,8 @@ left: 115%;
     .vd span {
       position: relative;
       display: block;
-      padding: clamp(12px, 1.3vw, 22px) clamp(14px, 1.3vw, 26px);
-      font-size: clamp(13px, 1.3vw, 24px);
+      padding: 19px 19px;
+      font-size: 19px;
       line-height: 1.3;
       color: #fff;
       background: linear-gradient(90deg, #000000 0%, #18302e 48%, #000000 100%);
@@ -1731,11 +1749,11 @@ left: 115%;
       display: flex;
       gap: 12px;
       justify-content: center;
-      margin-top: clamp(18px, 2.4vw, 34px);
+      margin-top: 34px;
     }
 
     .s6btn {
-      gap: clamp(14px, 1.6vw, 30px);
+      gap: 23px;
     }
 
     .s6btn a {
@@ -1746,10 +1764,10 @@ left: 115%;
       align-items: center;
       justify-content: center;
       gap: 5px;
-      width: clamp(130px, 16.8vw, 322px);
-      min-height: clamp(34px, 2.7vw, 52px);
+      width: 242px;
+      min-height: 39px;
       padding: 6px 16px;
-      font-size: clamp(11px, 0.9vw, 17px);
+      font-size: 13px;
       color: #fff;
       text-decoration: none;
       letter-spacing: 0.08em;
@@ -1776,8 +1794,8 @@ left: 115%;
     }
 
     .s6btn a img {
-      width: clamp(16px, 1.3vw, 24px);
-      height: clamp(16px, 1.3vw, 24px);
+      width: 19px;
+      height: 19px;
       display: block;
       filter: brightness(0) invert(1);
     }
@@ -1798,12 +1816,12 @@ left: 115%;
        ========================================================================== */
     #section-question-s7 {
       background: #f4f8f7;
-      padding: clamp(48px, 6vw, 90px) 20px clamp(56px, 7vw, 110px);
+      padding: 86px 20px 101px;
     }
 
     #section-question-s7 h3 {
       max-width: 900px;
-      margin: 0 auto clamp(24px, 3vw, 44px);
+      margin: 0 auto 43px;
       text-align: left;
       color: #28594c;
       font-size: 36px;
@@ -1901,23 +1919,67 @@ left: 115%;
       }
     }
 
-    /* ---- 大螢幕斷點 (max-width: 1440px) ---- */
-    @media (max-width: 1440px) {
-      .tab > b.tn {
-        font-size: 33.67px;
-        letter-spacing: 70%;
-      }
-
-      .tab > span.tz {
-        font-size: 29.93px;
-        letter-spacing: 25%;
-      }
-    }
-
-    /* ---- 筆電與平板橫向 (max-width: 1199px) ---- */
-    @media (max-width: 1199px) {
+/* ---- 平板區間 (768px ~ 1199px) ---- */
+    @media (min-width: 768px) and (max-width: 1199px) {
+      /* 頁首導航 */
       #web-header {
         display: none !important;
+      }
+
+      /* S1 主視覺與影片彈窗 */
+      .modal .lt {
+        width: 225px;
+      }
+
+      .modal img.lg {
+        height: 47px;
+      }
+
+      .modal .x {
+        right: 25px;
+        top: 25px;
+        width: 18px;
+        height: 18px;
+      }
+
+      .s1-thumb {
+        width: 154px;
+      }
+
+      /* S2 TVC 影音輪播 */
+      #sw .swiper-slide {
+        width: 590px;
+      }
+
+      .tab {
+        padding: 22px 56px;
+        border-top-left-radius: 43px;
+        border-top-right-radius: 43px;
+      }
+
+      .tab .wing {
+        height: 19px;
+      }
+
+      .card {
+        padding: 14px;
+      }
+
+      .card em {
+        font-size: 8px;
+      }
+
+      .card h2 {
+        font-size: 24px;
+        margin: 14px 0 8px;
+      }
+
+      .card p {
+        font-size: 12px;
+      }
+
+      .nav {
+        gap: 92px;
       }
 
       .tab > b.tn {
@@ -1930,70 +1992,179 @@ left: 115%;
         letter-spacing: 25%;
       }
 
-      /* S3 */
+      /* S3 e-POWER */
+      .light {
+        padding: 36px 51px 41px;
+      }
+
+      .light h4.t {
+        font-size: 15px;
+        margin: 0 0 25px;
+      }
+
+      .hl {
+        gap: 16px;
+        justify-content: center;
+      }
+
       .hl-track {
+        gap: 14px;
         grid-template-columns: 1fr;
         max-width: 300px;
         margin: auto;
       }
 
-      .hl {
-        justify-content: center;
+      .hl-card h5 {
+        font-size: 11px;
       }
-    }
 
-    /* ---- 平板區間 (768px ~ 1199px) ---- */
-    @media (min-width: 768px) and (max-width: 1199px) {
-      .hl {
-        gap: 16px;
+      .hl-card h6 {
+        font-size: 11px;
+      }
+
+      .hl-card p {
+        font-size: 8px;
+      }
+
+      .arr {
+        width: 24px;
+        height: 40px;
+      }
+
+      .hl .swiper-slide h4.t {
+        font-size: 15px;
+        margin: 0 0 25px;
+      }
+
+      .hl .arr {
+        width: 47px;
+        height: 76px;
+        border-radius: 6px;
+      }
+
+      .hl .arr svg {
+        width: 14px;
+        height: 14px;
       }
 
       .hl .swiper {
         flex: 0 1 300px;
         width: 300px;
-        margin: 0; /* 覆蓋 Swiper 預設的 margin:auto，避免把按鈕推到兩側 */
+        margin: 0;
       }
-
-      .hl .arr {
-        width: clamp(36px, 4.6vw, 52px);
-        height: clamp(60px, 7.4vw, 84px);
-      }
-
 
       .band {
         padding: 85px 20px;
       }
 
-    }
+      /* S4 5-in-1 */
+      #section-5in1-s4 {
+        padding: 92px 61px;
+      }
 
-    @media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+      #section-5in1-s4:before,
+      #section-5in1-s4:after {
+        height: 33px;
+      }
+
+      #section-5in1-s4:before {
+        height: calc(33px + 1px);
+      }
+
+      #section-5in1-s4:after {
+        height: calc(33px + 1px);
+      }
+
+      .s4h {
+        margin: 0 auto 51px;
+      }
+
+      .s4h i {
+        width: 57px;
+        margin-bottom: 18px;
+      }
+
       .s4h span {
         font-size: 20px;
       }
-    }
 
-    /* ---- 手機與平板直屏 (max-width: 767px) / 平板直屏 ---- */
-    @media (max-width: 767px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
       .s4w {
-        grid-template-columns: minmax(0, 1fr);
         gap: 0;
-      }
-
-      .stage {
-        order: -1;
-        width: min(100%, 460px);
-        margin: 0 auto 60px;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .info {
         font-size: 8px;
       }
 
-      /* S6：只顯示選中的車，眩光回到標籤 */
+      .stage {
+        order: -1;
+        width: 100%;
+        max-width: 460px;
+        margin: 0 auto 60px;
+      }
+
+      /* S6 搭載車型 */
+      .s6t {
+        padding: 51px 20px 0;
+      }
+
+      .s6t > img {
+        width: 195px;
+      }
+
+      .s6t h3 {
+        margin: 6px 0 20px;
+        font-size: 14px;
+      }
+
       .cars {
-        flex-wrap: wrap;
         gap: 0;
+        flex-wrap: wrap;
         max-width: 520px;
+      }
+
+      .cb .lb div img {
+        height: 14px;
+        width: auto;
+      }
+
+      .band6 {
+        padding: 35px 41px 41px;
+      }
+
+      .s6w {
+        gap: 14px;
+      }
+
+      .s6a {
+        width: 23px;
+        height: 40px;
+      }
+
+      .s6a img {
+        width: 12px;
+      }
+
+      .vd span {
+        padding: 13px 14px;
+        font-size: 13px;
+      }
+
+      .s6btn {
+        margin-top: 25px;
+        gap: 16px;
+      }
+
+      .s6btn a {
+        width: 172px;
+        min-height: 34px;
+        font-size: 11px;
+      }
+
+      .s6btn a img {
+        width: 16px;
+        height: 16px;
       }
 
       .cb {
@@ -2002,17 +2173,6 @@ left: 115%;
 
       .cb::before {
         display: none;
-      }
-
-      .cb:not(.on) img.c {
-        display: none;
-      }
-
-      .cb.on img.c {
-        order: 0;
-        flex: 0 0 100%;
-        width: min(86%, 440px);
-        margin: 0 auto;
       }
 
       .cb .lb {
@@ -2031,11 +2191,6 @@ left: 115%;
         gap: 12px;
       }
 
-      .cb .lb div img {
-        height: clamp(10px, 1.7vw, 14px);
-        width: auto;
-      }
-
       .cb .lb span {
         margin-top: 5px;
       }
@@ -2047,6 +2202,28 @@ left: 115%;
         background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(75, 154, 149, 0.25) 70%, rgba(255, 255, 255, 0.5) 100%);
       }
 
+      /* S7 FAQ */
+      #section-question-s7 {
+        padding: 61px 20px 72px;
+      }
+
+      #section-question-s7 h3 {
+        margin: 0 auto 31px;
+      }
+
+      /* 其他 */
+      .cb:not(.on) img.c {
+        display: none;
+      }
+
+      .cb.on img.c {
+        order: 0;
+        flex: 0 0 100%;
+        width: 86%;
+        max-width: 440px;
+        margin: 0 auto;
+      }
+
       .cb.x.on .lb {
         background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(130, 110, 86, 0.25) 70%, rgba(255, 255, 255, 0.5) 100%);
       }
@@ -2054,6 +2231,7 @@ left: 115%;
 
     /* ---- 手機直屏裝置 (<= 767px) ---- */
     @media (max-width: 767px) {
+      /* 通用元件 */
       /* 側邊浮動按鈕：窄版直式按鈕（圖示在上、文字直排） */
       .side-btn {
         top: auto;
@@ -2072,17 +2250,6 @@ left: 115%;
         border-radius: 8px 0 0 8px;
       }
 
-      /* 直排：一字一行（避免 writing-mode 在 flex 中高度被壓縮） */
-      .side-btn a span {
-        display: block;
-        width: 1em;
-        white-space: normal;
-        word-break: break-all;
-        line-height: 1.2;
-        letter-spacing: 0;
-        text-align: center;
-      }
-
       .side-btn a img {
         width: 20px;
         height: 20px;
@@ -2092,7 +2259,29 @@ left: 115%;
         transform: none;
       }
 
-      /* S1 Banner */
+      /* 頁首導航 */
+      #web-header {
+        display: none !important;
+      }
+
+      /* S1 主視覺與影片彈窗 */
+      .modal .lt {
+        width: 130px;
+        display: none;
+      }
+
+      .modal img.lg {
+        height: 26px;
+        position: static;
+      }
+
+      .modal .x {
+        right: 14px;
+        top: 14px;
+        width: 18px;
+        height: 18px;
+      }
+
       #section-banner-s1 {
         background: #0a1c19;
       }
@@ -2129,17 +2318,12 @@ left: 115%;
         padding: 6px 0 0;
       }
 
-      /* S1 Modal */
       .modal .fr {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         gap: 56px;
-      }
-
-      .modal .lt {
-        display: none;
       }
 
       .modal .lc {
@@ -2157,11 +2341,6 @@ left: 115%;
 
       .modal .vf::after {
         inset: -8px;
-      }
-
-      .modal img.lg {
-        position: static;
-        height: 26px;
       }
 
       .modal .tri.big {
@@ -2184,15 +2363,40 @@ left: 115%;
         height: 18vh;
       }
 
-      /* S2 TVC */
-      #section-tvc-s2 h1 {
-        font-size: 25px;
-        margin-bottom: 20px;
+      /* S2 TVC 影音輪播 */
+      #sw .swiper-slide {
+        width: 296px;
       }
 
-      #section-tvc-s2 h1::before {
-        width: 110px;
-        height: 110px;
+      .tab {
+        padding: 12px 22px;
+        border-top-left-radius: 24px;
+        border-top-right-radius: 24px;
+      }
+
+      .tab .wing {
+        height: 12px;
+      }
+
+      .card {
+        padding: 10px;
+      }
+
+      .card em {
+        font-size: 8px;
+      }
+
+      .card h2 {
+        font-size: 16px;
+        margin: 10px 0 8px;
+      }
+
+      .card p {
+        font-size: 12px;
+      }
+
+      .nav {
+        gap: 48px;
       }
 
       .tab > b.tn {
@@ -2203,6 +2407,16 @@ left: 115%;
       .tab > span.tz {
         font-size: 12px;
         letter-spacing: 25%;
+      }
+
+      #section-tvc-s2 h1 {
+        font-size: 25px;
+        margin-bottom: 20px;
+      }
+
+      #section-tvc-s2 h1::before {
+        width: 110px;
+        height: 110px;
       }
 
       .nav::before {
@@ -2233,30 +2447,58 @@ left: 115%;
       }
 
       /* S3 e-POWER */
+      .light {
+        padding: 28px 20px 30px;
+      }
+
+      .light h4.t {
+        font-size: 14px;
+        margin: 0 0 18px;
+      }
+
       .hl {
-        flex-wrap: wrap;
-        justify-content: center;
         gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
       }
 
       .hl-track {
+        gap: 10px;
+        grid-template-columns: 1fr;
+        max-width: none;
+        margin: auto;
         width: 100%;
         order: 1;
         flex: none;
-        max-width: none;
       }
 
-      .hl .swiper {
-        width: 100%;
-        order: 1;
-        flex: none;
+      .hl-card h5 {
+        font-size: 11px;
+      }
+
+      .hl-card h6 {
+        font-size: 11px;
+      }
+
+      .hl-card p {
+        font-size: 8px;
+      }
+
+      .arr {
+        width: 24px;
+        height: 40px;
+      }
+
+      .hl .swiper-slide h4.t {
+        font-size: 14px;
+        margin: 0 0 18px;
       }
 
       .hl .arr {
-        order: 2;
-        width: clamp(72px, 25vw, 100px);
+        width: 98px;
         height: 38px;
         border-radius: 6px;
+        order: 2;
       }
 
       .hl .arr svg {
@@ -2264,6 +2506,11 @@ left: 115%;
         height: 16px;
       }
 
+      .hl .swiper {
+        width: 100%;
+        order: 1;
+        flex: none;
+      }
 
       .band {
         padding: 105px 20px;
@@ -2283,77 +2530,191 @@ left: 115%;
       }
 
       /* S4 5-in-1 */
-      .s4h span {
-        font-size: 16px;
-      }
-
       #section-5in1-s4 {
+        padding: 80px 24px;
         padding-top: 72px;
         padding-bottom: 72px;
       }
 
+      #section-5in1-s4:before,
+      #section-5in1-s4:after {
+        height: 24px;
+      }
+
+      #section-5in1-s4:before {
+        height: calc(24px + 1px);
+      }
+
+      #section-5in1-s4:after {
+        height: calc(24px + 1px);
+      }
+
+      .s4h {
+        margin: 0 auto 30px;
+      }
+
+      .s4h i {
+        width: 48px;
+        margin-bottom: 14px;
+      }
+
+      .s4h span {
+        font-size: 16px;
+      }
+
+      .s4w {
+        gap: 0;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
       .ai .hd {
+        font-size: 18px;
         min-height: 44px;
         padding: 10px 12px 10px 52px;
-        font-size: 12px;
-      }
-
-      .ai .hd img.n {
-        left: 10px;
-        top: 8px;
-        height: 12px;
-      }
-
-      .ai .hd::before {
-        left: 30px;
       }
 
       .ai .bd {
+        font-size: 14px;
         padding-left: 52px;
       }
 
       .info {
+        font-size: 8px;
         width: 62%;
         padding: 6px 8px;
+      }
+
+      .stage {
+        order: -1;
+        width: 100%;
+        max-width: 460px;
+        margin: 0 auto 60px;
+      }
+
+      .ai .hd img.n {
+        left: 10px;
+        top: 5px;
+        height: 20px;
+      }
+
+      .ai .hd::before {
+        left: 35px;
       }
 
       .stage .r1 {
         box-shadow: 0px 0px 60px 0px #3d969d66;
       }
 
-      /* S6 Car */
+      /* S6 搭載車型 */
+      .s6t {
+        padding: 40px 20px 0;
+      }
+
+      .s6t > img {
+        width: 170px;
+      }
+
+      .s6t h3 {
+        margin: 6px 0 14px;
+        font-size: 12px;
+      }
+
+      .cars {
+        gap: 0;
+        flex-wrap: wrap;
+        max-width: 520px;
+      }
+
+      .cb .lb div img {
+        height: 10px;
+        width: auto;
+      }
+
+      .band6 {
+        padding: 26px 16px 30px;
+      }
+
+      .s6w {
+        gap: 6px;
+        position: relative;
+      }
+
+      .s6a {
+        width: 26px;
+        height: 40px;
+        position: absolute;
+        z-index: 3;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      .s6a img {
+        width: 11px;
+      }
+
+      .vd span {
+        padding: 12px 14px;
+        font-size: 13px;
+      }
+
+      .s6btn {
+        margin-top: 18px;
+        gap: 10px;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0 10px;
+      }
+
+      .s6btn a {
+        width: 130px;
+        min-height: 34px;
+        font-size: 11px;
+      }
+
+      .s6btn a img {
+        width: 16px;
+        height: 16px;
+      }
+
+      .cb {
+        display: contents;
+      }
+
+      .cb::before {
+        display: none;
+      }
+
       .cb .lb {
+        order: 1;
+        width: 50%;
+        margin-top: 0;
+        opacity: 0.45;
+        transform: scale(0.9);
         height: 104px;
         padding-top: 10%;
       }
 
-      .s6btn {
+      /* 垂直三行：e-POWER / 車型 Logo / 副標 */
+      .cb .lb div {
         flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-        padding: 0 10px;
+        gap: 12px;
+      }
+
+      .cb .lb span {
+        margin-top: 5px;
+      }
+
+      .cb.on .lb {
+        opacity: 1;
+        transform: none;
+        clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(75, 154, 149, 0.25) 70%, rgba(255, 255, 255, 0.5) 100%);
       }
 
       .band6 .s6btn a {
         width: 100%;
         padding: 8px;
         font-size: 12px;
-      }
-
-      .s6w {
-        position: relative;
-      }
-
-      .s6a {
-        position: absolute;
-        z-index: 3;
-        top: 50%;
-        width: 26px;
-        transform: translateY(-50%);
-      }
-
-      .s6a img {
-        width: 11px;
       }
 
       .s6a.l {
@@ -2370,11 +2731,13 @@ left: 115%;
 
       /* S7 FAQ */
       #section-question-s7 {
+        padding: 48px 20px 56px;
         padding-left: 16px;
         padding-right: 16px;
       }
 
       #section-question-s7 h3 {
+        margin: 0 auto 24px;
         font-size: 28px;
         word-break: keep-all;
       }
@@ -2391,15 +2754,35 @@ left: 115%;
       .fi.on .a {
         max-height: 600px;
       }
+
+      /* 其他 */
+      .cb:not(.on) img.c {
+        display: none;
+      }
+
+      .cb.on img.c {
+        order: 0;
+        flex: 0 0 100%;
+        width: 86%;
+        max-width: 440px;
+        margin: 0 auto;
+      }
+
+      .cb.x.on .lb {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(130, 110, 86, 0.25) 70%, rgba(255, 255, 255, 0.5) 100%);
+      }
+
+      /* 直排：一字一行（避免 writing-mode 在 flex 中高度被壓縮） */
+      .side-btn a span {
+        display: block;
+        width: 1em;
+        white-space: normal;
+        word-break: break-all;
+        line-height: 1.2;
+        letter-spacing: 0;
+        text-align: center;
+      }
     }
-
-    /* 手機橫屏裝置 */
-    @media (max-width: 960px) and (orientation: landscape) and (max-height: 500px) {}
-
-    @media (max-width: 375px) {}
-
-    /* SE手機橫屏裝置 */
-    @media (max-width: 667px) and (orientation: landscape) and (max-height: 375px) {}
 
   </style>
 
@@ -2738,8 +3121,7 @@ left: 115%;
       const ePowerSection = document.getElementById("section-epower-s3");
 
       const isMobilePortrait = () =>
-        window.matchMedia("(orientation: portrait)").matches &&
-        window.innerWidth < 1199;
+        window.innerWidth <= 1199;
       const getChosenSection = () =>
         isMobilePortrait() && ePowerSection ? ePowerSection : tvcSection;
 
@@ -3307,7 +3689,7 @@ left: 115%;
           spaceBetween: 16,
           breakpoints: {
             768: { slidesPerView: 2 },
-            1100: { slidesPerView: 3 },
+            1200: { slidesPerView: 3 },
           },
         });
         document.getElementById("s6p").onclick = function () {
