@@ -1078,14 +1078,14 @@
 
     @media (max-width: 767px) {
       .hl .arr {
-        width: 34px;
-        height: 26px;
-        border-radius: 5px;
+        width: clamp(72px, 25vw, 100px);
+        height: 38px;
+        border-radius: 6px;
       }
 
       .hl .arr svg {
-        width: 14px;
-        height: 14px;
+        width: 16px;
+        height: 16px;
       }
     }
 
@@ -1977,6 +1977,24 @@
       }
     }
 
+    /* S3 平板：按鈕緊貼內容兩側、尺寸加寬 */
+    @media (min-width: 768px) and (max-width: 1199px) {
+      .hl {
+        gap: 16px;
+      }
+
+      .hl .swiper {
+        flex: 0 1 300px;
+        width: 300px;
+        margin: 0; /* 覆蓋 Swiper 預設的 margin:auto，避免把按鈕推到兩側 */
+      }
+
+      .hl .arr {
+        width: clamp(36px, 4.6vw, 52px);
+        height: clamp(60px, 7.4vw, 84px);
+      }
+    }
+
     /* 平板直屏裝置 */
     @media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
       .s4h span {
@@ -2221,10 +2239,15 @@
         flex: none;
       }
 
+      .hl {
+        justify-content: center;
+        gap: 10px;
+      }
+
       .hl .arr {
         order: 2;
-        width: 34px;
-        height: 26px;
+        width: clamp(72px, 25vw, 100px);
+        height: 38px;
       }
 
       .band .tt:before {
