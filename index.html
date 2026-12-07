@@ -1511,12 +1511,7 @@
       margin-top: clamp(0px, 1vw, 10px);
       padding: clamp(26px, 3.4vw, 56px) clamp(14px, 4vw, 70px) clamp(30px, 4vw, 60px);
       transition: background 0.5s;
-      background: linear-gradient(
-        115deg,
-        #0c3b33 0,
-        #06201b 45%,
-        #05140f 100%
-      );
+      background: url(./assets/img/epower/bg.jpg) center/cover;
     }
 
     .band6.x {
@@ -1559,27 +1554,55 @@
       stroke-linejoin: round;
     }
 
+    /* 幻燈片內容 */
     .vd {
       position: relative;
-      border: 4px solid #ffffff40;
-      border-radius: 10px;
-      overflow: hidden;
-      aspect-ratio: 16/10;
-      background: #000 center top / 100% auto no-repeat;
+      padding: 10px;
+      border-radius: 16px;
+      border: 2px solid #ffffff33;
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 0 15px 0 #ffffff33,
+        inset 0 0 10px 0 #ffffff33;
       text-align: left;
-      box-shadow: 0 6px 20px #0008;
+      transition: border-color 0.3s;
     }
 
+    .vd .vi {
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .vd .vp {
+      aspect-ratio: 16 / 9;
+      background: #000 center / cover no-repeat;
+    }
+
+    /* 內容下方標題 */
     .vd span {
+      position: relative;
+      display: block;
+      padding: clamp(12px, 1.3vw, 22px) clamp(14px, 1.3vw, 26px);
+      font-size: clamp(13px, 1.3vw, 24px);
+      line-height: 1.3;
+      color: #fff;
+      background: linear-gradient(90deg, #000000 0%, #18302e 48%, #000000 100%);
+      letter-spacing: 0.08em;
+    }
+
+    .vd span::before {
+      content: "";
       position: absolute;
       left: 0;
-      bottom: 0;
-      width: 100%;
-      padding: 8px 12px;
-      font-size: clamp(10px, 1vw, 13px);
-      color: #fff;
-      background: linear-gradient(#000a, #000);
-      letter-spacing: 0.08em;
+      right: 0;
+      top: 0;
+      height: 1px;
+      background: linear-gradient(270deg, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    .band6.x .vd span {
+      background: linear-gradient(90deg, #000000 0%, #30261c 48%, #000000 100%);
     }
 
     .s6btn {
@@ -1589,31 +1612,63 @@
       margin-top: clamp(18px, 2.4vw, 34px);
     }
 
+    .s6btn {
+      gap: clamp(14px, 1.6vw, 30px);
+    }
+
     .s6btn a {
-      min-width: clamp(100px, 11vw, 150px);
-      padding: 6px 16px;
-      font-size: clamp(9px, 0.8vw, 12px);
-      color: #fff;
-      background: #2f8a74;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       display: inline-flex;
-      gap: 6px;
       align-items: center;
       justify-content: center;
-      transition: background 0.4s;
+      gap: 5px;
+      width: clamp(130px, 16.8vw, 322px);
+      min-height: clamp(34px, 2.7vw, 52px);
+      padding: 6px 16px;
+      font-size: clamp(11px, 0.9vw, 17px);
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      border-radius: 6px;
+      background-color: #28594c;
+      background-image: linear-gradient(115deg, #2d726a 0%, #1f4a41 34%, #28594c 52%, #2b6b66 78%, #2f726f 100%);
+      border-bottom: 2px solid #0e2b25;
     }
 
-    .s6btn svg {
-      width: 12px;
-      height: 12px;
-      fill: none;
-      stroke: #fff;
-      stroke-width: 2.2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+    /* Primary hover 漸層：以疊層淡入呈現（Figma: ease-out 300ms） */
+    .s6btn a::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image: linear-gradient(115deg, #55b0a2 0%, #46998b 40%, #4b9c8d 60%, #58aa9f 100%);
+      opacity: 0;
+      transition: opacity 300ms ease-out;
     }
 
+    .s6btn a:hover::before,
+    .s6btn a:focus-visible::before {
+      opacity: 1;
+    }
+
+    .s6btn a img {
+      width: clamp(16px, 1.3vw, 24px);
+      height: clamp(16px, 1.3vw, 24px);
+      display: block;
+      filter: brightness(0) invert(1);
+    }
+
+    /* X-TRAIL：Secondary 棕色 */
     .band6.x .s6btn a {
-      background: #a58b6f;
+      background-color: #6a5844;
+      background-image: linear-gradient(115deg, #8d7a66 0%, #5b4a3a 36%, #6c5a49 62%, #86735f 100%);
+      border-bottom-color: #3a2c20;
+    }
+
+    .band6.x .s6btn a::before {
+      background-image: linear-gradient(115deg, #baa992 0%, #9b8971 45%, #a5937b 65%, #b9a890 100%);
     }
 
     /* ==========================================================================
@@ -2126,12 +2181,8 @@
         </button>
       </div>
       <div class="s6btn">
-        <a href="#"><svg viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="6" />
-            <path d="M16 16l5 5" />
-          </svg>了解更多</a><a href="#"><svg viewBox="0 0 24 24">
-            <path d="M3 14l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v4H3zM3 14h18" />
-          </svg>預約試乘</a>
+        <a href="#"><img src="./assets/img/icon/search.svg" alt="" />了解更多</a>
+        <a href="#"><img src="./assets/img/icon/car_btn.svg" alt="" />預約試乘</a>
       </div>
     </div>
   </section>
@@ -2842,11 +2893,11 @@
           w.innerHTML = cap[k]
             .map(function (c) {
               return (
-                '<div class="swiper-slide"><div class="vd" style="background-image:url(./assets/video/image' +
+                '<div class="swiper-slide"><div class="vd"><div class="vi"><div class="vp" style="background-image:url(./assets/video/image' +
                 c[1] +
-                '.jpg)"><span>' +
+                '.jpg)"></div><span>' +
                 c[0] +
-                "</span></div></div>"
+                "</span></div></div></div>"
               );
             })
             .join("");
