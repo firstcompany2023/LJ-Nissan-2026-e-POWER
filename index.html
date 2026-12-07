@@ -231,17 +231,26 @@
       overflow: hidden;
     }
 
+    /* 桌面 / 平板：圖片滿寬、高度依比例，垂直置中；超出視窗高度的部分不顯示 */
     #section-banner-s1 .bn {
       display: block;
+      flex: none;
       width: 100%;
+      height: auto;
       aspect-ratio: 1920 / 1240;
       object-fit: cover;
-      min-height: 100vh;
       object-position: center;
     }
 
     .s1-sw {
       position: relative;
+      overflow: hidden;
+    }
+
+    .s1-sw .swiper-slide {
+      display: flex;
+      align-items: end;
+      max-height: 100vh;
       overflow: hidden;
     }
 
@@ -527,6 +536,8 @@
       padding: 110px 0 70px;
       overflow: hidden;
       text-align: center;
+      /* border-top: 2px solid; */
+      /* border-image-source: linear-gradient(90deg, rgba(139, 180, 208, 0) 0%, rgba(139, 180, 208, 0.1875) 30%, rgba(237, 244, 250, 0.75) 53%, rgba(139, 180, 208, 0.18) 72%, rgba(139, 180, 208, 0) 100%); */
     }
 
     #section-tvc-s2:before {
@@ -719,7 +730,6 @@ left: 115%;
       box-shadow:
         0 0 20px 0 #ffffff99,
         inset 0 0 10px 0 #ffffff66;
-      backdrop-filter: blur(4px);
     }
 
     .card .video {
@@ -1057,6 +1067,7 @@ left: 115%;
       position: relative;
       isolation: isolate;
       overflow: hidden;
+      top: 33px;
       width: 45px;
       height: 75px;
       border-radius: 9px;
@@ -1953,7 +1964,7 @@ left: 115%;
       }
     }
 
-/* ---- 平板區間 (768px ~ 1199px) ---- */
+    /* ---- 平板區間 (768px ~ 1199px) ---- */
     @media (min-width: 768px) and (max-width: 1199px) {
       /* 頁首導航 */
       #web-header {
@@ -2263,6 +2274,15 @@ left: 115%;
       }
     }
 
+    /* ---- 平板直屏裝置 (768px ~ 1199px) ---- */
+    @media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {}
+
+
+    /* ---- 手機與平板直屏 (max-width: 767px) / 平板直屏 ---- */
+    @media (max-width: 767px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+
+    }
+
     /* ---- 手機直屏裝置 (<= 767px) ---- */
     @media (max-width: 767px) {
       /* 通用元件 */
@@ -2323,6 +2343,11 @@ left: 115%;
       #section-banner-s1 .bn {
         height: auto;
         min-height: unset;
+      }
+
+      .s1-sw .swiper-slide {
+        display: block;
+        max-height: none;
       }
 
       .s1-thumb {
@@ -2533,6 +2558,7 @@ left: 115%;
         height: 38px;
         border-radius: 6px;
         order: 2;
+        top: 10px;
       }
 
       .hl .arr svg {
@@ -2556,7 +2582,8 @@ left: 115%;
       }
 
       .band .tt:before {
-        left: -30px;
+        left: -50px;
+        top: -100%;
       }
 
       .band p {
@@ -2817,6 +2844,15 @@ left: 115%;
         text-align: center;
       }
     }
+
+    /* 手機橫屏裝置 */
+    @media (max-width: 960px) and (orientation: landscape) and (max-height: 500px) {}
+
+    /* SE手機裝置 */
+    @media (max-width: 375px) {}
+
+    /* SE手機橫屏裝置 */
+    @media (max-width: 667px) and (orientation: landscape) and (max-height: 375px) {}
 
   </style>
 
