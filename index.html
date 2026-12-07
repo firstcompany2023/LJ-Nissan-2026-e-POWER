@@ -189,9 +189,34 @@
       background: linear-gradient(#000a, #0000);
     }
 
+    /* 縮小選單按鈕 */
+    #mobile-menu {
+      background: #2d2d2d80;
+      border: 1px solid #ffffff;
+      box-shadow: 0px 0px 20px 0px #ffffff;
+    }
+
+    /* 浮動選單 */
     #mobile-dropdown-menu {
-      border-radius: 12px;
       min-width: 200px;
+      padding: 20px;
+      background: #000000e5;
+      box-shadow: 0px 0px 20px 0px #ffffff40;
+    }
+
+    #mobile-dropdown-menu nav {
+      gap: 10px;
+    }
+
+    #mobile-dropdown-menu .mobile-menu-link {
+      color: #639c8d;
+      padding-top: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #ffffff33;
+    }
+
+    #mobile-dropdown-menu .mobile-menu-link:last-child {
+      border-bottom: 0;
     }
 
     .mobile-menu-link {
@@ -2826,17 +2851,21 @@ left: 115%;
           <span class="svg-mask svg-mask--logo-text" role="img" aria-label="NISSAN LOGO"></span>
         </a>
       </div>
-      <div id="mobile-dropdown-menu" class="hidden absolute top-full left-6 bg-[#0A0A0A]/85 z-[150] px-6 py-8">
+      <div id="mobile-dropdown-menu" class="hidden absolute top-full left-3 bg-[#0A0A0A]/85 z-[150] px-6 py-8">
         <nav class="flex flex-col gap-y-6">
           <a href="#section-tvc-s2"
             class="mobile-menu-link text-base font-normal transition-colors duration-300 block text-center hover:brightness-125"
-            style="color: #bea894">NISSAN <span class="block text-xs">獨家電驅科技</span></a>
+           >NISSAN <span class="block text-xs">獨家電驅科技</span></a>
           <a href="#section-epower-s3"
             class="mobile-menu-link text-base font-normal transition-colors duration-300 block text-center hover:brightness-125"
-            style="color: #bea894">e-POWER <span class="block text-xs">100%純電驅動</span></a>
+           >e-POWER <span class="block text-xs">100%純電驅動</span></a>
           <a href="#section-5in1-s4"
             class="mobile-menu-link text-base font-normal transition-colors duration-300 block text-center hover:brightness-125"
-            style="color: #bea894">5-in-1 <span class="block text-xs">電動元件</span></a>
+           >5-in-1 <span class="block text-xs">電動元件</span></a>
+          <a href="#section-car-s6"
+            class="mobile-menu-link text-base font-normal transition-colors duration-300 block text-center hover:brightness-125">e-POWER <span class="block text-xs">搭載車型</span></a>
+          <a href="#section-question-s7"
+            class="mobile-menu-link text-base font-normal transition-colors duration-300 block text-center hover:brightness-125">NISSAN e-POWER <span class="block text-xs">常見問答FAQ</span></a>
         </nav>
       </div>
     </div>
