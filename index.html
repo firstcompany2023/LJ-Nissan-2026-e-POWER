@@ -1041,6 +1041,54 @@
       cursor: pointer;
     }
 
+    /* S3 換頁按鈕：Primary enable / hover（300ms ease-out） */
+    .hl .arr {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      width: clamp(26px, 3.1vw, 60px);
+      height: clamp(44px, 5.2vw, 100px);
+      border-radius: clamp(6px, 0.6vw, 10px);
+      background: linear-gradient(201.04deg, #1f5446 8.71%, #2a7068 50.16%, #1f5446 91.61%);
+      border-bottom: 2.31px solid #0e2b25;
+      box-shadow: none;
+      padding: 0;
+    }
+
+    .hl .arr::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(201.04deg, #357266 8.71%, #4aa491 50.16%, #357266 91.61%);
+      opacity: 0;
+      transition: opacity 300ms ease-out;
+    }
+
+    .hl .arr:hover::before,
+    .hl .arr:focus-visible::before {
+      opacity: 1;
+    }
+
+    .hl .arr svg {
+      width: clamp(14px, 1.4vw, 26px);
+      height: clamp(14px, 1.4vw, 26px);
+      stroke-width: 3.4;
+    }
+
+    @media (max-width: 767px) {
+      .hl .arr {
+        width: 34px;
+        height: 26px;
+        border-radius: 5px;
+      }
+
+      .hl .arr svg {
+        width: 14px;
+        height: 14px;
+      }
+    }
+
     /* ==========================================================================
        7. S4 - 5-in-1 電動單元 (5-in-1 Power Unit)
        ========================================================================== */
@@ -2560,9 +2608,9 @@
             tx: false,
             on: 1,
             items: [
-              { t: "純電動車", img: E + "動力-純電動車.jpg" },
-              { t: "e-POWER", logo: 1, img: E + "動力-e-POWER.jpg" },
-              { t: "油電混合車", img: E + "動力-油電混合車.jpg" },
+              { t: "純電動車", img: E + "動力-純電動車.gif" },
+              { t: "e-POWER", logo: 1, img: E + "動力-e-POWER.gif" },
+              { t: "油電混合車", img: E + "動力-油電混合車.gif" },
             ],
           },
           {
@@ -2624,6 +2672,8 @@
         var s3 = new Swiper("#s3sw", {
           slidesPerView: 1,
           spaceBetween: 30,
+          effect: "fade",
+          fadeEffect: { crossFade: true },
           autoHeight: true,
           rewind: true,
           speed: 500,
