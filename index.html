@@ -1140,7 +1140,7 @@
     .s4h i {
       display: block;
       width: clamp(48px, 5.6vw, 80px);
-      height: 2px;
+      height: 3px;
       background: linear-gradient(120.17deg, #669ea0 13.24%, #315558 86.76%);
       margin-bottom: clamp(14px, 1.8vw, 26px);
     }
@@ -1179,6 +1179,8 @@
     }
 
     .ai {
+      padding-top: 8px;
+      padding-bottom: 8px;
       border-radius: 5px;
       overflow: hidden;
       cursor: pointer;
@@ -1266,17 +1268,45 @@
       border-radius: 50%;
     }
 
+    /* 爆炸圖底圖：三個圓形組合（最外圈 / 第二圈 / 最內圈） */
     .stage .r1 {
       inset: 12%;
-      border: 1px solid #2f8a7488;
-      background: radial-gradient(#0f4a3f88, #04140f 72%);
-      box-shadow: 0 0 40px #2f8a7455;
+      background: linear-gradient(120.17deg, #243d41 13.24%, #192b2f 86.76%);
+      box-shadow: 0px 0px 100px 0px #3d969d66;
+    }
+
+    /* 最外圈上緣的漸層描邊 1.35px */
+    .stage .r1::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      padding: 1.35px;
+      background: linear-gradient(120.17deg, #6b999d 13.24%, #3b6065 86.76%);
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+      pointer-events: none;
     }
 
     .stage .r2 {
-      inset: 17%;
-      border: 8px solid #0d2b27;
-      box-shadow: 0 0 0 1px #2f8a7455;
+      inset: 16%;
+      background: linear-gradient(120.17deg, #294b4d 13.24%, #152525 86.76%);
+      border: 0.9px solid #547a808c;
+      background-origin: border-box;
+      box-shadow: none; /* 避免 Tailwind .ring 工具類的預設外框 */
+    }
+
+    .stage .r3 {
+      inset: 19%;
+      background: linear-gradient(120.17deg, #182d2d 13.24%, #111f1d 86.76%);
+      border: 1px solid #65898d66;
+      background-origin: border-box;
+      box-shadow: none; /* 避免 Tailwind .ring 工具類的預設外框 */
     }
 
     .stage .eng {
@@ -1969,6 +1999,17 @@
 
       .info {
         font-size: 8px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .info {
+        width: 62%;
+        padding: 6px 8px;
+      }
+
+      .stage .r1 {
+        box-shadow: 0px 0px 60px 0px #3d969d66;
       }
     }
 
@@ -2895,7 +2936,7 @@
               d: "把電能轉換為旋轉動力，並透過傳動系統驅動車輪。e-POWER 由電動馬達驅動車輪，因此加速時能夠有更直接的扭力輸出。",
               eng: "3",
               w: 21,
-              pos: "left:4%;top:3%",
+              pos: "left:6.5%;top:5.5%",
               h: 1,
             },
             {
@@ -2904,7 +2945,7 @@
               d: "引擎帶動發電機發電，行駛中自行供電，無須尋找充電樁。",
               eng: "4",
               w: 21,
-              pos: "right:-2%;top:2%",
+              pos: "right:1.5%;top:4.5%",
               h: 1,
             },
             {
@@ -2913,7 +2954,7 @@
               d: "精準控制電流輸出，讓動力傳遞更平順，行駛時更為安靜。",
               eng: "5",
               w: 11,
-              pos: "left:49%;bottom:0",
+              pos: "left:47%;bottom:1.5%",
               h: 1,
             },
             {
@@ -2922,7 +2963,7 @@
               d: "電動馬達直接驅動車輪，無須多段變速箱，帶來簡潔流暢的動力傳遞。",
               eng: "7",
               w: 11,
-              pos: "right:-2%;top:63%",
+              pos: "right:1.5%;top:62.5%",
               h: 0,
             },
             {
@@ -2931,7 +2972,7 @@
               d: "引擎固定在高效率轉速區間運轉發電，有效降低油耗並提升能源效率。",
               eng: "6",
               w: 10,
-              pos: "left:2%;top:67%",
+              pos: "left:5.5%;top:66.5%",
               h: 1,
             },
           ];
@@ -2949,7 +2990,7 @@
           );
         }).join("");
         st.innerHTML =
-          '<div class="ring r1"></div><div class="ring r2"></div>' +
+          '<div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>' +
           '<div class="eng-wrap"><img class="eng a" src="' + I + '1.png" alt="e-POWER 電動單元"><img class="eng b" src="' + I + '1.png" alt=""></div>' +
           '<i class="dotc"></i>' +
           P.map(function (x, i) {
@@ -3042,7 +3083,12 @@
             tw = info.offsetWidth,
             left = p.offsetLeft + p.offsetWidth / 2 - tw / 2,
             top = p.offsetTop + p.offsetHeight + gap;
-          left = Math.max(-W * 0.1, Math.min(left, W * 1.1 - tw));
+          // 限制在視窗內（左右各留 8px），避免手機版 TIP 超出畫面
+          var sr = st.getBoundingClientRect(),
+            vw = document.documentElement.clientWidth,
+            minL = 8 - sr.left,
+            maxL = vw - 8 - sr.left - tw;
+          left = maxL < minL ? minL : Math.max(minL, Math.min(left, maxL));
           info.style.left = left + "px";
           info.style.top = top + "px";
         }
@@ -3052,14 +3098,14 @@
           dotHideAt = 0;
         function placeDot(a) {
           var W = st.offsetWidth,
-            R = W * 0.33 - 4;
+            R = W * 0.34; // 第二圈(.r2)的線上：inset 16% → 半徑 34%
           dot.style.left = W / 2 + Math.cos(a) * R + "px";
           dot.style.top = st.offsetHeight / 2 + Math.sin(a) * R + "px";
         }
         function moveDot(to) {
           cancelAnimationFrame(dotRaf);
-          // 第一次出現，或已消失一段時間：直接就位，不做移動
-          if (dotAng === null || performance.now() - dotHideAt > 700) {
+          // 只有第一次出現才直接就位；之後一律從上次位置沿圓環繞過去
+          if (dotAng === null) {
             dotAng = to;
             placeDot(to);
             return;
