@@ -1503,6 +1503,7 @@
     }
 
     .cb {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1512,13 +1513,40 @@
       width: min(42%, 420px);
     }
 
+    /* 車圖下方眩光：梯形，從車身下緣延伸到標題 */
+    .cb::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      aspect-ratio: 678 / 215;
+      clip-path: polygon(11% 0, 89% 0, 100% 100%, 0 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(75, 154, 149, 0.25) 70%, rgba(255, 255, 255, 0.5) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .cb.x::before {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(130, 110, 86, 0.25) 70%, rgba(255, 255, 255, 0.5) 100%);
+    }
+
+    .cb.on::before {
+      opacity: 1;
+    }
+
     .cb img.c {
+      position: relative;
+      z-index: 1;
       width: 100%;
       display: block;
       transition: opacity 0.3s;
     }
 
     .cb .lb {
+      position: relative;
+      z-index: 1;
       width: 100%;
       padding: 12px 0 10px;
       margin-top: -8px;
@@ -1546,29 +1574,33 @@
     }
 
     .cb.on .lb {
-      background: linear-gradient(#0000, #cfe8e4);
-      clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
       opacity: 1;
     }
 
-    .cb.x.on .lb {
-      background: linear-gradient(#0000, #e3dacd);
-    }
-
     .band6 {
-      margin-top: clamp(0px, 1vw, 10px);
+      position: relative;
+      isolation: isolate;
+      margin-top: clamp(0px, 1vw, 5px);
       padding: clamp(26px, 3.4vw, 56px) clamp(14px, 4vw, 70px) clamp(30px, 4vw, 60px);
-      transition: background 0.5s;
-      background: url(./assets/img/epower/bg.jpg) center/cover;
+      background-image: url(./assets/img/epower/bg.jpg);
+      background-position: center;
+      background-size: cover;
     }
 
-    .band6.x {
-      background: linear-gradient(
-        115deg,
-        #4c3a2c 0,
-        #2a1f16 45%,
-        #1b130d 100%
-      );
+    /* X-TRAIL：咖啡色遮罩（保留底圖光影，淡入切換） */
+    .band6::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(115deg, rgba(86, 64, 46, 0.9) 0%, rgba(44, 31, 21, 0.9) 45%, rgba(24, 16, 10, 0.94) 100%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+
+    .band6.x::before {
+      opacity: 1;
     }
 
     .s6w {
@@ -1585,21 +1617,40 @@
       margin: 0;
     }
 
+    /* 幻燈片按鈕（Secondary）：enable / hover 兩張 svg 以 300ms ease-out 交叉淡入 */
     .s6a {
-      background: none;
-      border: 0;
-      padding: 6px;
+      position: relative;
       flex: none;
+      width: clamp(22px, 2.2vw, 40px);
+      height: clamp(40px, 3.6vw, 64px);
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
     }
 
-    .s6a svg {
-      width: 16px;
-      height: 16px;
-      fill: none;
-      stroke: #fff;
-      stroke-width: 2.4;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+    .s6a img {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: clamp(12px, 1.1vw, 20px);
+      height: auto;
+      display: block;
+      transition: opacity 300ms ease-out;
+    }
+
+    .s6a img.h {
+      opacity: 0;
+    }
+
+    .s6a:hover img.h,
+    .s6a:focus-visible img.h {
+      opacity: 1;
+    }
+
+    .s6a:hover img.n,
+    .s6a:focus-visible img.n {
+      opacity: 0;
     }
 
     /* 幻燈片內容 */
@@ -1826,41 +1877,6 @@
       .hl {
         justify-content: center;
       }
-
-      /* S6 */
-      .cars {
-        flex-wrap: wrap;
-        gap: 0;
-        max-width: 520px;
-      }
-
-      .cb {
-        display: contents;
-      }
-
-      .cb:not(.on) img.c {
-        display: none;
-      }
-
-      .cb.on img.c {
-        order: 0;
-        flex: 0 0 100%;
-        width: min(86%, 440px);
-        margin: 0 auto;
-      }
-
-      .cb .lb {
-        order: 1;
-        width: 50%;
-        margin-top: 0;
-        opacity: 0.45;
-        transform: scale(0.9);
-      }
-
-      .cb.on .lb {
-        opacity: 1;
-        transform: none;
-      }
     }
 
     /* 平板直屏裝置 */
@@ -1885,6 +1901,50 @@
 /* 手機、平板直屏裝置 */
     @media (max-width: 767px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
 
+      /* S6：只顯示選中的車，眩光回到標籤 */
+      .cars {
+        flex-wrap: wrap;
+        gap: 0;
+        max-width: 520px;
+      }
+
+      .cb {
+        display: contents;
+      }
+
+      .cb::before {
+        display: none;
+      }
+
+      .cb:not(.on) img.c {
+        display: none;
+      }
+
+      .cb.on img.c {
+        order: 0;
+        flex: 0 0 100%;
+        width: min(86%, 440px);
+        margin: 0 auto;
+      }
+
+      .cb .lb {
+        order: 1;
+        width: 50%;
+        margin-top: 0;
+        opacity: 0.45;
+        transform: scale(0.9);
+      }
+
+      .cb.on .lb {
+        opacity: 1;
+        transform: none;
+        clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(75, 154, 149, 0.25) 70%, rgba(255, 255, 255, 0.5) 100%);
+      }
+
+      .cb.x.on .lb {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(130, 110, 86, 0.25) 70%, rgba(255, 255, 255, 0.5) 100%);
+      }
     }
 
     /* 手機直屏裝置 (<= 767px) */
@@ -2215,17 +2275,15 @@
     <div class="band6" id="band6">
       <div class="s6w">
         <button class="s6a l" id="s6p" aria-label="上一個">
-          <svg viewBox="0 0 24 24">
-            <path d="M15 5l-7 7 7 7" />
-          </svg>
+          <img class="n" src="./assets/img/icon/left_arrow.svg" alt="" />
+          <img class="h" src="./assets/img/icon/left_arrow_hover.svg" alt="" />
         </button>
         <div class="swiper" id="sw6">
           <div class="swiper-wrapper" id="wrap6"></div>
         </div>
         <button class="s6a r" id="s6n" aria-label="下一個">
-          <svg viewBox="0 0 24 24">
-            <path d="M9 5l7 7-7 7" />
-          </svg>
+          <img class="n" src="./assets/img/icon/right_arrow.svg" alt="" />
+          <img class="h" src="./assets/img/icon/right_arrow_hover.svg" alt="" />
         </button>
       </div>
       <div class="s6btn">
