@@ -530,7 +530,6 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* 標題旁閃亮圖示（Light_flare.svg：已內含 -14.73° 的傾斜） */
     #section-tvc-s2 h1::after {
       content: "";
       position: absolute;
@@ -827,7 +826,7 @@ left: 115%;
       background: #04100e url(./assets/img/epower/bg.jpg) center/cover;
       text-align: center;
       color: #fff;
-      padding: clamp(40px, 5vw, 84px) 20px;
+      padding: 140px 20px;
     }
 
     .band .tt {
@@ -838,34 +837,25 @@ left: 115%;
     }
 
     .band .tt:before {
-      content: "";
-      position: absolute;
-      left: -44px;
-      top: -6px;
-      width: 22px;
-      height: 22px;
-      background: #bff5e8;
-      clip-path: polygon(
-        50% 0,
-        58% 42%,
-        100% 50%,
-        58% 58%,
-        50% 100%,
-        42% 58%,
-        0 50%,
-        42% 42%
-      );
-      filter: drop-shadow(0 0 6px #6fe3cb);
+    content: "";
+    position: absolute;
+    left: -30%;
+    width: 184px;
+    height: 184px;
+    background: url(./assets/img/tvc/Light_flare.svg) center / contain no-repeat;
+    -webkit-text-fill-color: initial;
+    pointer-events: none;
+    transform: rotate(45deg);
     }
 
     .band img {
-      height: clamp(22px, 2.6vw, 40px);
+      height: clamp(30px, 30px, 50px);
       filter: brightness(0) invert(1);
     }
 
     .band h3 {
       margin: 0;
-      font-size: clamp(14px, 1.7vw, 26px);
+      font-size: clamp(30px, 30px, 40px);
       font-weight: 400;
       letter-spacing: 0.12em;
     }
@@ -873,7 +863,7 @@ left: 115%;
     .band p {
       max-width: 760px;
       margin: 14px auto 0;
-      font-size: clamp(10px, 0.9vw, 13px);
+      font-size: clamp(16px, 16px, 20px);
       line-height: 1.9;
       color: #e4f3f0;
     }
@@ -1968,6 +1958,12 @@ left: 115%;
         width: clamp(36px, 4.6vw, 52px);
         height: clamp(60px, 7.4vw, 84px);
       }
+
+
+      .band {
+        padding: 85px 20px;
+      }
+
     }
 
     @media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
@@ -2268,8 +2264,22 @@ left: 115%;
         height: 16px;
       }
 
+
+      .band {
+        padding: 105px 20px;
+      }
+
+      .band .tt {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
       .band .tt:before {
         left: -30px;
+      }
+
+      .band p {
+        letter-spacing: 5%;
       }
 
       /* S4 5-in-1 */
@@ -2483,7 +2493,9 @@ left: 115%;
 
     <nav class="nav" id="nav" aria-label="電驅科技">
       <span class="dot" id="dot"></span>
-      <button type="button">e-4ORCE</button><button type="button">e-POWER</button><button type="button">e-Pedal</button>
+      <button type="button">e-4ORCE</button>
+      <button type="button">e-POWER</button>
+      <button type="button">e-Pedal</button>
     </nav>
   </section>
 
@@ -2494,8 +2506,9 @@ left: 115%;
         <h3>100%純電驅動</h3>
       </div>
       <p>
-        NISSAN 獨家 e-POWER
-        智能發電驅動系統：行駛途中由發電機自行發電，帶來順暢操控、即時的扭力輸出，100%電動馬達驅動車輪，讓您輕鬆享有純電休旅的寧靜、平順與即時加速反應。
+        NISSAN 獨家 e-POWER 智能發電驅動系統・<br />
+        行駛全程由電動馬達驅動，帶來靈敏順暢、寧靜舒適的電動車駕馭感受：<br />
+        100%電能驅動與高精電控技術，旅程中無須尋覓充電樁，盡享電馭快感，暢玩世界不受限。
       </p>
     </div>
     <div class="light">
@@ -2786,8 +2799,8 @@ left: 115%;
             zh: "電子四驅穩定系統",
             cap: "e-4ORCE",
             video: "",
-            h: "高頻動態調控，過彎更穩、乘坐更舒適",
-            p: "透過前後電動馬達每秒 1 萬次的扭矩即時微調輸出，精準掌握四輪抓地力，不論彎道或濕滑路況，都能有效降低車身晃動與俯仰，守護全家人的平穩舒適。",
+            h: "每秒高頻動態調控，過彎更穩、乘坐更舒適",
+            p: "整合前後雙電動馬達與四輪煞車系統，以最高每秒 1 萬次的頻率即時微調輸出。精準掌握四輪抓地力，不僅能從容應對各種路況，更能有效抑制車身晃動與側傾，守護全家人的平穩舒適。",
           },
           {
             en: "e-POWER",
@@ -2802,8 +2815,8 @@ left: 115%;
             zh: "油門煞車整合控制系統",
             cap: "實現精準順暢的油門控制",
             video: "",
-            h: "單一踏板輕鬆駕馭，減速加氣、智慧省力",
-            p: "透過油門踏板的操作即可進行加速、減速或停車，踩油門減速時還能發電回收電力，大幅減少腳部切換的操作與疲勞感，讓城市通勤更加自然輕鬆。",
+            h: "單一踏板輕鬆駕馭，減速加氣、智慧回充",
+            p: "透過油門踏板的操作即可進行加速、減速或煞停。踩油門時加速，鬆開時透過動能回收自動減速並回充電力，大幅減少轉換踏板的頻率與疲勞感，讓加減速更加自然平穩。",
           },
         ];
         var N = data.length,
@@ -2951,17 +2964,17 @@ left: 115%;
               {
                 t: "以汽油為燃料，以電力驅動",
                 img: E + "以汽油為燃料以電力驅動.jpg",
-                p: "引擎僅負責發電，不直接驅動車輪，由電動馬達 100% 驅動，帶來更平順安靜的駕馭感受。",
+                p: "探索全新的駕駛體驗，無需改變原有習慣。繼續使用燃油，同時享受電動車一踩加速速踏板便立即帶來的駕駛感受。",
               },
               {
                 t: "行駛途中自動充電",
                 img: E + "行駛途中自動充電.jpg",
-                p: "e-POWER 在行駛中由引擎帶動發電機自動發電並儲存於電池，無須外接充電，使用上更加便利。",
+                p: "e-POWER 油電混合車不需要插電。車輛有需要時，汽油引擎會產生能量為電池充電；引擎產生的能量也可以直接供給電動馬達，或用來為電池充電。車輪始終由電動馬達驅動，帶來全程如電動車般的駕駛感受。",
               },
               {
                 t: "回收煞車時產生的能量",
                 img: E + "回收煞車時產生的能量.jpg",
-                p: "減速與煞車時回收動能轉換為電力，再次利用，進一步提升整體能源效率。",
+                p: "煞車時產生的摩擦會帶來能量。e-POWER 油電混合系統會回收原本在煞車時散失的部分能量，再生煞車系統會將減速時的動能轉換成電能，並回送至電池。",
               },
             ],
           },
@@ -3028,9 +3041,9 @@ left: 115%;
         var I = "./assets/img/5in1/",
           P = [
             {
-              t: "100% 電馬達驅動",
+              t: "100% 電動馬達驅動",
               n: "電動馬達 Motor",
-              d: "把電能轉換為旋轉動力，並透過傳動系統驅動車輪。e-POWER 由電動馬達驅動車輪，因此加速時能夠有更直接的扭力輸出。",
+              d: "把電能轉換為旋轉動力，並透過傳動系統驅動車輪。e-POWER 是由電動馬達驅動車輛，因此加速時由馬達直接提供動力。",
               eng: "3",
               w: 21,
               pos: "left:6.5%;top:5.5%",
@@ -3046,7 +3059,7 @@ left: 115%;
               h: 1,
             },
             {
-              t: "靜音性與平順度高",
+              t: "靜肅性與平順度高",
               n: "逆變器 Inverter",
               d: "精準控制電流輸出，讓動力傳遞更平順，行駛時更為安靜。",
               eng: "5",
@@ -3057,7 +3070,7 @@ left: 115%;
             {
               t: "降低機械複雜度",
               n: "減速齒輪 Reducer",
-              d: "電動馬達直接驅動車輪，無須多段變速箱，帶來簡潔流暢的動力傳遞。",
+              d: "電電動馬達直接驅動車輪，無須多速變速箱，帶來簡潔流暢的動力傳遞。",
               eng: "7",
               w: 11,
               pos: "right:1.5%;top:62.5%",
