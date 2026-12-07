@@ -1719,6 +1719,15 @@ left: 115%;
       background: #000 center / cover no-repeat;
     }
 
+    .vd video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #000;
+    }
+
     /* 內容下方標題 */
     .vd span {
       position: relative;
@@ -3476,7 +3485,7 @@ left: 115%;
         acc.innerHTML = P.map(function (x, i) {
           return (
             '<div class="ai" data-i="' + i + '" style="--ad:' + (0.7 + i * 0.13).toFixed(2) + 's">' +
-            '<button class="hd" type="button"><img class="n" src="./assets/img/icon/page_' + (i + 1) + '.png" alt="' + (i + 1) + '">' +
+            '<button class="hd" type="button"><img class="n" src="./assets/img/5in1/' + (i + 1) + '.svg" alt="' + (i + 1) + '">' +
             x.t +
             '<img class="c" src="./assets/img/icon/plus.svg" alt=""></button><div class="bd">' + x.d + "</div></div>"
           );
@@ -3654,18 +3663,18 @@ left: 115%;
           });
       })();
 
-      // ===== S6 車型切換 + 影片輪播（佔位圖） =====
+      // ===== S6 車型切換 + 影片輪播 =====
       (function () {
         var cap = {
           q: [
-            ["Q POWER", 1],
-            ["Q DESIGN", 2],
-            ["Q SAFETY", 3],
+            { title: "Q POWER", image: 1 },
+            { title: "Q DESIGN", image: 2 },
+            { title: "Q SAFETY", image: 3 },
           ],
           x: [
-            ["Title", 2],
-            ["Title", 3],
-            ["Title", 2],
+            { title: "雙重動力魅力", video: "./assets/video/雙重動力魅力.mp4" },
+            { title: "GT-R 賽道基因", video: "./assets/video/GT-R 賽道基因.mp4" },
+            { title: "行車安全提醒", video: "./assets/video/行車安全提醒.mp4" },
           ],
         };
         var w = document.getElementById("wrap6"),
@@ -3673,11 +3682,18 @@ left: 115%;
         function slides(k) {
           w.innerHTML = cap[k]
             .map(function (c) {
+              var mediaHtml = c.video
+                ? '<video src="' +
+                  c.video +
+                  '" autoplay muted loop playsinline></video>'
+                : '<div class="vp" style="background-image:url(./assets/video/image' +
+                  c.image +
+                  '.jpg)"></div>';
               return (
-                '<div class="swiper-slide"><div class="vd"><div class="vi"><div class="vp" style="background-image:url(./assets/video/image' +
-                c[1] +
-                '.jpg)"></div><span>' +
-                c[0] +
+                '<div class="swiper-slide"><div class="vd"><div class="vi">' +
+                mediaHtml +
+                "<span>" +
+                c.title +
                 "</span></div></div></div>"
               );
             })
@@ -3707,6 +3723,10 @@ left: 115%;
             slides(b.dataset.k);
             s6.update();
             s6.slideTo(0, 0);
+            w.querySelectorAll("video").forEach(function (v) {
+              v.muted = true;
+              v.play().catch(function () {});
+            });
           });
         });
       })();
