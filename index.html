@@ -146,46 +146,6 @@
       display: block;
     }
 
-    /* 手機：窄版直式按鈕（圖示在上、文字直排） */
-    @media (max-width: 767px) {
-      .side-btn {
-        top: auto;
-        bottom: 18%;
-        gap: 8px;
-      }
-
-      .side-btn a {
-        flex-direction: column;
-        gap: 8px;
-        padding: 12px 0;
-        width: 36px;
-        justify-content: flex-start;
-        font-size: 13px;
-        letter-spacing: 0.08em;
-        border-radius: 8px 0 0 8px;
-      }
-
-      /* 直排：一字一行（避免 writing-mode 在 flex 中高度被壓縮） */
-      .side-btn a span {
-        display: block;
-        width: 1em;
-        white-space: normal;
-        word-break: break-all;
-        line-height: 1.2;
-        letter-spacing: 0;
-        text-align: center;
-      }
-
-      .side-btn a img {
-        width: 20px;
-        height: 20px;
-      }
-
-      .side-btn a:hover {
-        transform: none;
-      }
-    }
-
     /* ==========================================================================
        3. 頁首導航 (Header & Navigation)
        ========================================================================== */
@@ -589,18 +549,6 @@ left: 115%;
       display: none;
     }
 
-    @media (max-width: 767px) {
-      #section-tvc-s2 h1 {
-        font-size: 25px;
-        margin-bottom: 20px;
-      }
-
-      #section-tvc-s2 h1::before {
-        width: 110px;
-        height: 110px;
-      }
-    }
-
     .star i {
       display: block;
       width: 14px;
@@ -642,8 +590,16 @@ left: 115%;
       position: relative;
       width: 62%;
       margin: 0 auto;
-      padding: 8px 0 7px;
-      border-radius: 30% 30% 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      /* Figma：padding 30/80、上方圓角 60px；小螢幕等比縮小 */
+      padding: clamp(12px, 2.1vw, 30px) clamp(16px, 5.5vw, 80px);
+      border-top-left-radius: clamp(24px, 4.2vw, 60px);
+      border-top-right-radius: clamp(24px, 4.2vw, 60px);
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
       background: linear-gradient(139.09deg, rgba(255, 255, 255, 0.3) 10%, rgba(255, 255, 255, 0.5) 49.96%, rgba(255, 255, 255, 0.2) 89.92%);
       border: 1px solid #ffffff66;
       border-bottom: 0;
@@ -652,6 +608,11 @@ left: 115%;
         inset 0 0 10px 0 #ffffff66;
       color: #fff;
       z-index: 2;
+    }
+
+    .tab > b.tn,
+    .tab > span.tz {
+      line-height: 1.2;
     }
 
     .tab > b.tn {
@@ -1110,19 +1071,6 @@ left: 115%;
       stroke-width: 3.4;
     }
 
-    @media (max-width: 767px) {
-      .hl .arr {
-        width: clamp(72px, 25vw, 100px);
-        height: 38px;
-        border-radius: 6px;
-      }
-
-      .hl .arr svg {
-        width: 16px;
-        height: 16px;
-      }
-    }
-
     /* ==========================================================================
        7. S4 - 5-in-1 電動單元 (5-in-1 Power Unit)
        ========================================================================== */
@@ -1321,6 +1269,7 @@ left: 115%;
         linear-gradient(#000 0 0) content-box,
         linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
+      mask-composite: exclude;
       mask:
         linear-gradient(#000 0 0) content-box exclude,
         linear-gradient(#000 0 0);
@@ -1550,13 +1499,6 @@ left: 115%;
     #section-5in1-s4.s4-pre .ai {
       opacity: 0;
       transform: translateY(22px);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      #section-5in1-s4 * {
-        transition-duration: 0.01s !important;
-        transition-delay: 0s !important;
-      }
     }
 
     /* ==========================================================================
@@ -1949,31 +1891,6 @@ left: 115%;
       padding-bottom: 20px;
     }
 
-    @media (max-width: 767px) {
-      #section-question-s7 {
-        padding-left: 16px;
-        padding-right: 16px;
-      }
-
-      #section-question-s7 h3 {
-        font-size: 28px;
-        word-break: keep-all;
-      }
-
-      .fi button {
-        padding: 14px 16px;
-      }
-
-      .fi .a {
-        padding-left: 16px;
-        padding-right: 16px;
-      }
-
-      .fi.on .a {
-        max-height: 600px;
-      }
-    }
-
     footer.ft {
       background: #dfe7e5;
       text-align: center;
@@ -1986,7 +1903,15 @@ left: 115%;
        10. 響應式媒體查詢 (Media Queries)
        ========================================================================== */
 
-    /* ---- 桌面大螢幕 (min-width: 1440px) ---- */
+    /* ---- 動作減敏偏好 (prefers-reduced-motion) ---- */
+    @media (prefers-reduced-motion: reduce) {
+      #section-5in1-s4 * {
+        transition-duration: 0.01s !important;
+        transition-delay: 0s !important;
+      }
+    }
+
+    /* ---- 大螢幕斷點 (max-width: 1440px) ---- */
     @media (max-width: 1440px) {
       .tab > b.tn {
         font-size: 33.67px;
@@ -2015,7 +1940,6 @@ left: 115%;
         letter-spacing: 25%;
       }
 
-
       /* S3 */
       .hl-track {
         grid-template-columns: 1fr;
@@ -2026,11 +1950,9 @@ left: 115%;
       .hl {
         justify-content: center;
       }
-
-
-
     }
 
+    /* ---- 平板區間 (768px ~ 1199px) ---- */
     @media (min-width: 768px) and (max-width: 1199px) {
       .hl {
         gap: 16px;
@@ -2054,6 +1976,7 @@ left: 115%;
       }
     }
 
+    /* ---- 手機與平板直屏 (max-width: 767px) / 平板直屏 ---- */
     @media (max-width: 767px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
       .s4w {
         grid-template-columns: minmax(0, 1fr);
@@ -2069,21 +1992,6 @@ left: 115%;
       .info {
         font-size: 8px;
       }
-    }
-
-    @media (max-width: 767px) {
-      .info {
-        width: 62%;
-        padding: 6px 8px;
-      }
-
-      .stage .r1 {
-        box-shadow: 0px 0px 60px 0px #3d969d66;
-      }
-    }
-
-/* 手機、平板直屏裝置 */
-    @media (max-width: 767px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
 
       /* S6：只顯示選中的車，眩光回到標籤 */
       .cars {
@@ -2148,36 +2056,44 @@ left: 115%;
       }
     }
 
-    /* 手機直屏裝置 (<= 767px) */
+    /* ---- 手機直屏裝置 (<= 767px) ---- */
     @media (max-width: 767px) {
-      /* S4 */
-      .s4h span {
-        font-size: 16px;
+      /* 側邊浮動按鈕：窄版直式按鈕（圖示在上、文字直排） */
+      .side-btn {
+        top: auto;
+        bottom: 18%;
+        gap: 8px;
       }
 
-      #section-5in1-s4 {
-        padding-top: 72px;
-        padding-bottom: 72px;
+      .side-btn a {
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px 0;
+        width: 36px;
+        justify-content: flex-start;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        border-radius: 8px 0 0 8px;
       }
 
-      .ai .hd {
-        min-height: 44px;
-        padding: 10px 12px 10px 52px;
-        font-size: 12px;
+      /* 直排：一字一行（避免 writing-mode 在 flex 中高度被壓縮） */
+      .side-btn a span {
+        display: block;
+        width: 1em;
+        white-space: normal;
+        word-break: break-all;
+        line-height: 1.2;
+        letter-spacing: 0;
+        text-align: center;
       }
 
-      .ai .hd img.n {
-        left: 10px;
-        top: 8px;
-        height: 12px;
+      .side-btn a img {
+        width: 20px;
+        height: 20px;
       }
 
-      .ai .hd::before {
-        left: 30px;
-      }
-
-      .ai .bd {
-        padding-left: 52px;
+      .side-btn a:hover {
+        transform: none;
       }
 
       /* S1 Banner */
@@ -2272,6 +2188,17 @@ left: 115%;
         height: 18vh;
       }
 
+      /* S2 TVC */
+      #section-tvc-s2 h1 {
+        font-size: 25px;
+        margin-bottom: 20px;
+      }
+
+      #section-tvc-s2 h1::before {
+        width: 110px;
+        height: 110px;
+      }
+
       .tab > b.tn {
         font-size: 16px;
         letter-spacing: 30%;
@@ -2285,29 +2212,35 @@ left: 115%;
       .nav::before {
         top: 15px;
       }
+
       .nav button {
         padding: 30px 6px 0;
       }
-      .nav button:before {
-      top: 10px;
-      width: 10px;
-      height: 10px;
-      margin-left: -5px;
-      }
-      .nav .dot {
-      width: 30px;
-      height: 30px;
-    }
-    .nav .dot::before {
-          left: 10px;
-          top: 10px;
-          width: 10px;
-          height: 10px;
-    }
 
-      /* S3 */
+      .nav button:before {
+        top: 10px;
+        width: 10px;
+        height: 10px;
+        margin-left: -5px;
+      }
+
+      .nav .dot {
+        width: 30px;
+        height: 30px;
+      }
+
+      .nav .dot::before {
+        left: 10px;
+        top: 10px;
+        width: 10px;
+        height: 10px;
+      }
+
+      /* S3 e-POWER */
       .hl {
         flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
       }
 
       .hl-track {
@@ -2323,23 +2256,62 @@ left: 115%;
         flex: none;
       }
 
-      .hl {
-        justify-content: center;
-        gap: 10px;
-      }
-
       .hl .arr {
         order: 2;
         width: clamp(72px, 25vw, 100px);
         height: 38px;
+        border-radius: 6px;
+      }
+
+      .hl .arr svg {
+        width: 16px;
+        height: 16px;
       }
 
       .band .tt:before {
         left: -30px;
       }
 
-      /* S6：幻燈片左右各留 26px 給換頁按鈕，下方按鈕與幻燈片同寬 */
+      /* S4 5-in-1 */
+      .s4h span {
+        font-size: 16px;
+      }
 
+      #section-5in1-s4 {
+        padding-top: 72px;
+        padding-bottom: 72px;
+      }
+
+      .ai .hd {
+        min-height: 44px;
+        padding: 10px 12px 10px 52px;
+        font-size: 12px;
+      }
+
+      .ai .hd img.n {
+        left: 10px;
+        top: 8px;
+        height: 12px;
+      }
+
+      .ai .hd::before {
+        left: 30px;
+      }
+
+      .ai .bd {
+        padding-left: 52px;
+      }
+
+      .info {
+        width: 62%;
+        padding: 6px 8px;
+      }
+
+      .stage .r1 {
+        box-shadow: 0px 0px 60px 0px #3d969d66;
+      }
+
+      /* S6 Car */
       .cb .lb {
         height: 104px;
         padding-top: 10%;
@@ -2385,21 +2357,39 @@ left: 115%;
       .s6w .swiper {
         padding: 0 10px;
       }
+
+      /* S7 FAQ */
+      #section-question-s7 {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      #section-question-s7 h3 {
+        font-size: 28px;
+        word-break: keep-all;
+      }
+
+      .fi button {
+        padding: 14px 16px;
+      }
+
+      .fi .a {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .fi.on .a {
+        max-height: 600px;
+      }
     }
 
     /* 手機橫屏裝置 */
-    @media (max-width: 960px) and (orientation: landscape) and (max-height: 500px) {
-      
-    }
+    @media (max-width: 960px) and (orientation: landscape) and (max-height: 500px) {}
 
-    @media (max-width: 375px) {
-      
-    }
+    @media (max-width: 375px) {}
 
     /* SE手機橫屏裝置 */
-    @media (max-width: 667px) and (orientation: landscape) and (max-height: 375px) {
-
-    }
+    @media (max-width: 667px) and (orientation: landscape) and (max-height: 375px) {}
 
   </style>
 
