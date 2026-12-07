@@ -1567,7 +1567,7 @@
 
     .cb .lb span {
       display: block;
-      font-size: clamp(8px, 0.8vw, 11px);
+      font-size: clamp(14px, 14px, 20px);
       color: #555;
       letter-spacing: 0.2em;
       margin-top: 3px;
@@ -1580,7 +1580,7 @@
     .band6 {
       position: relative;
       isolation: isolate;
-      margin-top: clamp(0px, 1vw, 5px);
+      margin-top: clamp(0px, 0px, 5px);
       padding: clamp(26px, 3.4vw, 56px) clamp(14px, 4vw, 70px) clamp(30px, 4vw, 60px);
       background-image: url(./assets/img/epower/bg.jpg);
       background-position: center;
@@ -1933,6 +1933,23 @@
         margin-top: 0;
         opacity: 0.45;
         transform: scale(0.9);
+        height: 148px;
+        padding-top: 10%;
+      }
+
+      /* 垂直三行：e-POWER / 車型 Logo / 副標 */
+      .cb .lb div {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .cb .lb div img {
+        height: clamp(10px, 1.7vw, 14px);
+        width: auto;
+      }
+
+      .cb .lb span {
+        margin-top: 5px;
       }
 
       .cb.on .lb {
@@ -2069,15 +2086,24 @@
         left: -30px;
       }
 
-      /* S6 */
+      /* S6：幻燈片左右各留 26px 給換頁按鈕，下方按鈕與幻燈片同寬 */
+
+      .cb .lb {
+        height: 104px;
+        padding-top: 10%;
+      }
+
       .s6btn {
         flex-direction: column;
         align-items: stretch;
-        padding: 0 6px;
+        gap: 10px;
+        padding: 0 10px;
       }
 
-      .s6btn a {
+      .band6 .s6btn a {
+        width: 100%;
         padding: 8px;
+        font-size: 12px;
       }
 
       .s6w {
@@ -2088,19 +2114,24 @@
         position: absolute;
         z-index: 3;
         top: 50%;
+        width: 26px;
         transform: translateY(-50%);
       }
 
+      .s6a img {
+        width: 11px;
+      }
+
       .s6a.l {
-        left: -2px;
+        left: -15px;
       }
 
       .s6a.r {
-        right: -2px;
+        right: -15px;
       }
 
       .s6w .swiper {
-        padding: 0 14px;
+        padding: 0 10px;
       }
     }
 
