@@ -547,7 +547,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 50% 55%, #0000 0, #000d 100%);
+      background: radial-gradient(ellipse at -500% 100%, #0000 0, #000d 100%);
     }
 
     #section-tvc-s2 > * {
@@ -555,16 +555,50 @@
     }
 
     #section-tvc-s2 h1 {
-      font-weight: 300;
-      font-size: clamp(16px, 1.6vw, 26px);
-      letter-spacing: 0.35em;
-      color: #8fd9c8;
-      margin: 0;
+      position: relative;
+      width: fit-content;
+      margin: 0 auto 30px;
+      font-family: "Nissan Brand", "Noto Sans JP", "Microsoft JhengHei", sans-serif;
+      font-weight: 400;
+      font-size: 44px;
+      line-height: 1.2;
+      letter-spacing: 0.15em;
+      color: #3ca58b; /* 漸層文字的備援色 */
+      background: linear-gradient(90deg, #3ca58b 26.38%, #25605b 74%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
+    /* 標題旁閃亮圖示（Light_flare.svg：已內含 -14.73° 的傾斜） */
+    #section-tvc-s2 h1::after {
+      content: "";
+      position: absolute;
+left: 115%;
+    top: 55%;
+      width: 184px;
+      height: 184px;
+      transform: translate(-50%, -50%);
+      background: url(./assets/img/tvc/Light_flare.svg) center / contain no-repeat;
+      -webkit-text-fill-color: initial;
+      pointer-events: none;
+    }
+
+    /* 舊的標題下方星芒已由標題旁的閃亮圖示取代 */
     .star {
-      height: 26px;
-      margin: 6px 0 30px;
+      display: none;
+    }
+
+    @media (max-width: 767px) {
+      #section-tvc-s2 h1 {
+        font-size: 25px;
+        margin-bottom: 20px;
+      }
+
+      #section-tvc-s2 h1::before {
+        width: 110px;
+        height: 110px;
+      }
     }
 
     .star i {
@@ -758,7 +792,7 @@
       content: "";
       position: absolute;
       left: 50%;
-      top: 15px;
+      top: 30px;
       width: 100vw;
       height: 1px;
       transform: translateX(-50%);
@@ -772,7 +806,7 @@
       color: #6e8782;
       font-size: 10px;
       letter-spacing: 0.15em;
-      padding: 30px 6px 0;
+      padding: 60px 6px 0;
       position: relative;
       z-index: 1;
       cursor: pointer;
@@ -782,11 +816,11 @@
     .nav button:before {
       content: "";
       position: absolute;
-      top: 10px;
+      top: 20px;
       left: 50%;
-      width: 10px;
-      height: 10px;
-      margin-left: -5px;
+      width: 20px;
+      height: 20px;
+      margin-left: -10px;
       border-radius: 50%;
       background: radial-gradient(50% 50% at 50% 50%, #358585 0%, #2f7276 34%, rgba(23, 80, 86, 0.85) 70%, rgba(19, 76, 81, 0) 100%);
     }
@@ -799,8 +833,8 @@
     .nav .dot {
       position: absolute;
       top: 0;
-      width: 30px;
-      height: 30px;
+      width: 60px;
+      height: 60px;
       transform: translateX(-50%);
       transition: left 0.5s;
       pointer-events: none;
@@ -812,10 +846,10 @@
     .nav .dot::before {
       content: "";
       position: absolute;
-      left: 10px;
-      top: 10px;
-      width: 10px;
-      height: 10px;
+      left: 20px;
+      top: 20px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: radial-gradient(50% 50% at 50% 50%, #c8ffff 0%, #8beef3 34%, rgba(76, 199, 211, 0.85) 70%, rgba(76, 199, 211, 0) 100%);
     }
@@ -1952,10 +1986,16 @@
        10. 響應式媒體查詢 (Media Queries)
        ========================================================================== */
 
-    /* ---- 桌面大螢幕 (min-width: 1200px) ---- */
-    @media (min-width: 1200px) {
-      #mobile-dropdown-menu {
-        border-radius: 12px;
+    /* ---- 桌面大螢幕 (min-width: 1440px) ---- */
+    @media (max-width: 1440px) {
+      .tab > b.tn {
+        font-size: 33.67px;
+        letter-spacing: 70%;
+      }
+
+      .tab > span.tz {
+        font-size: 29.93px;
+        letter-spacing: 25%;
       }
     }
 
@@ -1964,6 +2004,17 @@
       #web-header {
         display: none !important;
       }
+
+      .tab > b.tn {
+        font-size: 26.58px;
+        letter-spacing: 70%;
+      }
+
+      .tab > span.tz {
+        font-size: 23.63px;
+        letter-spacing: 25%;
+      }
+
 
       /* S3 */
       .hl-track {
@@ -1975,9 +2026,11 @@
       .hl {
         justify-content: center;
       }
+
+
+
     }
 
-    /* S3 平板：按鈕緊貼內容兩側、尺寸加寬 */
     @media (min-width: 768px) and (max-width: 1199px) {
       .hl {
         gap: 16px;
@@ -1995,14 +2048,12 @@
       }
     }
 
-    /* 平板直屏裝置 */
     @media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
       .s4h span {
         font-size: 20px;
       }
     }
 
-    /* S4：手機、平板直屏 —— 爆炸圖在上、手風琴在下 */
     @media (max-width: 767px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
       .s4w {
         grid-template-columns: minmax(0, 1fr);
@@ -2220,6 +2271,39 @@
         width: 40vw;
         height: 18vh;
       }
+
+      .tab > b.tn {
+        font-size: 16px;
+        letter-spacing: 30%;
+      }
+
+      .tab > span.tz {
+        font-size: 12px;
+        letter-spacing: 25%;
+      }
+
+      .nav::before {
+        top: 15px;
+      }
+      .nav button {
+        padding: 30px 6px 0;
+      }
+      .nav button:before {
+      top: 10px;
+      width: 10px;
+      height: 10px;
+      margin-left: -5px;
+      }
+      .nav .dot {
+      width: 30px;
+      height: 30px;
+    }
+    .nav .dot::before {
+          left: 10px;
+          top: 10px;
+          width: 10px;
+          height: 10px;
+    }
 
       /* S3 */
       .hl {
