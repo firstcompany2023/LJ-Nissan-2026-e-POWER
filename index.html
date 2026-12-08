@@ -139,6 +139,11 @@
       box-shadow: 0 0 14px 0 #ffffff66;
     }
 
+    /* 「規格配備表」手機版縮短為「規配表」 */
+    .side-btn a span.sp-m {
+      display: none;
+    }
+
     .side-btn a img {
       width: 30px;
       height: 30px;
@@ -2908,6 +2913,14 @@ left: 115%;
         letter-spacing: 0;
         text-align: center;
       }
+
+      .side-btn a span.sp-d {
+        display: none;
+      }
+
+      .side-btn a span.sp-m {
+        display: block;
+      }
     }
 
     /* 手機橫屏裝置 */
@@ -3109,7 +3122,7 @@ left: 115%;
 
   <div class="side-btn" id="side-btn">
     <a href="#" id="btn-reserve"><img src="./assets/img/icon/car_btn.svg" alt="" /><span>預約試乘</span></a>
-    <a href="https://event.nissan.com.tw/Qashqai_spec" target="_blank" id="btn-spec"><img src="./assets/img/icon/reserve_btn.svg" alt="" /><span>規格配備表</span></a>
+    <a href="https://event.nissan.com.tw/Qashqai_spec" target="_blank" id="btn-spec"><img src="./assets/img/icon/reserve_btn.svg" alt="" /><span class="sp-d">規格配備表</span><span class="sp-m">規配表</span></a>
   </div>
 
   <script>
@@ -3327,7 +3340,7 @@ left: 115%;
             en: "e-4ORCE",
             zh: "電子四驅穩定系統",
             cap: "e-4ORCE",
-            video: "",
+            video: "./assets/video/雙重動力魅力.mp4",
             h: "每秒高頻動態調控，過彎更穩、乘坐更舒適",
             p: "整合前後雙電動馬達與四輪煞車系統，以最高每秒 1 萬次的頻率即時微調輸出。精準掌握四輪抓地力，不僅能從容應對各種路況，更能有效抑制車身晃動與側傾，守護全家人的平穩舒適。",
           },
@@ -3335,7 +3348,7 @@ left: 115%;
             en: "e-POWER",
             zh: "動力系統",
             cap: "e-POWER evolves to the third generation.",
-            video: "",
+            video: "./assets/video/GT-R 賽道基因.mp4",
             h: "電力自造 100% 純電驅動，無須充電的電馭快感",
             p: "搭載獨家先進 e-POWER 智能發電系統，全程由電動馬達100%驅動車輪。旅程中無須尋覓充電樁，結合高扭力輸出與高效發電，讓您輕鬆享有純電休旅的寧靜、平順與即時加速反應。",
           },
@@ -3343,7 +3356,7 @@ left: 115%;
             en: "e-Pedal",
             zh: "油門煞車整合控制系統",
             cap: "實現精準順暢的油門控制",
-            video: "",
+            video: "./assets/video/行車安全提醒.mp4",
             h: "單一踏板輕鬆駕馭，減速加氣、智慧回充",
             p: "透過油門踏板的操作即可進行加速、減速或煞停。踩油門時加速，鬆開時透過動能回收自動減速並回充電力，大幅減少轉換踏板的頻率與疲勞感，讓加減速更加自然平穩。",
           },
@@ -3356,7 +3369,7 @@ left: 115%;
             var m = d.video
               ? '<video src="' +
               d.video +
-              '" autoplay muted loop playsinline></video>'
+              '" muted loop playsinline preload="metadata"></video>'
               : '<div class="car" style="background-image:url(./assets/video/image' +
               (i + 1) +
               '.jpg)"></div><em>' +
@@ -3395,7 +3408,8 @@ left: 115%;
             n = document.getElementById("nav").getBoundingClientRect();
           dot.style.left = r.left + r.width / 2 - n.left + "px";
         }
-        var sw = new Swiper("#sw", {
+        var sw;
+        sw = new Swiper("#sw", {
           effect: "coverflow",
           loop: true,
           loopAdditionalSlides: 3,
@@ -3414,8 +3428,82 @@ left: 115%;
             scale: 0.85,
             slideShadows: false,
           },
-          on: { init: sync, slideChange: sync },
+          on: {
+            init: function (s) {
+              sync(s);
+              playActive();
+            },
+            slideChange: function (s) {
+              sync(s);
+              playActive();
+            },
+            transitionEnd: playActive,
+          },
         });
+        // 只有當下 active 的幻燈片播放影片，其餘暫停（區塊離開畫面也暫停）
+        var s2Visible = true;
+        // 同一支影片會因 loop 渲染多份：各份共用同一個播放時間，暫停時停在同一個畫面
+        var s2Time = {};
+        function vIdx(v) {
+          var sl = v.closest(".swiper-slide");
+          return sl ? sl.dataset.i : null;
+        }
+        function syncSiblings(src) {
+          var i = vIdx(src);
+          if (i === null) return;
+          s2Time[i] = src.currentTime;
+          sw.el.querySelectorAll("video").forEach(function (v) {
+            if (v !== src && vIdx(v) === i && Math.abs(v.currentTime - src.currentTime) > 0.05) {
+              try { v.currentTime = src.currentTime; } catch (e) {}
+            }
+          });
+        }
+        function bindS2Video(v) {
+          if (v._s2) return;
+          v._s2 = 1;
+          ["timeupdate", "pause", "seeked"].forEach(function (ev) {
+            v.addEventListener(ev, function () {
+              // 只由「播放中或剛暫停的那一份」當作時間來源
+              if (ev === "pause" || !v.paused) syncSiblings(v);
+            });
+          });
+        }
+        function playActive() {
+          if (!sw || !sw.el) return;
+          sw.el.querySelectorAll("video").forEach(function (v) {
+            v.muted = true;
+            var slide = v.closest(".swiper-slide");
+            var on =
+              s2Visible &&
+              document.visibilityState === "visible" &&
+              slide &&
+              slide.classList.contains("swiper-slide-active");
+            bindS2Video(v);
+            if (on) {
+              if (v.paused) {
+                var t = s2Time[vIdx(v)];
+                if (t !== undefined && Math.abs(v.currentTime - t) > 0.05) {
+                  try { v.currentTime = t; } catch (e) {}
+                }
+                v.play().catch(function () {});
+              }
+            } else if (!v.paused) {
+              v.pause();
+            }
+          });
+        }
+        var s2sec = document.getElementById("section-tvc-s2");
+        if (s2sec && "IntersectionObserver" in window) {
+          new IntersectionObserver(
+            function (es) {
+              s2Visible = es[0].isIntersecting;
+              playActive();
+            },
+            { threshold: 0.1 },
+          ).observe(s2sec);
+        }
+        document.addEventListener("visibilitychange", playActive);
+        playActive();
         // 點按鈕：以目前位置為基準，往最短方向相對移動，不跨越 loop 邊界，避免跳頁
         btns.forEach(function (b, i) {
           b.addEventListener("click", function () {
