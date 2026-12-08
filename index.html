@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css" />
   <script src="./assets/js/tailwindcss.js"></script>
   <script src="./assets/js/swiper-bundle.min.js"></script>
-  <!-- <version>202612040000000000</version> -->
+  <!-- <version>202612040000000001</version> -->
 </head>
 
 <body>
@@ -1048,7 +1048,6 @@ left: 115%;
       stroke-linejoin: round;
     }
 
-    /* S3：單一幻燈片，一頁 = 標題 + 3 張圖文 */
     .hl .swiper {
       flex: 1;
       min-width: 0;
@@ -1761,6 +1760,10 @@ left: 115%;
       margin: 0;
     }
 
+    .s6w .swiper[hidden] {
+      display: none;
+    }
+
     /* 幻燈片按鈕（Secondary）：enable / hover 兩張 svg 以 300ms ease-out 交叉淡入 */
     .s6a {
       position: relative;
@@ -2012,11 +2015,10 @@ left: 115%;
     }
 
     footer.ft {
-      background: #dfe7e5;
-      text-align: center;
-      font-size: 11px;
-      color: #777;
-      padding: 14px;
+      background: #ECECEC;
+      height: 75px;
+      font-size: 12px;
+      color: #65746E;
     }
 
     /* ==========================================================================
@@ -2148,7 +2150,7 @@ left: 115%;
       .hl-track {
         gap: 14px;
         grid-template-columns: 1fr;
-        max-width: 300px;
+        max-width: 380px;
         margin: auto;
       }
 
@@ -2186,8 +2188,8 @@ left: 115%;
       }
 
       .hl .swiper {
-        flex: 0 1 300px;
-        width: 300px;
+        flex: 0 1 380px;
+        width: 380px;
         margin: 0;
       }
 
@@ -3095,7 +3097,188 @@ left: 115%;
     <div class="star" aria-hidden="true"><i></i></div>
 
     <div class="swiper" id="sw">
-      <div class="swiper-wrapper" id="wrap"></div>
+      <div class="swiper-wrapper" id="wrap">
+        <div class="swiper-slide" data-i="0">
+          <div class="tab">
+            <i class="wing l"><b><u></u></b></i>
+            <i class="wing r"><b><u></u></b></i>
+            <b class="tn">e-4ORCE</b>
+            <span class="tz">電子四驅穩定系統</span>
+          </div>
+          <div class="card">
+            <div class="video" data-t="0">
+              <video src="./assets/video/雙重動力魅力.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <h2>每秒高頻動態調控，過彎更穩、乘坐更舒適</h2>
+            <p>整合前後雙電動馬達與四輪煞車系統，以最高每秒 1 萬次的頻率即時微調輸出。精準掌握四輪抓地力，不僅能從容應對各種路況，更能有效抑制車身晃動與側傾，守護全家人的平穩舒適。</p>
+          </div>
+        </div>
+        <div class="swiper-slide" data-i="1">
+          <div class="tab">
+            <i class="wing l"><b><u></u></b></i>
+            <i class="wing r"><b><u></u></b></i>
+            <b class="tn">e-POWER</b>
+            <span class="tz">動力系統</span>
+          </div>
+          <div class="card">
+            <div class="video" data-t="1">
+              <video src="./assets/video/GT-R 賽道基因.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <h2>電力自造 100% 純電驅動，無須充電的電馭快感</h2>
+            <p>搭載獨家先進 e-POWER 智能發電系統，全程由電動馬達100%驅動車輪。旅程中無須尋覓充電樁，結合高扭力輸出與高效發電，讓您輕鬆享有純電休旅的寧靜、平順與即時加速反應。</p>
+          </div>
+        </div>
+        <div class="swiper-slide" data-i="2">
+          <div class="tab">
+            <i class="wing l"><b><u></u></b></i>
+            <i class="wing r"><b><u></u></b></i>
+            <b class="tn">e-Pedal</b>
+            <span class="tz">油門煞車整合控制系統</span>
+          </div>
+          <div class="card">
+            <div class="video" data-t="2">
+              <video src="./assets/video/行車安全提醒.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <h2>單一踏板輕鬆駕馭，減速加氣、智慧回充</h2>
+            <p>透過油門踏板的操作即可進行加速、減速或煞停。踩油門時加速，鬆開時透過動能回收自動減速並回充電力，大幅減少轉換踏板的頻率與疲勞感，讓加減速更加自然平穩。</p>
+          </div>
+        </div>
+        <div class="swiper-slide" data-i="0">
+          <div class="tab">
+            <i class="wing l"><b><u></u></b></i>
+            <i class="wing r"><b><u></u></b></i>
+            <b class="tn">e-4ORCE</b>
+            <span class="tz">電子四驅穩定系統</span>
+          </div>
+          <div class="card">
+            <div class="video" data-t="0">
+              <video src="./assets/video/雙重動力魅力.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <h2>每秒高頻動態調控，過彎更穩、乘坐更舒適</h2>
+            <p>整合前後雙電動馬達與四輪煞車系統，以最高每秒 1 萬次的頻率即時微調輸出。精準掌握四輪抓地力，不僅能從容應對各種路況，更能有效抑制車身晃動與側傾，守護全家人的平穩舒適。</p>
+          </div>
+        </div>
+        <div class="swiper-slide" data-i="1">
+          <div class="tab">
+            <i class="wing l"><b><u></u></b></i>
+            <i class="wing r"><b><u></u></b></i>
+            <b class="tn">e-POWER</b>
+            <span class="tz">動力系統</span>
+          </div>
+          <div class="card">
+            <div class="video" data-t="1">
+              <video src="./assets/video/GT-R 賽道基因.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <h2>電力自造 100% 純電驅動，無須充電的電馭快感</h2>
+            <p>搭載獨家先進 e-POWER 智能發電系統，全程由電動馬達100%驅動車輪。旅程中無須尋覓充電樁，結合高扭力輸出與高效發電，讓您輕鬆享有純電休旅的寧靜、平順與即時加速反應。</p>
+          </div>
+        </div>
+        <div class="swiper-slide" data-i="2">
+          <div class="tab">
+            <i class="wing l"><b><u></u></b></i>
+            <i class="wing r"><b><u></u></b></i>
+            <b class="tn">e-Pedal</b>
+            <span class="tz">油門煞車整合控制系統</span>
+          </div>
+          <div class="card">
+            <div class="video" data-t="2">
+              <video src="./assets/video/行車安全提醒.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <h2>單一踏板輕鬆駕馭，減速加氣、智慧回充</h2>
+            <p>透過油門踏板的操作即可進行加速、減速或煞停。踩油門時加速，鬆開時透過動能回收自動減速並回充電力，大幅減少轉換踏板的頻率與疲勞感，讓加減速更加自然平穩。</p>
+          </div>
+        </div>
+        <div class="swiper-slide" data-i="0">
+          <div class="tab">
+            <i class="wing l"><b><u></u></b></i>
+            <i class="wing r"><b><u></u></b></i>
+            <b class="tn">e-4ORCE</b>
+            <span class="tz">電子四驅穩定系統</span>
+          </div>
+          <div class="card">
+            <div class="video" data-t="0">
+              <video src="./assets/video/雙重動力魅力.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <h2>每秒高頻動態調控，過彎更穩、乘坐更舒適</h2>
+            <p>整合前後雙電動馬達與四輪煞車系統，以最高每秒 1 萬次的頻率即時微調輸出。精準掌握四輪抓地力，不僅能從容應對各種路況，更能有效抑制車身晃動與側傾，守護全家人的平穩舒適。</p>
+          </div>
+        </div>
+        <div class="swiper-slide" data-i="1">
+          <div class="tab">
+            <i class="wing l"><b><u></u></b></i>
+            <i class="wing r"><b><u></u></b></i>
+            <b class="tn">e-POWER</b>
+            <span class="tz">動力系統</span>
+          </div>
+          <div class="card">
+            <div class="video" data-t="1">
+              <video src="./assets/video/GT-R 賽道基因.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <h2>電力自造 100% 純電驅動，無須充電的電馭快感</h2>
+            <p>搭載獨家先進 e-POWER 智能發電系統，全程由電動馬達100%驅動車輪。旅程中無須尋覓充電樁，結合高扭力輸出與高效發電，讓您輕鬆享有純電休旅的寧靜、平順與即時加速反應。</p>
+          </div>
+        </div>
+        <div class="swiper-slide" data-i="2">
+          <div class="tab">
+            <i class="wing l"><b><u></u></b></i>
+            <i class="wing r"><b><u></u></b></i>
+            <b class="tn">e-Pedal</b>
+            <span class="tz">油門煞車整合控制系統</span>
+          </div>
+          <div class="card">
+            <div class="video" data-t="2">
+              <video src="./assets/video/行車安全提醒.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <h2>單一踏板輕鬆駕馭，減速加氣、智慧回充</h2>
+            <p>透過油門踏板的操作即可進行加速、減速或煞停。踩油門時加速，鬆開時透過動能回收自動減速並回充電力，大幅減少轉換踏板的頻率與疲勞感，讓加減速更加自然平穩。</p>
+          </div>
+        </div>
+        <div class="swiper-slide" data-i="0">
+          <div class="tab">
+            <i class="wing l"><b><u></u></b></i>
+            <i class="wing r"><b><u></u></b></i>
+            <b class="tn">e-4ORCE</b>
+            <span class="tz">電子四驅穩定系統</span>
+          </div>
+          <div class="card">
+            <div class="video" data-t="0">
+              <video src="./assets/video/雙重動力魅力.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <h2>每秒高頻動態調控，過彎更穩、乘坐更舒適</h2>
+            <p>整合前後雙電動馬達與四輪煞車系統，以最高每秒 1 萬次的頻率即時微調輸出。精準掌握四輪抓地力，不僅能從容應對各種路況，更能有效抑制車身晃動與側傾，守護全家人的平穩舒適。</p>
+          </div>
+        </div>
+        <div class="swiper-slide" data-i="1">
+          <div class="tab">
+            <i class="wing l"><b><u></u></b></i>
+            <i class="wing r"><b><u></u></b></i>
+            <b class="tn">e-POWER</b>
+            <span class="tz">動力系統</span>
+          </div>
+          <div class="card">
+            <div class="video" data-t="1">
+              <video src="./assets/video/GT-R 賽道基因.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <h2>電力自造 100% 純電驅動，無須充電的電馭快感</h2>
+            <p>搭載獨家先進 e-POWER 智能發電系統，全程由電動馬達100%驅動車輪。旅程中無須尋覓充電樁，結合高扭力輸出與高效發電，讓您輕鬆享有純電休旅的寧靜、平順與即時加速反應。</p>
+          </div>
+        </div>
+        <div class="swiper-slide" data-i="2">
+          <div class="tab">
+            <i class="wing l"><b><u></u></b></i>
+            <i class="wing r"><b><u></u></b></i>
+            <b class="tn">e-Pedal</b>
+            <span class="tz">油門煞車整合控制系統</span>
+          </div>
+          <div class="card">
+            <div class="video" data-t="2">
+              <video src="./assets/video/行車安全提醒.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <h2>單一踏板輕鬆駕馭，減速加氣、智慧回充</h2>
+            <p>透過油門踏板的操作即可進行加速、減速或煞停。踩油門時加速，鬆開時透過動能回收自動減速並回充電力，大幅減少轉換踏板的頻率與疲勞感，讓加減速更加自然平穩。</p>
+          </div>
+        </div>
+      </div>
     </div>
 
     <nav class="nav" id="nav" aria-label="電驅科技">
@@ -3122,7 +3305,47 @@ left: 115%;
       <div class="hl" id="s3hl">
         <button class="arr l" aria-label="上一頁"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
         <div class="swiper" id="s3sw">
-          <div class="swiper-wrapper" id="s3wrap"></div>
+          <div class="swiper-wrapper" id="s3wrap">
+            <div class="swiper-slide">
+              <h4 class="t">e-POWER與其他動力系統差異</h4>
+              <div class="hl-track">
+                <div class="hl-card">
+                  <h5>純電動車</h5>
+                  <img class="m" src="./assets/img/epower/動力-純電動車.gif" alt="純電動車" />
+                </div>
+                <div class="hl-card on">
+                  <h5>
+                    <img src="./assets/img/icon/e-color.png" alt="e-POWER" />
+                  </h5>
+                  <img class="m" src="./assets/img/epower/動力-e-POWER.gif" alt="e-POWER" />
+                </div>
+                <div class="hl-card">
+                  <h5>油電混合車</h5>
+                  <img class="m" src="./assets/img/epower/動力-油電混合車.gif" alt="油電混合車" />
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <h4 class="t">e-POWER 驅動技術</h4>
+              <div class="hl-track">
+                <div class="hl-card tx">
+                  <img class="m" src="./assets/img/epower/以汽油為燃料以電力驅動.jpg" alt="以汽油為燃料，以電力驅動" />
+                  <h6>以汽油為燃料，以電力驅動</h6>
+                  <p>探索全新的駕駛體驗，無需改變原有習慣。繼續使用燃油，同時享受電動車一踩加速速踏板便立即帶來的駕駛感受。</p>
+                </div>
+                <div class="hl-card tx">
+                  <img class="m" src="./assets/img/epower/行駛途中自動充電.jpg" alt="行駛途中自動充電" />
+                  <h6>行駛途中自動充電</h6>
+                  <p>e-POWER 油電混合車不需要插電。車輛有需要時，汽油引擎會產生能量為電池充電；引擎產生的能量也可以直接供給電動馬達，或用來為電池充電。車輪始終由電動馬達驅動，帶來全程如電動車般的駕駛感受。</p>
+                </div>
+                <div class="hl-card tx">
+                  <img class="m" src="./assets/img/epower/回收煞車時產生的能量.jpg" alt="回收煞車時產生的能量" />
+                  <h6>回收煞車時產生的能量</h6>
+                  <p>煞車時產生的摩擦會帶來能量。e-POWER 油電混合系統會回收原本在煞車時散失的部分能量，再生煞車系統會將減速時的動能轉換成電能，並回送至電池。</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
         <button class="arr r" aria-label="下一頁"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
@@ -3134,8 +3357,78 @@ left: 115%;
       <i></i><span><b>5-in-1</b>e-POWER 電動單元</span>
     </div>
     <div class="s4w">
-      <div class="acc" id="acc"></div>
-      <div class="stage" id="stage"></div>
+      <div class="acc" id="acc">
+        <div class="ai" data-i="0" style="--ad:0.70s">
+          <button class="hd" type="button">
+            <img class="n" src="./assets/img/5in1/1.svg" alt="1" />
+            100% 電動馬達驅動
+            <img class="c" src="./assets/img/icon/plus.svg" alt="" />
+          </button>
+          <div class="bd">把電能轉換為旋轉動力，並透過傳動系統驅動車輪。e-POWER 是由電動馬達驅動車輛，因此加速時由馬達直接提供動力。</div>
+        </div>
+        <div class="ai" data-i="1" style="--ad:0.83s">
+          <button class="hd" type="button">
+            <img class="n" src="./assets/img/5in1/2.svg" alt="2" />
+            無需外接充電
+            <img class="c" src="./assets/img/icon/plus.svg" alt="" />
+          </button>
+          <div class="bd">引擎帶動發電機發電，行駛中自行供電，無須尋找充電樁。</div>
+        </div>
+        <div class="ai" data-i="2" style="--ad:0.96s">
+          <button class="hd" type="button">
+            <img class="n" src="./assets/img/5in1/3.svg" alt="3" />
+            靜肅性與平順度高
+            <img class="c" src="./assets/img/icon/plus.svg" alt="" />
+          </button>
+          <div class="bd">精準控制電流輸出，讓動力傳遞更平順，行駛時更為安靜。</div>
+        </div>
+        <div class="ai" data-i="3" style="--ad:1.09s">
+          <button class="hd" type="button">
+            <img class="n" src="./assets/img/5in1/4.svg" alt="4" />
+            降低機械複雜度
+            <img class="c" src="./assets/img/icon/plus.svg" alt="" />
+          </button>
+          <div class="bd">電電動馬達直接驅動車輪，無須多速變速箱，帶來簡潔流暢的動力傳遞。</div>
+        </div>
+        <div class="ai" data-i="4" style="--ad:1.22s">
+          <button class="hd" type="button">
+            <img class="n" src="./assets/img/5in1/5.svg" alt="5" />
+            優異油耗表現
+            <img class="c" src="./assets/img/icon/plus.svg" alt="" />
+          </button>
+          <div class="bd">引擎固定在高效率轉速區間運轉發電，有效降低油耗並提升能源效率。</div>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <div class="ring r3"></div>
+        <div class="eng-wrap">
+          <img class="eng a" src="./assets/img/5in1/1.png" alt="e-POWER 電動單元" />
+          <img class="eng b" src="./assets/img/5in1/1.png" alt="" />
+        </div>
+        <i class="dotc"></i>
+        <div class="pt" data-i="0" data-eng="3" data-name="電動馬達 Motor" data-desc="把電能轉換為旋轉動力，並透過傳動系統驅動車輪。e-POWER 是由電動馬達驅動車輛，因此加速時由馬達直接提供動力。" style="width:21%;left:6.5%;top:5.5%;--pd:0.50s">
+          <img class="base" src="./assets/img/5in1/item01 1.png" alt="" />
+          <img class="h" src="./assets/img/5in1/item01-h 1.png" alt="" />
+        </div>
+        <div class="pt" data-i="1" data-eng="4" data-name="發電機 Generator" data-desc="引擎帶動發電機發電，行駛中自行供電，無須尋找充電樁。" style="width:21%;right:1.5%;top:4.5%;--pd:0.56s">
+          <img class="base" src="./assets/img/5in1/item02 1.png" alt="" />
+          <img class="h" src="./assets/img/5in1/item02-h 1.png" alt="" />
+        </div>
+        <div class="pt" data-i="2" data-eng="5" data-name="逆變器 Inverter" data-desc="精準控制電流輸出，讓動力傳遞更平順，行駛時更為安靜。" style="width:11%;left:47%;bottom:1.5%;--pd:0.62s">
+          <img class="base" src="./assets/img/5in1/item03 1.png" alt="" />
+          <img class="h" src="./assets/img/5in1/item03-h 1.png" alt="" />
+        </div>
+        <div class="pt nohl" data-i="3" data-eng="7" data-name="減速齒輪 Reducer" data-desc="電電動馬達直接驅動車輪，無須多速變速箱，帶來簡潔流暢的動力傳遞。" style="width:11%;right:1.5%;top:62.5%;--pd:0.68s">
+          <img class="base" src="./assets/img/5in1/item04 1.png" alt="" />
+        </div>
+        <div class="pt" data-i="4" data-eng="6" data-name="增速齒輪 Increaser" data-desc="引擎固定在高效率轉速區間運轉發電，有效降低油耗並提升能源效率。" style="width:10%;left:5.5%;top:66.5%;--pd:0.74s">
+          <img class="base" src="./assets/img/5in1/item05 1.png" alt="" />
+          <img class="h" src="./assets/img/5in1/item05-h 1.png" alt="" />
+        </div>
+        <div class="info"></div>
+      </div>
     </div>
   </section>
 
@@ -3171,8 +3464,63 @@ left: 115%;
           <img class="n" src="./assets/img/icon/left_arrow.svg" alt="" />
           <img class="h" src="./assets/img/icon/left_arrow_hover.svg" alt="" />
         </button>
+        <!-- QASHQAI 幻燈片 -->
         <div class="swiper" id="sw6">
-          <div class="swiper-wrapper" id="wrap6"></div>
+          <div class="swiper-wrapper" id="wrap6">
+            <div class="swiper-slide">
+              <div class="vd">
+                <div class="vi">
+                  <div class="vp" style="background-image:url(./assets/video/image1.jpg)"></div>
+                  <span>Q POWER</span>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="vd">
+                <div class="vi">
+                  <div class="vp" style="background-image:url(./assets/video/image2.jpg)"></div>
+                  <span>Q DESIGN</span>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="vd">
+                <div class="vi">
+                  <div class="vp" style="background-image:url(./assets/video/image3.jpg)"></div>
+                  <span>Q SAFETY</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- X-TRAIL 幻燈片（切換車型時顯示） -->
+        <div class="swiper" id="sw6x" hidden>
+          <div class="swiper-wrapper" id="wrap6x">
+            <div class="swiper-slide">
+              <div class="vd">
+                <div class="vi">
+                  <video src="./assets/video/雙重動力魅力.mp4" muted loop playsinline preload="none"></video>
+                  <span>雙重動力魅力</span>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="vd">
+                <div class="vi">
+                  <video src="./assets/video/GT-R 賽道基因.mp4" muted loop playsinline preload="none"></video>
+                  <span>GT-R 賽道基因</span>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="vd">
+                <div class="vi">
+                  <video src="./assets/video/行車安全提醒.mp4" muted loop playsinline preload="none"></video>
+                  <span>行車安全提醒</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
         <button class="s6a r" id="s6n" aria-label="下一個">
           <img class="n" src="./assets/img/icon/right_arrow.svg" alt="" />
@@ -3188,9 +3536,60 @@ left: 115%;
 
   <section id="section-question-s7">
     <h3>NISSAN e-POWER 常見的 FAQ</h3>
-    <div class="faq" id="faq"></div>
+    <div class="faq" id="faq">
+      <div class="fi on">
+        <button>
+          e-POWER 與一般油電混合車有什麼不同？
+          <img src="./assets/img/icon/plus.svg" alt="" />
+        </button>
+        <div class="a">
+          <b>全程由馬達驅動，不需在引擎與馬達之間頻繁切換。</b>
+          e-POWER 全程由電動馬達驅動車輪，引擎只負責發電，不直接驅動，因此駕馭感受更接近純電車，同時無須外接充電。
+        </div>
+      </div>
+      <div class="fi">
+        <button>
+          e-POWER 為什麼無須外接充電？
+          <img src="./assets/img/icon/plus.svg" alt="" />
+        </button>
+        <div class="a">
+          <b>免插電的電動駕馭，日常使用與汽油車一樣便利。</b>
+          行駛中由引擎帶動發電機發電並供給馬達或儲存於電池，車輛自行產生電力，使用上與一般汽油車一樣便利。
+        </div>
+      </div>
+      <div class="fi">
+        <button>
+          e-POWER 的油耗表現如何？
+          <img src="./assets/img/icon/plus.svg" alt="" />
+        </button>
+        <div class="a">
+          <b>引擎固定於高效率區間發電，搭配煞車能量回收。</b>
+          引擎固定於高效率區間運轉發電，搭配煞車能量回收，讓整體能源效率更佳、油耗表現更優異。
+        </div>
+      </div>
+      <div class="fi">
+        <button>
+          e-POWER 駕駛感受有什麼特色？
+          <img src="./assets/img/icon/plus.svg" alt="" />
+        </button>
+        <div class="a">
+          <b>電動馬達即時輸出扭力，加速線性順暢。</b>
+          電動馬達提供即時扭力輸出，加速線性順暢，並具備高靜音性與平順度。
+        </div>
+      </div>
+      <div class="fi">
+        <button>
+          什麼是 e-Pedal 單踏板駕駛？
+          <img src="./assets/img/icon/plus.svg" alt="" />
+        </button>
+        <div class="a">
+          <b>單一踏板即可完成加速、減速與停車。</b>
+          透過單一油門踏板即可完成加速、減速甚至停車，減少腳部切換，讓日常通勤更輕鬆。
+        </div>
+      </div>
+    </div>
   </section>
-  <footer class="ft">© Nissan Taiwan</footer>
+  <footer class="ft flex justify-center items-center">© Nissan Taiwan</footer>
 
   <div class="side-btn" id="side-btn">
     <a href="#" id="btn-reserve"><img src="./assets/img/icon/car_btn.svg" alt="" /><span>預約試乘</span></a>
@@ -3209,7 +3608,8 @@ left: 115%;
 
     document.addEventListener("DOMContentLoaded", () => {
       // 影片自動靜音與 IntersectionObserver 控管
-      const allVideos = document.querySelectorAll("video");
+      // S2 / S6 的影片由各自的邏輯控制播放，這裡不處理
+      const allVideos = document.querySelectorAll("video:not(#sw video):not(.s6w video)");
       allVideos.forEach((v) => {
         v.muted = true;
       });
@@ -3406,66 +3806,7 @@ left: 115%;
 
       // Swiper 初始化函式
       (function () {
-        // 影片來源：填入 mp4 網址即可自動播放（靜音、循環）；留空則顯示示意動畫
-        var data = [
-          {
-            en: "e-4ORCE",
-            zh: "電子四驅穩定系統",
-            cap: "e-4ORCE",
-            video: "./assets/video/雙重動力魅力.mp4",
-            h: "每秒高頻動態調控，過彎更穩、乘坐更舒適",
-            p: "整合前後雙電動馬達與四輪煞車系統，以最高每秒 1 萬次的頻率即時微調輸出。精準掌握四輪抓地力，不僅能從容應對各種路況，更能有效抑制車身晃動與側傾，守護全家人的平穩舒適。",
-          },
-          {
-            en: "e-POWER",
-            zh: "動力系統",
-            cap: "e-POWER evolves to the third generation.",
-            video: "./assets/video/GT-R 賽道基因.mp4",
-            h: "電力自造 100% 純電驅動，無須充電的電馭快感",
-            p: "搭載獨家先進 e-POWER 智能發電系統，全程由電動馬達100%驅動車輪。旅程中無須尋覓充電樁，結合高扭力輸出與高效發電，讓您輕鬆享有純電休旅的寧靜、平順與即時加速反應。",
-          },
-          {
-            en: "e-Pedal",
-            zh: "油門煞車整合控制系統",
-            cap: "實現精準順暢的油門控制",
-            video: "./assets/video/行車安全提醒.mp4",
-            h: "單一踏板輕鬆駕馭，減速加氣、智慧回充",
-            p: "透過油門踏板的操作即可進行加速、減速或煞停。踩油門時加速，鬆開時透過動能回收自動減速並回充電力，大幅減少轉換踏板的頻率與疲勞感，讓加減速更加自然平穩。",
-          },
-        ];
-        var N = data.length,
-          wrap = document.getElementById("wrap");
-        // 渲染兩輪（共 6 張），讓 loop 兩側永遠有完整內容
-        for (var r = 0; r < 4; r++)
-          data.forEach(function (d, i) {
-            var m = d.video
-              ? '<video src="' +
-              d.video +
-              '" muted loop playsinline preload="metadata"></video>'
-              : '<div class="car" style="background-image:url(./assets/video/image' +
-              (i + 1) +
-              '.jpg)"></div><em>' +
-              d.cap +
-              "</em>";
-            var el = document.createElement("div");
-            el.className = "swiper-slide";
-            el.dataset.i = i;
-            el.innerHTML =
-              '<div class="tab"><i class="wing l"><b><u></u></b></i><i class="wing r"><b><u></u></b></i><b class="tn">' +
-              d.en +
-              '</b><span class="tz">' +
-              d.zh +
-              '</span></div><div class="card"><div class="video" data-t="' +
-              i +
-              '">' +
-              m +
-              "</div><h2>" +
-              d.h +
-              "</h2><p>" +
-              d.p +
-              "</p></div>";
-            wrap.appendChild(el);
-          });
+        var N = document.querySelectorAll("#nav button").length;
         var btns = [].slice.call(document.querySelectorAll("#nav button")),
           dot = document.getElementById("dot");
         function cur(s) {
@@ -3640,74 +3981,6 @@ left: 115%;
 
       // ===== S3 單一幻燈片：一頁 = 標題 + 3 張圖文 =====
       (function () {
-        var E = "./assets/img/epower/";
-        var pages = [
-          {
-            title: "e-POWER與其他動力系統差異",
-            tx: false,
-            on: 1,
-            items: [
-              { t: "純電動車", img: E + "動力-純電動車.gif" },
-              { t: "e-POWER", logo: 1, img: E + "動力-e-POWER.gif" },
-              { t: "油電混合車", img: E + "動力-油電混合車.gif" },
-            ],
-          },
-          {
-            title: "e-POWER 驅動技術",
-            tx: true,
-            items: [
-              {
-                t: "以汽油為燃料，以電力驅動",
-                img: E + "以汽油為燃料以電力驅動.jpg",
-                p: "探索全新的駕駛體驗，無需改變原有習慣。繼續使用燃油，同時享受電動車一踩加速速踏板便立即帶來的駕駛感受。",
-              },
-              {
-                t: "行駛途中自動充電",
-                img: E + "行駛途中自動充電.jpg",
-                p: "e-POWER 油電混合車不需要插電。車輛有需要時，汽油引擎會產生能量為電池充電；引擎產生的能量也可以直接供給電動馬達，或用來為電池充電。車輪始終由電動馬達驅動，帶來全程如電動車般的駕駛感受。",
-              },
-              {
-                t: "回收煞車時產生的能量",
-                img: E + "回收煞車時產生的能量.jpg",
-                p: "煞車時產生的摩擦會帶來能量。e-POWER 油電混合系統會回收原本在煞車時散失的部分能量，再生煞車系統會將減速時的動能轉換成電能，並回送至電池。",
-              },
-            ],
-          },
-        ];
-        document.getElementById("s3wrap").innerHTML = pages
-          .map(function (pg) {
-            return (
-              '<div class="swiper-slide"><h4 class="t">' +
-              pg.title +
-              '</h4><div class="hl-track">' +
-              pg.items
-                .map(function (d, i) {
-                  var h = pg.tx
-                    ? ""
-                    : "<h5>" +
-                      (d.logo
-                        ? '<img src="./assets/img/icon/e-color.png" alt="e-POWER">'
-                        : d.t) +
-                      "</h5>";
-                  return (
-                    '<div class="hl-card' +
-                    (pg.tx ? " tx" : i === pg.on ? " on" : "") +
-                    '">' +
-                    h +
-                    '<img class="m" src="' +
-                    d.img +
-                    '" alt="' +
-                    d.t +
-                    '">' +
-                    (pg.tx ? "<h6>" + d.t + "</h6><p>" + d.p + "</p>" : "") +
-                    "</div>"
-                  );
-                })
-                .join("") +
-              "</div></div>"
-            );
-          })
-          .join("");
         var s3 = new Swiper("#s3sw", {
           slidesPerView: 1,
           spaceBetween: 30,
@@ -3733,81 +4006,10 @@ left: 115%;
 
       // ===== S4 5-in-1 爆炸圖：展開轉場 / 零件互動 / 手風琴 =====
       (function () {
-        var I = "./assets/img/5in1/",
-          P = [
-            {
-              t: "100% 電動馬達驅動",
-              n: "電動馬達 Motor",
-              d: "把電能轉換為旋轉動力，並透過傳動系統驅動車輪。e-POWER 是由電動馬達驅動車輛，因此加速時由馬達直接提供動力。",
-              eng: "3",
-              w: 21,
-              pos: "left:6.5%;top:5.5%",
-              h: 1,
-            },
-            {
-              t: "無需外接充電",
-              n: "發電機 Generator",
-              d: "引擎帶動發電機發電，行駛中自行供電，無須尋找充電樁。",
-              eng: "4",
-              w: 21,
-              pos: "right:1.5%;top:4.5%",
-              h: 1,
-            },
-            {
-              t: "靜肅性與平順度高",
-              n: "逆變器 Inverter",
-              d: "精準控制電流輸出，讓動力傳遞更平順，行駛時更為安靜。",
-              eng: "5",
-              w: 11,
-              pos: "left:47%;bottom:1.5%",
-              h: 1,
-            },
-            {
-              t: "降低機械複雜度",
-              n: "減速齒輪 Reducer",
-              d: "電電動馬達直接驅動車輪，無須多速變速箱，帶來簡潔流暢的動力傳遞。",
-              eng: "7",
-              w: 11,
-              pos: "right:1.5%;top:62.5%",
-              h: 0,
-            },
-            {
-              t: "優異油耗表現",
-              n: "增速齒輪 Increaser",
-              d: "引擎固定在高效率轉速區間運轉發電，有效降低油耗並提升能源效率。",
-              eng: "6",
-              w: 10,
-              pos: "left:5.5%;top:66.5%",
-              h: 1,
-            },
-          ];
+        var I = "./assets/img/5in1/";
         var sec = document.getElementById("section-5in1-s4"),
           acc = document.getElementById("acc"),
           st = document.getElementById("stage");
-
-        // ---- 建立 DOM（只建一次，之後只切換 class） ----
-        acc.innerHTML = P.map(function (x, i) {
-          return (
-            '<div class="ai" data-i="' + i + '" style="--ad:' + (0.7 + i * 0.13).toFixed(2) + 's">' +
-            '<button class="hd" type="button"><img class="n" src="./assets/img/5in1/' + (i + 1) + '.svg" alt="' + (i + 1) + '">' +
-            x.t +
-            '<img class="c" src="./assets/img/icon/plus.svg" alt=""></button><div class="bd">' + x.d + "</div></div>"
-          );
-        }).join("");
-        st.innerHTML =
-          '<div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>' +
-          '<div class="eng-wrap"><img class="eng a" src="' + I + '1.png" alt="e-POWER 電動單元"><img class="eng b" src="' + I + '1.png" alt=""></div>' +
-          '<i class="dotc"></i>' +
-          P.map(function (x, i) {
-            var n = "item0" + (i + 1);
-            return (
-              '<div class="pt' + (x.h ? "" : " nohl") + '" data-i="' + i + '" style="width:' + x.w + "%;" + x.pos + ';--pd:' + (0.5 + i * 0.06).toFixed(2) + 's">' +
-              '<img class="base" src="' + I + n + ' 1.png" alt="">' +
-              (x.h ? '<img class="h" src="' + I + n + '-h 1.png" alt="">' : "") +
-              "</div>"
-            );
-          }).join("") +
-          '<div class="info"></div>';
 
         var parts = [].slice.call(st.querySelectorAll(".pt")),
           items = [].slice.call(acc.querySelectorAll(".ai")),
@@ -3863,10 +4065,10 @@ left: 115%;
             dotHideAt = performance.now();
             return;
           }
-          var x = P[i];
+          var x = parts[i].dataset;
           engB.src = I + x.eng + ".png";
           st.classList.add("rot");
-          info.innerHTML = "<b>" + x.n + "</b>" + x.d;
+          info.innerHTML = "<b>" + x.name + "</b>" + x.desc;
           placeTip(parts[i]);
           info.classList.add("show");
           // 圓環上亮點：沿圓環弧線移動到「中心 → 零件」方向與圓環的交會處
@@ -3967,117 +4169,56 @@ left: 115%;
           });
       })();
 
-      // ===== S6 車型切換 + 影片輪播 =====
+      // ===== S6 車型切換 + 影片輪播（兩組幻燈片皆已寫在 HTML，切換時顯示 / 隱藏） =====
       (function () {
-        var cap = {
-          q: [
-            { title: "Q POWER", image: 1 },
-            { title: "Q DESIGN", image: 2 },
-            { title: "Q SAFETY", image: 3 },
-          ],
-          x: [
-            { title: "雙重動力魅力", video: "./assets/video/雙重動力魅力.mp4" },
-            { title: "GT-R 賽道基因", video: "./assets/video/GT-R 賽道基因.mp4" },
-            { title: "行車安全提醒", video: "./assets/video/行車安全提醒.mp4" },
-          ],
-        };
-        var w = document.getElementById("wrap6"),
-          band = document.getElementById("band6");
-        function slides(k) {
-          w.innerHTML = cap[k]
-            .map(function (c) {
-              var mediaHtml = c.video
-                ? '<video src="' +
-                  c.video +
-                  '" autoplay muted loop playsinline></video>'
-                : '<div class="vp" style="background-image:url(./assets/video/image' +
-                  c.image +
-                  '.jpg)"></div>';
-              return (
-                '<div class="swiper-slide"><div class="vd"><div class="vi">' +
-                mediaHtml +
-                "<span>" +
-                c.title +
-                "</span></div></div></div>"
-              );
-            })
-            .join("");
-        }
-        slides("q");
-        var s6 = new Swiper("#sw6", {
+        var band = document.getElementById("band6");
+        var opts = {
           slidesPerView: 1,
           spaceBetween: 16,
           breakpoints: {
             768: { slidesPerView: 2 },
             1200: { slidesPerView: 3 },
           },
-        });
+        };
+        var sets = {
+          q: { el: document.getElementById("sw6"), sw: new Swiper("#sw6", opts) },
+          x: { el: document.getElementById("sw6x"), sw: new Swiper("#sw6x", opts) },
+        };
+        var cur = "q";
         document.getElementById("s6p").onclick = function () {
-          s6.slidePrev();
+          sets[cur].sw.slidePrev();
         };
         document.getElementById("s6n").onclick = function () {
-          s6.slideNext();
+          sets[cur].sw.slideNext();
         };
+        function show(k) {
+          cur = k;
+          Object.keys(sets).forEach(function (n) {
+            var on = n === k;
+            sets[n].el.hidden = !on;
+            sets[n].el.querySelectorAll("video").forEach(function (v) {
+              v.muted = true;
+              if (on) v.play().catch(function () {});
+              else v.pause();
+            });
+          });
+          sets[k].sw.update();
+          sets[k].sw.slideTo(0, 0);
+        }
         document.querySelectorAll(".cb").forEach(function (b) {
           b.addEventListener("click", function () {
             document.querySelectorAll(".cb").forEach(function (o) {
               o.classList.toggle("on", o === b);
             });
             band.classList.toggle("x", b.dataset.k === "x");
-            slides(b.dataset.k);
-            s6.update();
-            s6.slideTo(0, 0);
-            w.querySelectorAll("video").forEach(function (v) {
-              v.muted = true;
-              v.play().catch(function () {});
-            });
+            show(b.dataset.k);
           });
         });
       })();
 
       // ===== S7 FAQ =====
       (function () {
-        var Q = [
-          [
-            "e-POWER 與一般油電混合車有什麼不同？",
-            "e-POWER 全程由電動馬達驅動車輪，引擎只負責發電，不直接驅動，因此駕馭感受更接近純電車，同時無須外接充電。",
-            "全程由馬達驅動，不需在引擎與馬達之間頻繁切換。",
-          ],
-          [
-            "e-POWER 為什麼無須外接充電？",
-            "行駛中由引擎帶動發電機發電並供給馬達或儲存於電池，車輛自行產生電力，使用上與一般汽油車一樣便利。",
-            "免插電的電動駕馭，日常使用與汽油車一樣便利。",
-          ],
-          [
-            "e-POWER 的油耗表現如何？",
-            "引擎固定於高效率區間運轉發電，搭配煞車能量回收，讓整體能源效率更佳、油耗表現更優異。",
-            "引擎固定於高效率區間發電，搭配煞車能量回收。",
-          ],
-          [
-            "e-POWER 駕駛感受有什麼特色？",
-            "電動馬達提供即時扭力輸出，加速線性順暢，並具備高靜音性與平順度。",
-            "電動馬達即時輸出扭力，加速線性順暢。",
-          ],
-          [
-            "什麼是 e-Pedal 單踏板駕駛？",
-            "透過單一油門踏板即可完成加速、減速甚至停車，減少腳部切換，讓日常通勤更輕鬆。",
-            "單一踏板即可完成加速、減速與停車。",
-          ],
-        ];
         var f = document.getElementById("faq");
-        f.innerHTML = Q.map(function (q, i) {
-          return (
-            '<div class="fi' +
-            (i === 0 ? " on" : "") +
-            '"><button>' +
-            q[0] +
-            '<img src="./assets/img/icon/plus.svg" alt=""></button><div class="a"><b>' +
-            q[2] +
-            '</b>' +
-            q[1] +
-            "</div></div>"
-          );
-        }).join("");
         f.addEventListener("click", function (e) {
           var it = e.target.closest(".fi");
           if (!it) return;
