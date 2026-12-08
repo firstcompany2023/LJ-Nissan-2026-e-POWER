@@ -383,11 +383,33 @@
       background: rgba(2, 12, 10, 0.55);
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
-      display: none;
+      /* 淡入淡出：以 opacity / visibility 取代 display，關閉時延遲隱藏讓動畫跑完 */
+      display: block;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity 0.4s ease,
+        visibility 0s linear 0.4s;
     }
 
     .modal.open {
-      display: block;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition:
+        opacity 0.4s ease,
+        visibility 0s;
+    }
+
+    /* 內容微幅放大浮現，關閉時反向 */
+    .modal .fr {
+      transform: scale(1.03);
+      transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    .modal.open .fr {
+      transform: none;
     }
 
     .modal .fr {
@@ -1629,7 +1651,41 @@ left: 115%;
       z-index: 1;
       width: 100%;
       display: block;
-      transition: opacity 0.3s;
+      transition:
+        opacity 0.3s,
+        transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+        filter 0.5s ease;
+    }
+
+    .cb {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* hover：車身微微上浮放大、下方眩光淡入、標題提亮；按下回彈 */
+    @media (hover: hover) {
+      .cb:hover img.c {
+        transform: translateY(-8px) scale(1.04);
+        filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.22));
+      }
+
+      .cb:not(.on):hover::before {
+        opacity: 0.7;
+      }
+
+      .cb:not(.on):hover .lb {
+        opacity: 1;
+      }
+
+      .cb:active img.c {
+        transform: translateY(-2px) scale(1.01);
+      }
+    }
+
+    .cb:focus-visible {
+      outline: 2px solid #4b9a95;
+      outline-offset: 4px;
+      border-radius: 6px;
     }
 
     .cb .lb {
@@ -2309,6 +2365,14 @@ left: 115%;
       .cb.x.on .lb {
         background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(130, 110, 86, 0.25) 70%, rgba(255, 255, 255, 0.5) 100%);
       }
+
+      /* S6 hover：未選取車型的標題提亮 */
+      @media (hover: hover) {
+        .cb:not(.on):hover .lb {
+          opacity: 0.8;
+          transform: scale(0.95);
+        }
+      }
     }
 
     /* ---- 平板直屏裝置 (768px ~ 1199px) ---- */
@@ -2901,6 +2965,14 @@ left: 115%;
 
       .cb.x.on .lb {
         background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(130, 110, 86, 0.25) 70%, rgba(255, 255, 255, 0.5) 100%);
+      }
+
+      /* S6 hover：未選取車型的標題提亮 */
+      @media (hover: hover) {
+        .cb:not(.on):hover .lb {
+          opacity: 0.8;
+          transform: scale(0.95);
+        }
       }
 
       /* 直排：一字一行（避免 writing-mode 在 flex 中高度被壓縮） */
@@ -3523,13 +3595,19 @@ left: 115%;
       (function () {
         var m = document.getElementById("s1-modal"),
           f = document.getElementById("s1-ifr");
+        var clearTimer = 0;
         function open() {
+          clearTimeout(clearTimer);
           f.src = f.dataset.src;
           m.classList.add("open");
         }
         function close() {
           m.classList.remove("open");
-          f.src = "";
+          // 等淡出動畫結束再清掉影片，避免畫面在淡出時突然變黑
+          clearTimeout(clearTimer);
+          clearTimer = setTimeout(function () {
+            if (!m.classList.contains("open")) f.src = "";
+          }, 450);
           if (window.s1sw) window.s1sw.autoplay.start();
         }
         var s1sw = window.s1sw = new Swiper("#s1-sw", {
