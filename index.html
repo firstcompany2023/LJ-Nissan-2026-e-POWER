@@ -284,7 +284,6 @@
         0 0 5px 0px rgb(80 215 180 / 0%),
         0 0 10px 5px rgba(60, 190, 160, 0.35),
         inset 0 0 0px 0px rgba(80, 215, 180, 0.5);
-      backdrop-filter: blur(3px);
       pointer-events: none;
     }
 
@@ -294,7 +293,7 @@
       position: absolute;
       inset: 0;
       background: #000 url(./assets/video/image1.jpg) center/cover;
-      border: 2px solid #0D2C2AB2;
+      border: 3px solid #0D2C2AB2;
       pointer-events: none;
     }
 
@@ -797,7 +796,7 @@ left: 115%;
       left: 50%;
       top: 30px;
       width: 100vw;
-      height: 1px;
+      height: 2px;
       transform: translateX(-50%);
       background: linear-gradient(90deg, rgba(85, 214, 222, 0.2) 0%, rgba(85, 214, 222, 0.5) 50%, rgba(105, 229, 236, 0.2) 100%);
       pointer-events: none;
@@ -1978,6 +1977,32 @@ left: 115%;
         display: none !important;
       }
 
+      /* 平板 / 手機直屏 Header：頂端為半透明漸層（下方預留的 padding-top 為 #090F0F），一捲動即背景透明並固定在上方 */
+      #mobile-header {
+        background: none;
+      }
+
+      #mobile-header::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(90deg, rgba(6, 17, 18, 0.56) 0%, rgba(6, 17, 18, 0) 100%);
+        opacity: 1;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+      }
+
+      #mobile-header.scrolled::before {
+        opacity: 0;
+      }
+
+      /* 為 Header 預留高度（py-6 ×2 + 按鈕 40px = 88px），避免蓋住主視覺 */
+      #section-banner-s1 {
+        padding-top: 88px;
+        background: #090f0f;
+      }
+
       /* S1 主視覺與影片彈窗 */
       .modal .lt {
         width: 225px;
@@ -2292,6 +2317,32 @@ left: 115%;
 
     /* ---- 手機直屏裝置 (<= 767px) ---- */
     @media (max-width: 767px) {
+      /* Header 背景：同平板，頂端實色佔位、捲動後透明 */
+      #mobile-header {
+        background: none;
+      }
+
+      #mobile-header::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(90deg, rgba(6, 17, 18, 0.56) 0%, rgba(6, 17, 18, 0) 100%);
+        opacity: 1;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+      }
+
+      #mobile-header.scrolled::before {
+        opacity: 0;
+      }
+
+      /* 為 Header 預留高度（py-6 ×2 + 按鈕 40px = 88px），避免蓋住主視覺 */
+      #section-banner-s1 {
+        padding-top: 88px;
+        background: #090f0f;
+      }
+
       /* 通用元件 */
       /* 側邊浮動按鈕：窄版直式按鈕（圖示在上、文字直排） */
       .side-btn {
@@ -2344,7 +2395,7 @@ left: 115%;
       }
 
       #section-banner-s1 {
-        background: #0a1c19;
+        background: #090F0F;
       }
 
       #section-banner-s1 .bn {
@@ -2361,13 +2412,20 @@ left: 115%;
         position: relative;
         right: auto;
         bottom: auto;
-        width: calc(100% - 52px);
-        margin: 24px 26px;
+        width: calc(100% - 80px);
+        margin: 24px auto 55px auto;
       }
 
       .s1-thumb i {
-        width: 30px;
-        height: 30px;
+        width: 50px;
+        height: 50px;
+      }
+
+      .s1-thumb i:after {
+          left: 21px;
+          top: 14px;
+          border: 12px solid transparent;
+          border-left: 15px solid #fff;
       }
 
       .s1-sw .s1-thumb {
@@ -2380,7 +2438,7 @@ left: 115%;
 
       .s1-dots {
         position: static;
-        background: #0a1c19;
+        background: #090F0F;
         padding: 6px 0 0;
       }
 
@@ -2486,7 +2544,7 @@ left: 115%;
       }
 
       .nav::before {
-        top: 15px;
+        top: 14px;
       }
 
       .nav button {
@@ -2867,7 +2925,7 @@ left: 115%;
   <header class="fixed top-0 left-0 w-full z-[100] bg-transparent transition-all duration-300">
     <div id="web-header" class="absolute w-full mx-auto flex flex-row items-center justify-between ps-10 pe-20  py-6 gap-x-0">
       <div id="web-logo" class="block">
-        <a href="#" class="w-[96px] block transition-transform duration-300 hover:scale-105" aria-label="NISSAN LOGO">
+        <a href="https://new.nissan.com.tw/nissan" class="w-[96px] block transition-transform duration-300 hover:scale-105" aria-label="NISSAN LOGO">
           <span class="svg-mask svg-mask--logo" role="img" aria-label="NISSAN LOGO"></span>
         </a>
       </div>
@@ -2890,7 +2948,7 @@ left: 115%;
         <img src="./assets/img/icon/menu-burger.svg" class="w-4 h-4 brightness-0 invert" alt="menu icon" />
       </button>
       <div id="mobile-logo" class="block transition-transform duration-300 hover:scale-105">
-        <a href="#" class="w-[120px] block transition-transform duration-300 hover:scale-105" aria-label="NISSAN LOGO">
+        <a href="https://new.nissan.com.tw/nissan" class="w-[120px] block transition-transform duration-300 hover:scale-105" aria-label="NISSAN LOGO">
           <span class="svg-mask svg-mask--logo-text" role="img" aria-label="NISSAN LOGO"></span>
         </a>
       </div>
@@ -3051,7 +3109,7 @@ left: 115%;
 
   <div class="side-btn" id="side-btn">
     <a href="#" id="btn-reserve"><img src="./assets/img/icon/car_btn.svg" alt="" /><span>預約試乘</span></a>
-    <a href="#" id="btn-spec"><img src="./assets/img/icon/reserve_btn.svg" alt="" /><span>規格配備表</span></a>
+    <a href="https://event.nissan.com.tw/Qashqai_spec" target="_blank" id="btn-spec"><img src="./assets/img/icon/reserve_btn.svg" alt="" /><span>規格配備表</span></a>
   </div>
 
   <script>
@@ -3236,6 +3294,14 @@ left: 115%;
           } else {
             document.body.classList.remove("banner-in-view");
           }
+        }
+
+        // 平板 / 手機直屏：一捲動 Header 背景即變透明
+        if (mobileHeader) {
+          mobileHeader.classList.toggle(
+            "scrolled",
+            window.scrollY > 0 || document.documentElement.scrollTop > 0,
+          );
         }
 
         const sidePassed = rect.top <= window.innerHeight * (isMobilePortrait() ?  1 : 0.25);
