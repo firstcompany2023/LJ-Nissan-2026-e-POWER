@@ -394,59 +394,64 @@
       place-items: center;
       overflow: hidden;
       isolation: isolate;
+      background: url(./assets/img/epower/bg.jpg) center/cover no-repeat;
     }
 
-    /* 半透明背景圖 */
     .modal .fr::before {
       content: "";
       position: absolute;
       inset: 0;
       z-index: -2;
-      background: url(./assets/img/epower/bg.jpg) center/cover no-repeat;
-      opacity: 0.2;
+    background: radial-gradient(ellipse at -500% 100%, #0000 0, #000d 100%);
+      /* opacity: 0.2; */
     }
 
-    /* 左上 / 右下 雙三角遮罩 */
+    /* 左上 / 右下 雙三角遮罩（以設計稿 1920×1080 量測；寬高皆用 vw，確保任何比例角度一致） */
+    /* 三角形遮罩疊在影片上方；pointer-events: none 讓影片按鈕仍可點擊 */
     .modal .tri {
       position: absolute;
-      z-index: -1;
+      z-index: 2;
       pointer-events: none;
     }
 
     .modal .tri.tl {
       left: 0;
       top: 0;
-      background: linear-gradient(272.21deg, rgba(18, 77, 73, 0) 1.6%, #6BCDC7 99.82%);
+      background: linear-gradient(272.21deg, rgba(86, 175, 169, 0) 0%, #56afa9 70%);
       clip-path: polygon(0 0, 100% 0, 0 100%);
     }
 
     .modal .tri.br {
       right: 0;
       bottom: 0;
-      background: linear-gradient(92.21deg, rgba(18, 77, 73, 0) 1.6%, #6BCDC7 99.82%);
+      background: linear-gradient(92.21deg, rgba(86, 175, 169, 0) 0%, #56afa9 100%);
       clip-path: polygon(100% 100%, 0 100%, 100% 0);
     }
 
-    .modal .tri.big {
-      width: 56vw;
-      height: 40vh;
+    /* 左上：淺色主三角形 + 下方較寬的半透明三角形 */
+    .modal .tri.tl.sm {
+      width: 53vw;
+      height: 19.3vw;
+      opacity: 1;
+    }
+
+    .modal .tri.tl.big {
+      width: 64.6vw;
+      height: 20.4vw;
       opacity: 0.45;
     }
 
-    .modal .tri.sm {
-      width: 42vw;
-      height: 31vh;
-      opacity: 0.9;
+    /* 右下：淺色主三角形 + 較寬的半透明三角形 */
+    .modal .tri.br.sm {
+      width: 52vw;
+      height: 20.3vw;
+      opacity: 1;
     }
 
     .modal .tri.br.big {
-      width: 60vw;
-      height: 44vh;
-    }
-
-    .modal .tri.br.sm {
-      width: 50vw;
-      height: 36vh;
+      width: 67.7vw;
+      height: 19vw;
+      opacity: 0.45;
     }
 
     .modal .lt {
@@ -454,6 +459,7 @@
       left: 3.5%;
       top: 5.5%;
       width: 317px;
+      z-index: 3;
     }
 
     .modal .lc {
@@ -465,6 +471,7 @@
       right: 3.5%;
       bottom: 5.5%;
       height: 52px;
+      z-index: 3;
       filter: brightness(0) invert(1);
     }
 
@@ -2402,24 +2409,24 @@ left: 115%;
         inset: -8px;
       }
 
-      .modal .tri.big {
-        width: 50vw;
-        height: 20vh;
+      .modal .tri.tl.sm {
+        width: 30vw;
+        height: 46.3vw;
       }
 
-      .modal .tri.sm {
-        width: 40vw;
-        height: 18vh;
-      }
-
-      .modal .tri.br.big {
-        width: 55vw;
-        height: 20vh;
+      .modal .tri.tl.big {
+        width: 38vw;
+        height: 50vw;
       }
 
       .modal .tri.br.sm {
-        width: 40vw;
-        height: 18vh;
+        width: 36vw;
+        height: 45.8vw;
+      }
+
+      .modal .tri.br.big {
+        width: 43vw;
+        height: 44.5vw;
       }
 
       /* S2 TVC 影音輪播 */
