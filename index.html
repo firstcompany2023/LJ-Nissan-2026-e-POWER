@@ -90,7 +90,6 @@
       mask-image: url("./assets/img/icon/logo_text_light.svg");
     }
 
-    /* ---- 右側浮動按鈕（預約試乘 / 規格配備表） ---- */
     .side-btn {
       position: fixed;
       right: 0;
@@ -139,7 +138,6 @@
       box-shadow: 0 0 14px 0 #ffffff66;
     }
 
-    /* 「規格配備表」手機版縮短為「規配表」 */
     .side-btn a span.sp-m {
       display: none;
     }
@@ -194,14 +192,12 @@
       background: linear-gradient(#000a, #0000);
     }
 
-    /* 縮小選單按鈕 */
     #mobile-menu {
       background: #2d2d2d80;
       border: 1px solid #ffffff;
       box-shadow: 0px 0px 20px 0px #ffffff;
     }
 
-    /* 浮動選單 */
     #mobile-dropdown-menu {
       min-width: 200px;
       padding: 20px;
@@ -236,7 +232,6 @@
       overflow: hidden;
     }
 
-    /* 桌面 / 平板：圖片滿寬、高度依比例，垂直置中；超出視窗高度的部分不顯示 */
     #section-banner-s1 .bn {
       display: block;
       flex: none;
@@ -279,7 +274,6 @@
       display: none;
     }
 
-    /* 外層：留一圈間距 + 綠色眩光邊框 */
     .s1-thumb::before {
       content: "";
       position: absolute;
@@ -292,7 +286,6 @@
       pointer-events: none;
     }
 
-    /* 內層影片 + 細綠框 */
     .s1-thumb::after {
       content: "";
       position: absolute;
@@ -375,7 +368,6 @@
       opacity: 1;
     }
 
-    /* ---- S1 影片彈窗（滿版） ---- */
     .modal {
       position: fixed;
       inset: 0;
@@ -383,7 +375,6 @@
       background: rgba(2, 12, 10, 0.55);
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
-      /* 淡入淡出：以 opacity / visibility 取代 display，關閉時延遲隱藏讓動畫跑完 */
       display: block;
       opacity: 0;
       visibility: hidden;
@@ -402,7 +393,6 @@
         visibility 0s;
     }
 
-    /* 內容微幅放大浮現，關閉時反向 */
     .modal .fr {
       transform: scale(1.03);
       transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -428,12 +418,9 @@
       position: absolute;
       inset: 0;
       z-index: -2;
-    background: radial-gradient(ellipse at -500% 100%, #0000 0, #000d 100%);
-      /* opacity: 0.2; */
+      background: radial-gradient(ellipse at -500% 100%, #0000 0, #000d 100%);
     }
 
-    /* 左上 / 右下 雙三角遮罩（以設計稿 1920×1080 量測；寬高皆用 vw，確保任何比例角度一致） */
-    /* 三角形遮罩疊在影片上方；pointer-events: none 讓影片按鈕仍可點擊 */
     .modal .tri {
       position: absolute;
       z-index: 2;
@@ -454,7 +441,6 @@
       clip-path: polygon(100% 100%, 0 100%, 100% 0);
     }
 
-    /* 左上：淺色主三角形 + 下方較寬的半透明三角形 */
     .modal .tri.tl.sm {
       width: 53vw;
       height: 19.3vw;
@@ -467,7 +453,6 @@
       opacity: 0.45;
     }
 
-    /* 右下：淺色主三角形 + 較寬的半透明三角形 */
     .modal .tri.br.sm {
       width: 52vw;
       height: 20.3vw;
@@ -501,7 +486,6 @@
       filter: brightness(0) invert(1);
     }
 
-    /* 影片邊框 */
     .modal .vf {
       position: relative;
       isolation: isolate;
@@ -593,7 +577,7 @@
       font-size: 44px;
       line-height: 1.2;
       letter-spacing: 0.15em;
-      color: #3ca58b; /* 漸層文字的備援色 */
+      color: #3ca58b;
       background: linear-gradient(90deg, #3ca58b 26.38%, #25605b 74%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -603,8 +587,8 @@
     #section-tvc-s2 h1::after {
       content: "";
       position: absolute;
-left: 115%;
-    top: 55%;
+      left: 115%;
+      top: 55%;
       width: 184px;
       height: 184px;
       transform: translate(-50%, -50%);
@@ -613,7 +597,6 @@ left: 115%;
       pointer-events: none;
     }
 
-    /* 舊的標題下方星芒已由標題旁的閃亮圖示取代 */
     .star {
       display: none;
     }
@@ -654,7 +637,6 @@ left: 115%;
       filter: brightness(0.55);
     }
 
-    /* 上方標題 */
     .tab {
       position: relative;
       width: 62%;
@@ -663,7 +645,6 @@ left: 115%;
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      /* Figma：padding 30/80、上方圓角 60px；小螢幕等比縮小 */
       padding: 30px 79px;
       border-top-left-radius: 60px;
       border-top-right-radius: 60px;
@@ -696,13 +677,11 @@ left: 115%;
       letter-spacing: 25%;
     }
 
-    /* 標題兩側三角形 */
     .tab .wing {
       position: absolute;
       bottom: 0;
       width: 16%;
       height: 27px;
-      /* 不使用半透明外發光，避免三角形視覺上被背景顏色影響 */
       isolation: isolate;
       pointer-events: none;
     }
@@ -715,7 +694,6 @@ left: 115%;
       left: calc(100% + 1px);
     }
 
-    /* 三角形：外層淺色三角形 + 內層模糊的 #7E7E7E 小三角形 = 沿三條邊的內發光 */
     .tab .wing b {
       display: block;
       position: relative;
@@ -730,7 +708,6 @@ left: 115%;
       clip-path: polygon(0 100%, 100% 0, 100% 100%);
     }
 
-    /* 右側三角形 = 左側的水平鏡射，確保兩邊幾何與顏色完全一致 */
     .tab .wing.r {
       transform: scaleX(-1);
     }
@@ -752,8 +729,6 @@ left: 115%;
       clip-path: polygon(8% 96%, 96% 8%, 96% 96%);
     }
 
-
-    /* 幻燈片內容 */
     .card {
       position: relative;
       border-radius: 22px;
@@ -808,7 +783,6 @@ left: 115%;
       margin: 0 8%;
     }
 
-    /* 換頁圓點（同 S1 樣式）+ 背後水平線 */
     .nav {
       display: flex;
       justify-content: center;
@@ -858,7 +832,6 @@ left: 115%;
       color: #bff5e8;
     }
 
-    /* 移動中的 active 圓點 */
     .nav .dot {
       position: absolute;
       top: 0;
@@ -1094,7 +1067,6 @@ left: 115%;
       cursor: pointer;
     }
 
-    /* S3 換頁按鈕：Primary enable / hover（300ms ease-out） */
     .hl .arr {
       position: relative;
       isolation: isolate;
@@ -1283,7 +1255,6 @@ left: 115%;
       opacity: 0.9;
     }
 
-    /* 數字右側的斜線（-120.68deg，1px #72989C66），數字位於斜線左上方 */
     .ai .hd::before {
       content: "";
       position: absolute;
@@ -1330,14 +1301,12 @@ left: 115%;
       border-radius: 50%;
     }
 
-    /* 爆炸圖底圖：三個圓形組合（最外圈 / 第二圈 / 最內圈） */
     .stage .r1 {
       inset: 12%;
       background: linear-gradient(120.17deg, #243d41 13.24%, #192b2f 86.76%);
       box-shadow: 0px 0px 100px 0px #3d969d66;
     }
 
-    /* 最外圈上緣的漸層描邊 1.35px */
     .stage .r1::before {
       content: "";
       position: absolute;
@@ -1361,7 +1330,7 @@ left: 115%;
       background: linear-gradient(120.17deg, #294b4d 13.24%, #152525 86.76%);
       border: 0.9px solid #547a808c;
       background-origin: border-box;
-      box-shadow: none; /* 避免 Tailwind .ring 工具類的預設外框 */
+      box-shadow: none;
     }
 
     .stage .r3 {
@@ -1369,7 +1338,7 @@ left: 115%;
       background: linear-gradient(120.17deg, #182d2d 13.24%, #111f1d 86.76%);
       border: 1px solid #65898d66;
       background-origin: border-box;
-      box-shadow: none; /* 避免 Tailwind .ring 工具類的預設外框 */
+      box-shadow: none;
     }
 
     .stage .eng {
@@ -1422,7 +1391,6 @@ left: 115%;
       margin-bottom: 2px;
     }
 
-    /* ---- S4 動態：展開轉場 / 零件互動 / 手風琴 ---- */
     .stage {
       perspective: 900px;
     }
@@ -1465,7 +1433,6 @@ left: 115%;
       transform: rotateY(-32deg) scale(0.92);
     }
 
-    /* 滑入零件：主圖由角度 1 轉到對應角度 */
     .stage.rot .eng.a {
       opacity: 0;
       transform: rotateY(32deg) scale(0.92);
@@ -1476,7 +1443,6 @@ left: 115%;
       transform: none;
     }
 
-    /* 零件：預設 / hover 亮色 */
     .stage .pt {
       position: absolute;
       cursor: pointer;
@@ -1518,7 +1484,6 @@ left: 115%;
       filter: brightness(1.35) saturate(1.4) hue-rotate(-10deg);
     }
 
-    /* 圓環上亮點 */
     .stage .dotc {
       opacity: 0;
       width: 9px;
@@ -1535,7 +1500,6 @@ left: 115%;
       opacity: 1;
     }
 
-    /* 零件 tips 淡入淡出 */
     .info {
       opacity: 0;
       pointer-events: none;
@@ -1550,7 +1514,6 @@ left: 115%;
       border-color: #6fe3cb88;
     }
 
-    /* 進場前狀態 */
     #section-5in1-s4.s4-pre .ring,
     #section-5in1-s4.s4-pre .eng-wrap {
       opacity: 0;
@@ -1563,7 +1526,6 @@ left: 115%;
       pointer-events: none;
     }
 
-    /* 左側五特點：依序微微由下往上淡入 */
     .ai {
       transition:
         opacity 0.7s ease var(--ad, 0s),
@@ -1622,7 +1584,6 @@ left: 115%;
       max-width: 420px;
     }
 
-    /* 車圖下方眩光：梯形，從車身下緣延伸到標題 */
     .cb::before {
       content: "";
       position: absolute;
@@ -1661,7 +1622,6 @@ left: 115%;
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* hover：車身微微上浮放大、下方眩光淡入、標題提亮；按下回彈 */
     @media (hover: hover) {
       .cb:hover img.c {
         transform: translateY(-8px) scale(1.04);
@@ -1730,7 +1690,6 @@ left: 115%;
       background-size: cover;
     }
 
-    /* X-TRAIL：咖啡色遮罩（保留底圖光影，淡入切換） */
     .band6::before {
       content: "";
       position: absolute;
@@ -1764,7 +1723,6 @@ left: 115%;
       display: none;
     }
 
-    /* 幻燈片按鈕（Secondary）：enable / hover 兩張 svg 以 300ms ease-out 交叉淡入 */
     .s6a {
       position: relative;
       flex: none;
@@ -1800,7 +1758,6 @@ left: 115%;
       opacity: 0;
     }
 
-    /* 幻燈片內容 */
     .vd {
       position: relative;
       padding: 10px;
@@ -1834,7 +1791,6 @@ left: 115%;
       background: #000;
     }
 
-    /* 內容下方標題 */
     .vd span {
       position: relative;
       display: block;
@@ -1891,8 +1847,7 @@ left: 115%;
       background-image: linear-gradient(115deg, #2d726a 0%, #1f4a41 34%, #28594c 52%, #2b6b66 78%, #2f726f 100%);
       border-bottom: 2px solid #0e2b25;
     }
-
-    /* Primary hover 漸層：以疊層淡入呈現（Figma: ease-out 300ms） */
+    
     .s6btn a::before {
       content: "";
       position: absolute;
@@ -1915,7 +1870,6 @@ left: 115%;
       filter: brightness(0) invert(1);
     }
 
-    /* X-TRAIL：Secondary 棕色 */
     .band6.x .s6btn a {
       background-color: #6a5844;
       background-image: linear-gradient(115deg, #8d7a66 0%, #5b4a3a 36%, #6c5a49 62%, #86735f 100%);
@@ -2022,6 +1976,66 @@ left: 115%;
     }
 
     /* ==========================================================================
+        10. Loading Overlay
+        ========================================================================== */
+    .loading {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+
+        background: #000;
+        opacity: 1;
+        transition: opacity 0.6s ease;
+    }
+
+    .loading.fade-out {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .loading-text {
+        color: rgba(180, 230, 232, 0.75);
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: 5px;
+    }
+
+    .progress {
+        width: 110px;
+        height: 1px;
+        background: rgba(100, 180, 185, 0.2);
+        overflow: hidden;
+    }
+
+    .progress-bar {
+        width: 40%;
+        height: 100%;
+
+        background: linear-gradient(90deg,
+                transparent,
+                #37dce5,
+                #b3ffff);
+
+        animation: progressMove 1.8s ease-in-out infinite;
+    }
+
+    @keyframes progressMove {
+        from {
+            transform: translateX(-120%);
+        }
+
+        to {
+            transform: translateX(350%);
+        }
+    }
+
+    /* ==========================================================================
        10. 響應式媒體查詢 (Media Queries)
        ========================================================================== */
 
@@ -2035,12 +2049,11 @@ left: 115%;
 
     /* ---- 平板區間 (768px ~ 1199px) ---- */
     @media (min-width: 768px) and (max-width: 1199px) {
-      /* 頁首導航 */
+
       #web-header {
         display: none !important;
       }
 
-      /* 平板 / 手機直屏 Header：頂端為半透明漸層（下方預留的 padding-top 為 #090F0F），一捲動即背景透明並固定在上方 */
       #mobile-header {
         background: none;
       }
@@ -2060,13 +2073,11 @@ left: 115%;
         opacity: 0;
       }
 
-      /* 為 Header 預留高度（py-6 ×2 + 按鈕 40px = 88px），避免蓋住主視覺 */
       #section-banner-s1 {
         padding-top: 88px;
         background: #090f0f;
       }
 
-      /* S1 主視覺與影片彈窗 */
       .modal .lt {
         width: 225px;
       }
@@ -2086,7 +2097,6 @@ left: 115%;
         width: 154px;
       }
 
-      /* S2 TVC 影音輪播 */
       #sw .swiper-slide {
         width: 590px;
       }
@@ -2132,7 +2142,6 @@ left: 115%;
         letter-spacing: 25%;
       }
 
-      /* S3 e-POWER */
       .light {
         padding: 36px 51px 41px;
       }
@@ -2197,7 +2206,6 @@ left: 115%;
         padding: 85px 20px;
       }
 
-      /* S4 5-in-1 */
       #section-5in1-s4 {
         padding: 92px 61px;
       }
@@ -2244,7 +2252,6 @@ left: 115%;
         margin: 0 auto 60px;
       }
 
-      /* S6 搭載車型 */
       .s6t {
         padding: 51px 20px 0;
       }
@@ -2325,7 +2332,6 @@ left: 115%;
         padding-top: 10%;
       }
 
-      /* 垂直三行：e-POWER / 車型 Logo / 副標 */
       .cb .lb div {
         flex-direction: column;
         gap: 12px;
@@ -2342,7 +2348,6 @@ left: 115%;
         background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(75, 154, 149, 0.25) 70%, rgba(255, 255, 255, 0.5) 100%);
       }
 
-      /* S7 FAQ */
       #section-question-s7 {
         padding: 61px 20px 72px;
       }
@@ -2351,7 +2356,6 @@ left: 115%;
         margin: 0 auto 31px;
       }
 
-      /* 其他 */
       .cb:not(.on) img.c {
         display: none;
       }
@@ -2368,7 +2372,6 @@ left: 115%;
         background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(130, 110, 86, 0.25) 70%, rgba(255, 255, 255, 0.5) 100%);
       }
 
-      /* S6 hover：未選取車型的標題提亮 */
       @media (hover: hover) {
         .cb:not(.on):hover .lb {
           opacity: 0.8;
@@ -2380,12 +2383,10 @@ left: 115%;
     /* ---- 平板直屏裝置 (768px ~ 1199px) ---- */
     @media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {}
 
-
     /* ---- 手機與平板直屏 (max-width: 767px) / 平板直屏 ---- */
     @media (max-width: 767px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
 
     }
-
     /* ---- 手機直屏裝置 (<= 767px) ---- */
     @media (max-width: 767px) {
       /* Header 背景：同平板，頂端實色佔位、捲動後透明 */
@@ -2996,7 +2997,6 @@ left: 115%;
         display: block;
       }
     }
-
     /* 手機橫屏裝置 */
     @media (max-width: 960px) and (orientation: landscape) and (max-height: 500px) {}
 
@@ -3008,7 +3008,16 @@ left: 115%;
 
   </style>
 
-  <!-- Header -->
+
+
+  <!-- Loading Overlay -->
+  <div class="loading" id="loading">
+      <div class="loading-text">LOADING</div>
+      <div class="progress">
+          <div class="progress-bar"></div>
+      </div>
+  </div>
+
   <header class="fixed top-0 left-0 w-full z-[100] bg-transparent transition-all duration-300">
     <div id="web-header" class="absolute w-full mx-auto flex flex-row items-center justify-between ps-10 pe-20  py-6 gap-x-0">
       <div id="web-logo" class="block">
@@ -3589,6 +3598,7 @@ left: 115%;
       </div>
     </div>
   </section>
+
   <footer class="ft flex justify-center items-center">© Nissan Taiwan</footer>
 
   <div class="side-btn" id="side-btn">
@@ -3607,6 +3617,33 @@ left: 115%;
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+
+      const overlay = document.getElementById('loading');
+      let isLoadingFinished = !overlay;
+
+      if (overlay) {
+          let isFinished = false;
+          const hideLoading = () => {
+              if (isFinished) return;
+              isFinished = true;
+              overlay.classList.add('fade-out');
+              overlay.style.opacity = '0';
+              setTimeout(() => {
+                  if (overlay.parentNode) overlay.remove();
+                  isLoadingFinished = true;
+              }, 600);
+          };
+
+          if (document.readyState === 'complete') {
+              hideLoading();
+          } else {
+              window.addEventListener('load', hideLoading, { once: true });
+          }
+
+          setTimeout(hideLoading, 3000);
+      }
+
+
       // 影片自動靜音與 IntersectionObserver 控管
       // S2 / S6 的影片由各自的邏輯控制播放，這裡不處理
       const allVideos = document.querySelectorAll("video:not(#sw video):not(.s6w video)");
@@ -3650,9 +3687,6 @@ left: 115%;
         });
       }
 
-      // Additional: scroll/resize listener to ensure videos only play when actually visible
-      // This preserves the IntersectionObserver logic above but adds a debounced safeguard
-      // for environments where IO may be delayed or to further reduce data usage.
       function isElementVisibleInViewport(el, threshold = 0.25) {
         if (!el) return false;
         const rect = el.getBoundingClientRect();
@@ -3660,7 +3694,6 @@ left: 115%;
           window.innerHeight || document.documentElement.clientHeight;
         const vw = window.innerWidth || document.documentElement.clientWidth;
 
-        // Completely off-screen
         if (
           rect.bottom <= 0 ||
           rect.top >= vh ||
@@ -3669,7 +3702,6 @@ left: 115%;
         )
           return false;
 
-        // Compute visible area ratio (approx)
         const visibleHeight =
           Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
         const visibleWidth =
@@ -3688,7 +3720,6 @@ left: 115%;
               isElementVisibleInViewport(video, 0.25) &&
               document.visibilityState === "visible";
             if (shouldBePlaying) {
-              // lazy-load src if needed (keep parity with IntersectionObserver behavior)
               if (video.dataset.src && !video.src) {
                 video.src = video.dataset.src;
                 video.load();
@@ -3781,7 +3812,6 @@ left: 115%;
           }
         }
 
-        // 平板 / 手機直屏：一捲動 Header 背景即變透明
         if (mobileHeader) {
           mobileHeader.classList.toggle(
             "scrolled",
@@ -3804,7 +3834,7 @@ left: 115%;
       }
       handleScrollToggles();
 
-      // Swiper 初始化函式
+      // Swiper
       (function () {
         var N = document.querySelectorAll("#nav button").length;
         var btns = [].slice.call(document.querySelectorAll("#nav button")),
@@ -3853,9 +3883,7 @@ left: 115%;
             transitionEnd: playActive,
           },
         });
-        // 只有當下 active 的幻燈片播放影片，其餘暫停（區塊離開畫面也暫停）
         var s2Visible = true;
-        // 同一支影片會因 loop 渲染多份：各份共用同一個播放時間，暫停時停在同一個畫面
         var s2Time = {};
         function vIdx(v) {
           var sl = v.closest(".swiper-slide");
@@ -3876,7 +3904,6 @@ left: 115%;
           v._s2 = 1;
           ["timeupdate", "pause", "seeked"].forEach(function (ev) {
             v.addEventListener(ev, function () {
-              // 只由「播放中或剛暫停的那一份」當作時間來源
               if (ev === "pause" || !v.paused) syncSiblings(v);
             });
           });
@@ -3917,7 +3944,6 @@ left: 115%;
         }
         document.addEventListener("visibilitychange", playActive);
         playActive();
-        // 點按鈕：以目前位置為基準，往最短方向相對移動，不跨越 loop 邊界，避免跳頁
         btns.forEach(function (b, i) {
           b.addEventListener("click", function () {
             if (sw.animating) return;
@@ -3944,7 +3970,6 @@ left: 115%;
         }
         function close() {
           m.classList.remove("open");
-          // 等淡出動畫結束再清掉影片，避免畫面在淡出時突然變黑
           clearTimeout(clearTimer);
           clearTimer = setTimeout(function () {
             if (!m.classList.contains("open")) f.src = "";
@@ -3979,7 +4004,6 @@ left: 115%;
         });
       })();
 
-      // ===== S3 單一幻燈片：一頁 = 標題 + 3 張圖文 =====
       (function () {
         var s3 = new Swiper("#s3sw", {
           slidesPerView: 1,
@@ -3997,14 +4021,12 @@ left: 115%;
         hl.querySelector(".arr.r").onclick = function () {
           s3.slideNext();
         };
-        // 圖片載入後重新計算高度
         hl.querySelectorAll("img.m").forEach(function (im) {
           if (!im.complete) im.addEventListener("load", function () { s3.updateAutoHeight(0); });
         });
         window.addEventListener("load", function () { s3.update(); });
       })();
 
-      // ===== S4 5-in-1 爆炸圖：展開轉場 / 零件互動 / 手風琴 =====
       (function () {
         var I = "./assets/img/5in1/";
         var sec = document.getElementById("section-5in1-s4"),
@@ -4017,7 +4039,6 @@ left: 115%;
           dot = st.querySelector(".dotc"),
           engB = st.querySelector(".eng.b");
 
-        // ---- 展開轉場：零件由中心向外噴出 ----
         function measure() {
           var cx = st.offsetWidth / 2,
             cy = st.offsetHeight / 2;
@@ -4050,7 +4071,6 @@ left: 115%;
           io.observe(sec);
         } else play();
 
-        // ---- 零件互動 ----
         var active = -1;
         function setPart(i) {
           if (i === active) return;
@@ -4071,7 +4091,7 @@ left: 115%;
           info.innerHTML = "<b>" + x.name + "</b>" + x.desc;
           placeTip(parts[i]);
           info.classList.add("show");
-          // 圓環上亮點：沿圓環弧線移動到「中心 → 零件」方向與圓環的交會處
+          // 圓環上亮點
           var W = st.offsetWidth,
             p = parts[i],
             px = p.offsetLeft + p.offsetWidth / 2 - W / 2,
@@ -4079,7 +4099,7 @@ left: 115%;
           moveDot(Math.atan2(py, px));
           dot.classList.add("show");
         }
-        // TIP 顯示在該零件正下方（水平置中，限制左右不超出舞台太多）
+
         function placeTip(p) {
           if (getComputedStyle(info).position !== "absolute") {
             info.style.left = info.style.top = "";
@@ -4105,7 +4125,7 @@ left: 115%;
           dotHideAt = 0;
         function placeDot(a) {
           var W = st.offsetWidth,
-            R = W * 0.34; // 第二圈(.r2)的線上：inset 16% → 半徑 34%
+            R = W * 0.34;
           dot.style.left = W / 2 + Math.cos(a) * R + "px";
           dot.style.top = st.offsetHeight / 2 + Math.sin(a) * R + "px";
         }
@@ -4118,12 +4138,12 @@ left: 115%;
             return;
           }
           var from = dotAng,
-            diff = Math.atan2(Math.sin(to - from), Math.cos(to - from)), // -π ~ π 最短方向
+            diff = Math.atan2(Math.sin(to - from), Math.cos(to - from)),
             t0 = performance.now(),
             dur = 100 + Math.min(Math.abs(diff) / Math.PI, 1) * 600;
           (function step(now) {
             var k = Math.min((now - t0) / dur, 1),
-              e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; // easeInOut
+              e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
             dotAng = from + diff * e;
             placeDot(dotAng);
             if (k < 1) dotRaf = requestAnimationFrame(step);
@@ -4142,7 +4162,6 @@ left: 115%;
           });
         });
 
-        // ---- 左側手風琴：預設全收合；桌機 hover、平板/手機 click ----
         var desk = window.matchMedia("(min-width: 1200px) and (hover: hover)");
         function setOpen(i) {
           items.forEach(function (it, k) {
@@ -4169,7 +4188,6 @@ left: 115%;
           });
       })();
 
-      // ===== S6 車型切換 + 影片輪播（兩組幻燈片皆已寫在 HTML，切換時顯示 / 隱藏） =====
       (function () {
         var band = document.getElementById("band6");
         var opts = {
