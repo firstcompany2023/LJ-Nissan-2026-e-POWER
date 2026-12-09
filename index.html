@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css" />
   <script src="./assets/js/tailwindcss.js"></script>
   <script src="./assets/js/swiper-bundle.min.js"></script>
-  <!-- <version>202612040000000001</version> -->
+  <!-- <version>202612090000000001</version> -->
 </head>
 
 <body>
@@ -50,6 +50,9 @@
       overflow-x: hidden !important;
       overflow-y: auto !important;
       position: relative;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
     }
 
     section {
@@ -284,6 +287,9 @@
         0 0 10px 5px rgba(60, 190, 160, 0.35),
         inset 0 0 0px 0px rgba(80, 215, 180, 0.5);
       pointer-events: none;
+      --tw-backdrop-blur: blur(var(--blur-sm));
+      -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+      backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
     }
 
     .s1-thumb::after {
@@ -410,7 +416,16 @@
       place-items: center;
       overflow: hidden;
       isolation: isolate;
+    }
+
+    .modal .fr::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+      inset: 0;
       background: url(./assets/img/epower/bg.jpg) center/cover no-repeat;
+      opacity: 0.5;
     }
 
     .modal .fr::before {
@@ -430,46 +445,46 @@
     .modal .tri.tl {
       left: 0;
       top: 0;
-      background: linear-gradient(272.21deg, rgba(86, 175, 169, 0) 0%, #56afa9 70%);
+      background: linear-gradient(275deg, rgba(86, 175, 169, 0) 0%, #56afa9 60%);
       clip-path: polygon(0 0, 100% 0, 0 100%);
     }
 
     .modal .tri.br {
       right: 0;
       bottom: 0;
-      background: linear-gradient(92.21deg, rgba(86, 175, 169, 0) 0%, #56afa9 100%);
+      background: linear-gradient(90deg, rgba(86, 175, 169, 0) 0%, #56afa9 60%);
       clip-path: polygon(100% 100%, 0 100%, 100% 0);
     }
 
     .modal .tri.tl.sm {
-      width: 53vw;
-      height: 19.3vw;
-      opacity: 1;
+        width: 44vw;
+        height: 13.6vw;
+        opacity: 1;
     }
 
     .modal .tri.tl.big {
-      width: 64.6vw;
-      height: 20.4vw;
+      width: 52.6vw;
+      height: 14.4vw;
       opacity: 0.45;
     }
 
     .modal .tri.br.sm {
-      width: 52vw;
-      height: 20.3vw;
-      opacity: 1;
+        width: 44vw;
+        height: 13.6vw;
+        opacity: 1;
     }
 
     .modal .tri.br.big {
-      width: 67.7vw;
-      height: 19vw;
-      opacity: 0.45;
+        width: 52.6vw;
+        height: 14.4vw;
+        opacity: 0.45;
     }
 
     .modal .lt {
       position: absolute;
-      left: 3.5%;
+      left: 3%;
       top: 5.5%;
-      width: 317px;
+      width: 14vw;
       z-index: 3;
     }
 
@@ -481,7 +496,7 @@
       position: absolute;
       right: 3.5%;
       bottom: 5.5%;
-      height: 52px;
+      width: 14vw;
       z-index: 3;
       filter: brightness(0) invert(1);
     }
@@ -497,7 +512,7 @@
     .modal .vf::before {
       content: "";
       position: absolute;
-      inset: -34px;
+      inset: -1.5vw;
       z-index: -1;
       background: rgba(6, 26, 23, 0.55);
       border: 2px solid rgba(120, 228, 198, 0.75);
@@ -511,7 +526,7 @@
     .modal .vf::after {
       content: "";
       position: absolute;
-      inset: -10px;
+      inset: -0.6vw;
       border: 2px solid #2e8a72;
       box-shadow: 0 0 0 1px #0a2a24;
       pointer-events: none;
@@ -550,7 +565,7 @@
        ========================================================================== */
     #section-tvc-s2 {
       background: #030d0b url(./assets/img/tvc/bg.jpg) center/cover;
-      padding: 110px 0 70px;
+      padding: 100px 0 140px;
       overflow: hidden;
       text-align: center;
       /* border-top: 2px solid; */
@@ -561,7 +576,21 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at -500% 100%, #0000 0, #000d 100%);
+      background: radial-gradient(ellipse at -500% 100%, #000000e3 0, #000000e6 100%);
+    }
+
+    #section-tvc-s2:after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      margin: auto;
+      width: 100%;
+      max-width: 1350px;
+      height: 2px;
+      opacity: 0.5;
+      background: linear-gradient(90deg, rgba(139, 180, 208, 0.00) 0%, rgba(139, 180, 208, 0.19) 30%, rgba(237, 244, 250, 0.75) 53%, rgba(139, 180, 208, 0.18) 72%, rgba(139, 180, 208, 0.00) 100%);
     }
 
     #section-tvc-s2 > * {
@@ -645,7 +674,7 @@
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      padding: 30px 79px;
+      padding: 30px 40px;
       border-top-left-radius: 60px;
       border-top-right-radius: 60px;
       border-bottom-left-radius: 0;
@@ -668,7 +697,8 @@
     .tab > b.tn {
       display: block;
       font-size: 33.67px;
-      letter-spacing: 70%;
+      letter-spacing: 65%;
+      font-weight: 100;
     }
 
     .tab > span.tz {
@@ -773,21 +803,21 @@
       color: #fff;
       font-weight: 500;
       font-size: 30px;
-      margin: 20px 0 8px;
+      margin: 3% 2%;
     }
 
     .card p {
       color: #9aa5a2;
       font-size: 15px;
       line-height: 1.7;
-      margin: 0 8%;
+      margin: 0 2% 2% 2%;
     }
 
     .nav {
       display: flex;
       justify-content: center;
       gap: 130px;
-      margin-top: 36px;
+      margin-top: 40px;
       position: relative;
     }
 
@@ -807,7 +837,7 @@
       background: none;
       border: 0;
       color: #6e8782;
-      font-size: 10px;
+      font-size: 0;
       letter-spacing: 0.15em;
       padding: 60px 6px 0;
       position: relative;
@@ -869,12 +899,28 @@
       text-align: center;
       color: #fff;
       padding: 140px 20px;
+      overflow: hidden;
+    }
+
+    .band:before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: -40%;
+      margin: auto;
+      width: 100%;
+      height: 0;
+      padding-bottom: 100%;
+      border-radius: 100%;
+      opacity: 0.9;
+      background: radial-gradient(50% 50% at 50% 50%, rgba(23, 79, 79, 0.50) 0%, rgba(0, 0, 0, 0.80) 37.02%, rgba(0, 0, 0, 0.95) 73.56%, rgba(0, 0, 0, 0.00) 100%);
     }
 
     .band .tt {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
+      gap: 25px;
       position: relative;
     }
 
@@ -891,28 +937,29 @@
     }
 
     .band img {
-      height: 30px;
+      height: 50px;
       filter: brightness(0) invert(1);
     }
 
     .band h3 {
       margin: 0;
-      font-size: 30px;
+      font-size: 40px;
       font-weight: 400;
       letter-spacing: 0.12em;
     }
 
     .band p {
-      max-width: 760px;
-      margin: 14px auto 0;
-      font-size: 16px;
-      line-height: 1.9;
+      margin: 25px auto 0;
+      font-size: 20px;
+      line-height: 1.5;
       color: #e4f3f0;
+      position: relative;
+      z-index: 1;
     }
 
     .light {
       background: #f4f8f7;
-      padding: 50px 72px 58px;
+      padding: 100px 30px;
     }
 
     .light + .light {
@@ -1036,7 +1083,7 @@
       font-weight: 400;
       letter-spacing: 0.2em;
       color: #17463a;
-      font-size: 22px;
+      font-size: 30px;
       margin: 0 0 34px;
     }
 
@@ -1112,7 +1159,7 @@
       background-size: cover;
       background-repeat: no-repeat;
       color: #fff;
-      padding: 130px 86px;
+      padding: 160px 86px;
       overflow: hidden;
       overflow: clip;
       overflow-clip-margin: 0px;
@@ -1164,13 +1211,17 @@
       font-size: 40px;
       line-height: 1;
       letter-spacing: 0.15em;
+      background: linear-gradient(120deg, #DAE5E4 13.24%, #A5BEC0 86.76%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .s4h span b {
       font-weight: 400;
       background: #ffffff1a;
       padding: 0.2em 0.3em 0.2em 0.3em;
-      margin-right: 0.3em;
+      margin-right: 0.5em;
       letter-spacing: 0.1em;
     }
 
@@ -1194,35 +1245,25 @@
     .ai {
       padding-top: 8px;
       padding-bottom: 8px;
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
-      border: 1px solid #ffffff14;
       background: linear-gradient(120.17deg, #23363A 13.24%, #1B292D 86.76%);
-      border: 1px solid;
-      border-image-source: linear-gradient(120.17deg, rgba(92, 132, 136, 0.85) 13.24%, rgba(49, 73, 78, 0.85) 86.76%);
+      border: 1px solid rgba(92, 132, 136, 0.40);
     }
 
     .ai:nth-child(2) {
       background: linear-gradient(90deg, #204653 0%, #142C36 100%);
-      border: 1px solid;
-      border-image-source: linear-gradient(120.17deg, rgba(62, 92, 98, 0.85) 13.24%, rgba(49, 73, 78, 0.85) 86.76%);
     }
 
     .ai:nth-child(3) {
       background: linear-gradient(90deg, #1B5653 0%, #103532 100%);
-      border: 1px solid;
-      border-image-source: linear-gradient(120.17deg, rgba(62, 92, 98, 0.85) 13.24%, rgba(49, 73, 78, 0.85) 86.76%);
     }
     .ai:nth-child(4) {
       background: linear-gradient(90deg, #204653 0%, #142C36 100%);
-      border: 1px solid;
-      border-image-source: linear-gradient(120.17deg, rgba(62, 92, 98, 0.85) 13.24%, rgba(49, 73, 78, 0.85) 86.76%);
     }
     .ai:nth-child(5) {
       background: linear-gradient(90deg, #24636A 0%, #133C43 100%);
-      border: 1px solid;
-      border-image-source: linear-gradient(120.17deg, rgba(62, 92, 98, 0.85) 13.24%, rgba(49, 73, 78, 0.85) 86.76%);
     }
 
     .ai.on {
@@ -1292,7 +1333,6 @@
       position: relative;
       aspect-ratio: 1;
       width: 100%;
-      max-width: 460px;
       margin: auto;
     }
 
@@ -1551,14 +1591,14 @@
     }
 
     .s6t > img {
-      width: 274px;
+      width: 400px;
       margin: 0 auto;
       display: block;
     }
 
     .s6t h3 {
-      margin: 6px 0 29px;
-      font-size: 20px;
+      margin: 10px 0 30px;
+      font-size: 35px;
       color: #2b3a36;
       font-weight: 600;
       letter-spacing: 0.35em;
@@ -1567,8 +1607,8 @@
     .cars {
       display: flex;
       justify-content: center;
-      gap: 86px;
-      max-width: 1000px;
+      gap: 20px;
+      max-width: 1200px;
       margin: auto;
     }
 
@@ -1579,9 +1619,8 @@
       align-items: center;
       background: none;
       border: 0;
-      padding: 0;
-      width: 42%;
-      max-width: 420px;
+      padding: 0 100px;
+      width: 50%;
     }
 
     .cb::before {
@@ -1651,7 +1690,7 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      padding: 12px 0 10px;
+      padding: 20px 0 45px;
       margin-top: -8px;
       transition: 0.3s;
       opacity: 0.85;
@@ -1684,7 +1723,7 @@
       position: relative;
       isolation: isolate;
       margin-top: 0px;
-      padding: 49px 58px 58px;
+      padding: 80px 30px;
       background-image: url(./assets/img/epower/bg.jpg);
       background-position: center;
       background-size: cover;
@@ -1709,7 +1748,7 @@
       display: flex;
       align-items: center;
       gap: 20px;
-      max-width: 1180px;
+      max-width: 1500px;
       margin: auto;
     }
 
@@ -1820,11 +1859,11 @@
       display: flex;
       gap: 12px;
       justify-content: center;
-      margin-top: 34px;
+      margin-top: 60px;
     }
 
     .s6btn {
-      gap: 23px;
+      gap: 30px;
     }
 
     .s6btn a {
@@ -1835,10 +1874,10 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      width: 242px;
-      min-height: 39px;
+      width: 320px;
+      min-height: 52px;
       padding: 6px 16px;
-      font-size: 13px;
+      font-size: 16px;
       color: #fff;
       text-decoration: none;
       letter-spacing: 0.08em;
@@ -1864,8 +1903,8 @@
     }
 
     .s6btn a img {
-      width: 19px;
-      height: 19px;
+      width: 30px;
+      height: 30px;
       display: block;
       filter: brightness(0) invert(1);
     }
@@ -1889,7 +1928,7 @@
     }
 
     #section-question-s7 h3 {
-      max-width: 900px;
+      max-width: 1200px;
       margin: 0 auto 43px;
       text-align: left;
       color: #28594c;
@@ -1899,7 +1938,7 @@
     }
 
     .faq {
-      max-width: 900px;
+      max-width: 1200px;
       margin: auto;
       display: flex;
       flex-direction: column;
@@ -2078,12 +2117,22 @@
         background: #090f0f;
       }
 
+      .modal .lc {
+        display: block;
+        width: 120px;
+      }
+
       .modal .lt {
-        width: 225px;
+        display: none;
       }
 
       .modal img.lg {
-        height: 47px;
+        width: 200px;
+      }
+
+      .modal img.lg {
+        width: 150px;
+        position: static;
       }
 
       .modal .x {
@@ -2091,6 +2140,14 @@
         top: 25px;
         width: 18px;
         height: 18px;
+      }
+
+      .modal .fr {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 70px;
       }
 
       .s1-thumb {
@@ -2102,13 +2159,20 @@
       }
 
       .tab {
-        padding: 22px 56px;
+        padding: 22px 30px;
         border-top-left-radius: 43px;
         border-top-right-radius: 43px;
       }
 
       .tab .wing {
         height: 19px;
+      }
+
+      #section-tvc-s2 h1::after {
+        width: 150px;
+        height: 150px;
+        left: 107%;
+        top: -8%;
       }
 
       .card {
@@ -2120,12 +2184,13 @@
       }
 
       .card h2 {
-        font-size: 24px;
-        margin: 14px 0 8px;
+        font-size: 23px;
+        margin: 3% 1%;
       }
 
       .card p {
-        font-size: 12px;
+        font-size: 11px;
+        margin: 0 2% 2% 2%;
       }
 
       .nav {
@@ -2134,7 +2199,7 @@
 
       .tab > b.tn {
         font-size: 26.58px;
-        letter-spacing: 70%;
+        letter-spacing: 65%;
       }
 
       .tab > span.tz {
@@ -2143,7 +2208,7 @@
       }
 
       .light {
-        padding: 36px 51px 41px;
+        padding: 60px 30px;
       }
 
       .light h4.t {
@@ -2181,8 +2246,8 @@
       }
 
       .hl .swiper-slide h4.t {
-        font-size: 15px;
-        margin: 0 0 25px;
+        font-size: 20px;
+        margin: 0 0 30px;
       }
 
       .hl .arr {
@@ -2204,6 +2269,26 @@
 
       .band {
         padding: 85px 20px;
+      }
+
+      .band .tt:before {
+        width: 100px;
+        height: 100px;
+        left: -20%;
+        top: -100%;
+      }
+
+      .band p {
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      .band img {
+          height: 30px;
+      }
+
+      .band h3 {
+          font-size: 30px;
       }
 
       #section-5in1-s4 {
@@ -2257,12 +2342,12 @@
       }
 
       .s6t > img {
-        width: 195px;
+        width: 290px;
       }
 
       .s6t h3 {
-        margin: 6px 0 20px;
-        font-size: 14px;
+        margin: 10px 0 0;
+        font-size: 30px;
       }
 
       .cars {
@@ -2277,7 +2362,7 @@
       }
 
       .band6 {
-        padding: 35px 41px 41px;
+        padding: 80px 30px;
       }
 
       .s6w {
@@ -2299,19 +2384,17 @@
       }
 
       .s6btn {
-        margin-top: 25px;
-        gap: 16px;
+        margin-top: 40px;
+        gap: 20px;
       }
 
       .s6btn a {
-        width: 172px;
-        min-height: 34px;
-        font-size: 11px;
+        font-size: 14px;
       }
 
       .s6btn a img {
-        width: 16px;
-        height: 16px;
+        width: 20px;
+        height: 20px;
       }
 
       .cb {
@@ -2328,8 +2411,7 @@
         margin-top: 0;
         opacity: 0.45;
         transform: scale(0.9);
-        height: 148px;
-        padding-top: 10%;
+        padding: 20px 0;
       }
 
       .cb .lb div {
@@ -2349,11 +2431,12 @@
       }
 
       #section-question-s7 {
-        padding: 61px 20px 72px;
+        padding: 60px 30px;
       }
 
       #section-question-s7 h3 {
-        margin: 0 auto 31px;
+        margin: 0 auto 40px;
+        font-size: 24px;
       }
 
       .cb:not(.on) img.c {
@@ -2455,7 +2538,7 @@
       }
 
       .modal img.lg {
-        height: 26px;
+        width: 150px;
         position: static;
       }
 
@@ -2531,14 +2614,6 @@
         width: calc(100% - 80px);
       }
 
-      .modal .vf::before {
-        inset: -24px;
-      }
-
-      .modal .vf::after {
-        inset: -8px;
-      }
-
       .modal .tri.tl.sm {
         width: 30vw;
         height: 46.3vw;
@@ -2565,9 +2640,10 @@
       }
 
       .tab {
-        padding: 12px 22px;
+        padding: 12px 15px;
         border-top-left-radius: 24px;
         border-top-right-radius: 24px;
+        gap: 5px;
       }
 
       .tab .wing {
@@ -2584,11 +2660,12 @@
 
       .card h2 {
         font-size: 16px;
-        margin: 10px 0 8px;
+        margin: 5% 2%;
       }
 
       .card p {
         font-size: 12px;
+        margin: 0 2% 4% 2%;
       }
 
       .nav {
@@ -2605,14 +2682,20 @@
         letter-spacing: 25%;
       }
 
+      #section-tvc-s2 {
+        padding: 60px 0 80px;
+      }
+
       #section-tvc-s2 h1 {
         font-size: 25px;
         margin-bottom: 20px;
       }
 
-      #section-tvc-s2 h1::before {
-        width: 110px;
-        height: 110px;
+      #section-tvc-s2 h1::after {
+        width: 80px;
+        height: 80px;
+        left: 107%;
+        top: -8%;
       }
 
       .nav::before {
@@ -2620,7 +2703,10 @@
       }
 
       .nav button {
-        padding: 30px 6px 0;
+        padding: 30px 0 0;
+        font-size: 14px;
+        line-height: 1.5;
+        letter-spacing: 25%;
       }
 
       .nav button:before {
@@ -2644,7 +2730,7 @@
 
       /* S3 e-POWER */
       .light {
-        padding: 28px 20px 30px;
+        padding: 70px 15px;
       }
 
       .light h4.t {
@@ -2686,8 +2772,8 @@
       }
 
       .hl .swiper-slide h4.t {
-        font-size: 14px;
-        margin: 0 0 18px;
+        font-size: 20px;
+        margin: 0 0 30px;
       }
 
       .hl .arr {
@@ -2716,15 +2802,27 @@
       .band .tt {
         flex-wrap: wrap;
         justify-content: center;
+        gap: 0;
       }
 
       .band .tt:before {
-        left: -50px;
-        top: -100%;
+        width: 100px;
+        height: 100px;
+        left: -5%;
+        top: -80%;
       }
 
       .band p {
-        letter-spacing: 5%;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      .band img {
+          height: 30px;
+      }
+
+      .band h3 {
+          font-size: 30px;
       }
 
       /* S4 5-in-1 */
@@ -2757,7 +2855,7 @@
       }
 
       .s4h span {
-        font-size: 16px;
+        font-size: 20px;
       }
 
       .s4w {
@@ -2786,7 +2884,7 @@
         order: -1;
         width: 100%;
         max-width: 460px;
-        margin: 0 auto 60px;
+        margin: 20px auto 40px;
       }
 
       .ai .hd img.n {
@@ -2809,12 +2907,12 @@
       }
 
       .s6t > img {
-        width: 170px;
+        width: 220px;
       }
 
       .s6t h3 {
-        margin: 6px 0 14px;
-        font-size: 12px;
+        margin: 10px 0 0;
+        font-size: 20px;
       }
 
       .cars {
@@ -2829,7 +2927,7 @@
       }
 
       .band6 {
-        padding: 26px 16px 30px;
+        padding: 60px 25px;
       }
 
       .s6w {
@@ -2861,17 +2959,6 @@
         flex-direction: column;
         align-items: stretch;
         padding: 0 10px;
-      }
-
-      .s6btn a {
-        width: 130px;
-        min-height: 34px;
-        font-size: 11px;
-      }
-
-      .s6btn a img {
-        width: 16px;
-        height: 16px;
       }
 
       .cb {
@@ -2912,7 +2999,16 @@
       .band6 .s6btn a {
         width: 100%;
         padding: 8px;
-        font-size: 12px;
+        font-size: 14px;
+      }
+
+      .s6btn a {
+        font-size: 14px;
+      }
+
+      .s6btn a img {
+        width: 20px;
+        height: 20px;
       }
 
       .s6a.l {
@@ -2929,28 +3025,32 @@
 
       /* S7 FAQ */
       #section-question-s7 {
-        padding: 48px 20px 56px;
-        padding-left: 16px;
-        padding-right: 16px;
+        padding: 60px 24px;
       }
 
       #section-question-s7 h3 {
-        margin: 0 auto 24px;
-        font-size: 28px;
+        margin: 0 auto 40px;
+        font-size: 24px;
         word-break: keep-all;
       }
 
       .fi button {
         padding: 14px 16px;
+        font-size: 16px;
       }
 
       .fi .a {
+        font-size: 14px;
         padding-left: 16px;
         padding-right: 16px;
       }
 
       .fi.on .a {
         max-height: 600px;
+      }
+
+      .fi .a b {
+        font-size: 14px;
       }
 
       /* 其他 */
