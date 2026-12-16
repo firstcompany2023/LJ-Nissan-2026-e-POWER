@@ -1,0 +1,35 @@
+<svg width="1660" height="39" viewBox="0 0 1660 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_430_5005)">
+<rect width="1659.12" height="38.9792" rx="19.4896" fill="url(#paint0_linear_430_5005)"/>
+<rect width="1659.12" height="38.9792" rx="19.4896" fill="url(#paint1_linear_430_5005)"/>
+<rect x="15.9121" y="9.24902" width="2.12163" height="19.9893" rx="1.06082" fill="white" fill-opacity="0.87"/>
+<rect x="210.467" y="9.49512" width="2.8642" height="19.9893" rx="1.25" fill="white" fill-opacity="0.87"/>
+<rect x="415.998" y="9.49512" width="2.8642" height="19.9893" rx="1.25" fill="white" fill-opacity="0.87"/>
+<rect x="621.531" y="9.49512" width="2.8642" height="19.9893" rx="1.25" fill="white" fill-opacity="0.87"/>
+<rect x="825.314" y="5.25098" width="3.18245" height="27.9851" rx="1.25" fill="#D5F4DD"/>
+<rect x="1032.17" y="9.24902" width="2.8642" height="19.9893" rx="1.25" fill="white" fill-opacity="0.87"/>
+<rect x="1238.13" y="9.49512" width="2.8642" height="19.9893" rx="1.25" fill="white" fill-opacity="0.87"/>
+<rect x="1443.66" y="9.49512" width="2.8642" height="19.9893" rx="1.25" fill="white" fill-opacity="0.87"/>
+<rect x="1638.59" y="9.49512" width="2.8642" height="19.9893" rx="1.25" fill="white" fill-opacity="0.87"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_430_5005" x1="0" y1="19.4896" x2="1659.12" y2="19.4896" gradientUnits="userSpaceOnUse">
+<stop stop-color="#D95248"/>
+<stop offset="0.141" stop-color="#E67534"/>
+<stop offset="0.32" stop-color="#DEAF36"/>
+<stop offset="0.5" stop-color="#60BB68"/>
+<stop offset="0.644" stop-color="#54B2A5"/>
+<stop offset="0.835" stop-color="#487CE0"/>
+<stop offset="1" stop-color="#2C4ACE"/>
+</linearGradient>
+<linearGradient id="paint1_linear_430_5005" x1="829.558" y1="0" x2="829.558" y2="38.9792" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0.29"/>
+<stop offset="0.15" stop-opacity="0"/>
+<stop offset="0.83" stop-opacity="0"/>
+<stop offset="1" stop-opacity="0.3"/>
+</linearGradient>
+<clipPath id="clip0_430_5005">
+<rect width="1659.12" height="38.9792" fill="white"/>
+</clipPath>
+</defs>
+</svg>

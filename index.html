@@ -579,8 +579,20 @@
       background: radial-gradient(ellipse at -500% 100%, #000000e3 0, #000000e6 100%);
     }
 
-    #section-tvc-s2:after {
-      content: "";
+    #section-tvc-s2::after {
+        content: "";
+        position: absolute;
+        left: -5%;
+        width: 110%;
+        background: #f4f8f7;
+        z-index: 2;
+        bottom: -1px;
+        height: calc(46px + 1px);
+        border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+        box-shadow: 0 -3px 14px #4fd6bd99;
+    }
+
+    #section-tvc-s2 .top-line {
       position: absolute;
       left: 0;
       right: 0;
@@ -827,7 +839,7 @@
       left: 50%;
       top: 30px;
       width: 100vw;
-      height: 2px;
+      height: 1px;
       transform: translateX(-50%);
       background: linear-gradient(90deg, rgba(85, 214, 222, 0.2) 0%, rgba(85, 214, 222, 0.5) 50%, rgba(105, 229, 236, 0.2) 100%);
       pointer-events: none;
@@ -849,11 +861,11 @@
     .nav button:before {
       content: "";
       position: absolute;
-      top: 20px;
+      top: 25px;
       left: 50%;
-      width: 20px;
-      height: 20px;
-      margin-left: -10px;
+      width: 10px;
+      height: 10px;
+      margin-left: -5px;
       border-radius: 50%;
       background: radial-gradient(50% 50% at 50% 50%, #358585 0%, #2f7276 34%, rgba(23, 80, 86, 0.85) 70%, rgba(19, 76, 81, 0) 100%);
     }
@@ -872,7 +884,7 @@
       pointer-events: none;
       z-index: 2;
       border-radius: 50%;
-      background: radial-gradient(50% 50% at 50% 50%, rgba(45, 202, 216, 0.43) 0%, rgba(45, 202, 216, 0.2322) 22%, rgba(45, 202, 216, 0) 100%);
+      background: radial-gradient(50% 50% at 50% 50%, rgba(216, 199, 45, 0.43) 0%, rgba(216, 193, 45, 0.2322) 22%, rgba(216, 173, 45, 0) 100%);
     }
 
     .nav .dot::before {
@@ -883,7 +895,19 @@
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      background: radial-gradient(50% 50% at 50% 50%, #c8ffff 0%, #8beef3 34%, rgba(76, 199, 211, 0.85) 70%, rgba(76, 199, 211, 0) 100%);
+      background: radial-gradient(50% 50% at 50% 50%, #ffeac8 0%, #f3ec8b 34%, rgba(233, 217, 168, 0.85) 70%, rgba(211, 166, 76, 0) 100%);
+    }
+
+    .nav .dot::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 100px;
+      height: 1px;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(90deg, rgba(85, 214, 222, 0) 0%, #8efbff 50%, rgba(105, 229, 236, 0) 100%);
+      z-index: -1;
     }
 
     /* ==========================================================================
@@ -993,11 +1017,13 @@
     }
 
     .hl-card {
-      background: #fff;
-      border-radius: 4px;
-      padding: 6px;
-      border: 1px solid #dfe6e4;
-      color: #444;
+      position: relative;
+      padding: 8px;
+      border-radius: 16px;
+      color: #fff;
+      border: 2px solid transparent;
+      background: linear-gradient(180deg, #27302f 0%, #1e2424 100%) padding-box, linear-gradient(180deg, #383c3b 0%, #3d4441 100%) border-box;
+      overflow: hidden;
       text-align: left;
       transition: 0.35s;
     }
@@ -1008,14 +1034,20 @@
     }
 
     .hl-card h5 {
-      margin: 0;
-      padding: 4px 6px 2px;
-      font-size: 14px;
-      font-weight: 500;
-      color: #333;
+      height: 66px;
+      min-height: 0;
+      box-sizing: border-box;
+      margin: -8px -8px 8px -8px;
+      padding: 12px 24px 12px 24px;
+      border-radius: 14px 0 0 0;
+      background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0) 100%);
+      color: #fff;
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 42px;
+      letter-spacing: 1px;
       display: flex;
       align-items: center;
-      min-height: 20px;
     }
 
     .hl-card h5 img {
@@ -1087,21 +1119,8 @@
       margin: 0 0 34px;
     }
 
-    .hl-card {
-      border-radius: 10px;
-      border-width: 2px;
-      overflow: hidden;
-    }
-
     .hl-card.on {
       border-color: #8fd1c3;
-    }
-
-    .hl-card h5 {
-      background: linear-gradient(90deg, #efefef 0%, rgba(239, 239, 239, 0) 60%);
-      margin: -6px -6px 4px;
-      padding: 8px 14px;
-      min-height: 34px;
     }
 
     .hl-card.on h5 {
@@ -2074,6 +2093,102 @@
         }
     }
 
+    /* ===== Figma 2026-12 更新 ===== */
+    .s1-sw .kv { position: relative; width: 100%; flex: none; }
+    .s1-sw .kv-logo { position: absolute; left: 51.15%; top: 25.65%; width: 38.4%; height: auto; pointer-events: none; }
+
+    /* S2 6大電驅科技 */
+    #section-tvc-s2 h1 {
+      color: #d6b98c;
+      background: linear-gradient(90deg, #f1dcb6 0%, #c49a62 100%);
+      -webkit-background-clip: text; background-clip: text;
+    }
+    .card p { color: #e4e9e8; text-align: center; margin: 3% 4% 2%; font-size: 18px; }
+    .card p .only { color: #e9b54f; font-weight: 700; margin-left: .25em; }
+    .nav { gap: clamp(28px, 5vw, 110px); }
+    .nav button { white-space: nowrap; }
+
+    /* S3 光譜（寬螢幕） */
+    .s3-spec { text-align: center; padding: 10px 0 20px; }
+    .s3-spec .t { color: #d9b27a; margin-bottom: 8px !important; }
+    .s3-spec .st { color: #d8dcdb; font-size: 18px; letter-spacing: .15em; margin: 6px 0 34px; }
+    .s3-spec .lb { display: flex; justify-content: space-between; align-items: end; list-style: none; margin: 0 auto 8px; padding: 0 2%; max-width: 1660px; }
+    .s3-spec .lb li { display: flex; flex-direction: column; font-size: 20px; line-height: 1.15; letter-spacing: .05em; width: 12.5%; align-items: center; }
+    .s3-spec .lb li.ep img { width: 75%; max-width: 150px; height: auto; filter: brightness(0) invert(1); }
+    .s3-spec .bar { display: block; width: 100%; max-width: 1660px; height: auto; margin: 0 auto; }
+    .s3-spec .ax { display: flex; align-items: center; gap: 12px; max-width: 1660px; margin: 14px auto 0; color: #b9c0bf; font-size: 16px; }
+    .s3-spec .ax i { flex: 1; border-top: 1px dashed #6e7776; }
+    .s3-spec .best { color: #d8dcdb; font-size: 22px; letter-spacing: .15em; margin: 34px 0 18px; }
+    .s3-spec .ic { display: flex; justify-content: center; gap: 16px; list-style: none; padding: 0; margin: 0; }
+    .s3-spec .ic li { width: 230px; padding: 12px 0 14px; border: 1px solid #3c4645; border-radius: 10px; background: linear-gradient(180deg,#2b3534,#1a2221); color: #fff; font-size: 22px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .s3-spec .ic img { height: 64px; width: auto; }
+
+
+    /* S3 下半部：Figma 深色版（依 Figma 1440 設計稿 S3 Bottom 數值） */
+    .light { background: linear-gradient(180deg, #0a0f0d 0%, #000 100%); padding: 100px 30px; }
+    .light h4.t,
+    .hl .swiper-slide h4.t {
+      font-size: 40px; line-height: 1.5; letter-spacing: .15em; margin: 0 0 60px;
+      color: #d7a972;
+      background: linear-gradient(90deg, #d7a972 0%, #dec4a5 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hl { max-width: 1380px; gap: 32px; }
+    .hl-track { gap: 25px; }
+    .hl-card.on {
+      border-color: transparent;
+      background: linear-gradient(180deg, #27302f 0%, #1e2424 100%) padding-box,
+                  linear-gradient(180deg, #72827d 0%, #485650 100%) border-box;
+      box-shadow: 0 12px 28px rgba(23, 63, 53, .3);
+    }
+    .hl-card.on h5 { background: linear-gradient(90deg, #10564f 0%, rgba(16, 86, 79, 0) 100%); }
+    .hl-card h5 img { height: 30px; width: auto; filter: none; }
+    .hl-card img.m { border-radius: 10px; background: #fff; }
+    .hl-card h6 { color: #fff; }
+    .hl-card p { color: #b9c2c0; }
+    /* 驅動技術：同其他頁黑底卡片 */
+    .s3-tech .hl-track { align-items: stretch; }
+    .hl-card.tx { padding: 9px 9px 14px; }
+    .hl-card.tx img.m { border-radius: 10px; }
+    .hl-card.tx h6 { margin: 14px 8px 6px; font-size: 20px; font-weight: 400; letter-spacing: 1px; }
+    .hl-card.tx p { margin: 0 8px; font-size: 14px; line-height: 1.7; }
+    .hl .arr {
+      top: 33px; width: 60px; height: 100px; border-radius: 7px;
+      background: linear-gradient(212deg, #9d9189 0%, #efe8e0 50%, #9d9189 100%);
+      border-bottom: 2.3px solid #555f6b;
+    }
+    .hl .arr::before { background: linear-gradient(212deg, #b3a79e 0%, #fff 50%, #b3a79e 100%); }
+    .hl .arr svg { width: 42px; height: 42px; stroke: #29323d; stroke-width: 1.45; }
+
+    /* S1 幻燈片圓點：Figma 白灰色系 */
+    .s1-dot::before { background: radial-gradient(50% 50% at 50% 50%, #c3c3c3 0%, rgba(186,186,186,.85) 70%, rgba(207,207,207,0) 100%); }
+    .s1-dot::after { background: radial-gradient(50% 50% at 50% 50%, rgba(224,228,234,.43) 0%, rgba(224,228,234,.2322) 22%, rgba(224,228,234,0) 100%); }
+    .s1-dot.on::before { background: radial-gradient(50% 50% at 50% 50%, #ffffff 0%, #f1f2f4 34%, rgba(205,209,214,.85) 70%, rgba(205,209,214,0) 100%); }
+
+    /* S3 頂級純電駕馭體驗 */
+    .s3-drive { text-align: center; padding: 10px 0 20px; }
+    .s3-drive .t { margin-bottom: 8px !important; }
+    .s3-drive .st { color: #d8dcdb; font-size: 18px; letter-spacing: .15em; margin: 0 0 40px; }
+    .s3-drive .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1340px; margin: 0 auto; list-style: none; padding: 0; }
+    .s3-drive .cards li {
+      position: relative; overflow: hidden; border-radius: 16px; border: 1px solid #ffffff2e;
+      padding: 25px 14px; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 4px;
+      background: radial-gradient(120% 90% at 30% 20%, var(--c1) 0%, transparent 60%), linear-gradient(160deg, var(--c2) 0%, #071214 100%);
+    }
+    .s3-drive .cards li:nth-child(1) { --c1: #1d5c63; --c2: #0d2a31; }
+    .s3-drive .cards li:nth-child(2) { --c1: #1f7a5e; --c2: #0d2e28; }
+    .s3-drive .cards li:nth-child(3) { --c1: #1d5f78; --c2: #0b2633; }
+    .s3-drive .cards li:nth-child(4) { --c1: #1a6066; --c2: #0b262b; }
+    .s3-drive .cards img { width: 42px; height: auto; margin-bottom: 6px; }
+    .s3-drive .cards b { font-size: 38px; font-weight: 400; line-height: 1.1; }
+    .s3-drive .cards em { font-style: normal; font-size: 12px; letter-spacing: .2em; color: #9fb3b1; }
+    .s3-drive .cards span { font-size: 15px; margin-top: 4px; }
+    .s3-drive .best { color: #d8dcdb; font-size: 22px; letter-spacing: .15em; margin: 40px 0 18px; }
+    .s3-drive .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; list-style: none; padding: 0; margin: 0; }
+    .s3-drive .chips li { padding: 8px 18px; border-radius: 999px; border: 1px solid #ffffff40; background: linear-gradient(180deg, #2b3534, #151c1b); color: #e6eaea; font-size: 15px; }
+    /* S6 三顆按鈕 */
+    .s6btn { flex-wrap: wrap; }
+
     /* ==========================================================================
        10. 響應式媒體查詢 (Media Queries)
        ========================================================================== */
@@ -2461,6 +2576,22 @@
           transform: scale(0.95);
         }
       }
+
+      /* S0 Loading 尺寸 */
+      #loading.intro {
+        --halo-size: calc(61.904762vw + 548.571429px);
+        --logo-width: clamp(500px, calc(24.803571vw + 309.428571px), 666.68px);
+        --tag-size: clamp(20px, calc(1.488095vw + 8.571429px), 30px);
+      }
+
+      /* Figma 2026-12：S3 比較卡片標題列 */
+      .hl-card h5 { height: 52px; margin-bottom: 10px; padding-left: 18px; font-size: 20px; }
+      .hl-card h5 img { height: 22px; }
+      .hl-card.tx h6 { font-size: 17px; }
+      .hl-card.tx p { font-size: 13px; }
+
+      /* Figma 2026-12：S3 駕馭體驗卡片兩欄 */
+      .s3-drive .cards { grid-template-columns: repeat(2, 1fr); max-width: 620px; }
     }
 
     /* ---- 平板直屏裝置 (768px ~ 1199px) ---- */
@@ -2468,7 +2599,6 @@
 
     /* ---- 手機與平板直屏 (max-width: 767px) / 平板直屏 ---- */
     @media (max-width: 767px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
-
     }
     /* ---- 手機直屏裝置 (<= 767px) ---- */
     @media (max-width: 767px) {
@@ -2591,10 +2721,13 @@
         display: block;
       }
 
-      .s1-dots {
-        position: static;
-        background: #090F0F;
-        padding: 6px 0 0;
+      .s1-dot {
+          width: 20px;
+          height: 20px;
+      }
+
+      .s1-dots {        
+        bottom: 10px !important;
       }
 
       .modal .fr {
@@ -3096,6 +3229,41 @@
       .side-btn a span.sp-m {
         display: block;
       }
+
+      /* S0 Loading 尺寸 */
+      #loading.intro {
+        --halo-size: calc(45.3311vw + 675.856px);
+        --logo-width: min(500px, calc(100vw - 100px));
+        --tag-size: clamp(12px, calc(1.333333vw + 9.76px), 20px);
+      }
+
+      /* Figma 2026-12：S2 六顆導覽按鈕均分 */
+      .nav { gap: 0; justify-content: space-between; padding: 0 6px; box-sizing: border-box; width: 100%; }
+      .nav button { flex: 1 1 0; min-width: 0; font-size: 9.5px; letter-spacing: 0; padding-left: 0; padding-right: 0; text-align: center; white-space: nowrap; }
+      .nav .dot::after { width: 50px; }
+      .card p { font-size: 13px; }
+
+      .hl-card h5 { height: 44px; margin: 0 -6px 8px; padding-left: 14px; font-size: 18px; border-radius: 10px 0 0 0; }
+      .hl-card h5 img { height: 20px; }
+      .hl-card img.m { border-radius: 8px; }
+      .hl-card.tx { padding: 6px 6px 12px; }
+      .hl-card.tx h6 { margin-top: 10px; font-size: 16px; }
+      .hl-card.tx p { font-size: 12px; }
+
+      /* Figma 2026-12：S3 駕馭體驗／光譜 */
+      .s3-drive .cards { grid-template-columns: repeat(2, 1fr); max-width: 620px; }
+      .s3-drive .st { font-size: 13px; margin-bottom: 24px; }
+      .s3-drive .cards { gap: 10px; }
+      .s3-drive .cards li { padding: 16px 8px; }
+      .s3-drive .cards b { font-size: 28px; }
+      .s3-drive .cards span { font-size: 12px; }
+      .s3-drive .best { font-size: 16px; margin-top: 28px; }
+      .s3-drive .chips { gap: 8px; }
+      .s3-drive .chips li { font-size: 12px; padding: 6px 12px; }
+      .s3-spec .lb li { font-size: 11px; }
+      .s3-spec .st { font-size: 13px; }
+      .s3-spec .ic { flex-wrap: wrap; }
+      .s3-spec .ic li { width: calc(50% - 8px); font-size: 16px; }
     }
     /* 手機橫屏裝置 */
     @media (max-width: 960px) and (orientation: landscape) and (max-height: 500px) {}
@@ -3106,17 +3274,115 @@
     /* SE手機橫屏裝置 */
     @media (max-width: 667px) and (orientation: landscape) and (max-height: 375px) {}
 
+  
+
+    /* ===== S0 Loading 動畫（來源：nissan-s0-animate.html） ===== */
+    #loading {
+      /* 動畫時間：調整此處即可 */
+      --enter: 1000ms;
+      --hold: 1000ms;
+      --exit: 450ms;
+      --leave-at: calc(var(--enter) + var(--hold));
+      --logo-svg: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjY3IiBoZWlnaHQ9IjkyIiB2aWV3Qm94PSIwIDAgNjY3IDkyIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfOF82MzgpIj4KPHBhdGggZD0iTTY0MC4zMSA3Ni43NzAxTDYwNy44NCA0NC45NTAxTDYwOC41NSA0NC44NTAxQzYxMS44NiA0NC40MDAxIDYxOS4zMyA0Mi45MDAxIDYzMi4xIDM3Ljg5MDFDNjM3LjggMzUuNjYwMSA2NDEuMTYgMzIuNDUwMSA2NDAuNjUgMjkuNzIwMUM2NDAuMzggMjguMzIwMSA2MzguODQgMjUuOTgwMSA2MzEuNDMgMjUuOTgwMUg1OTYuN1Y3Ni43NzAxSDU3OC42M1YyOS42MjAxQzU3OC42MyAyNC4yMjAxIDU3Ny4zMSAyMS4zMDAxIDU3Ni4xNSAxOC43MzAxQzU3NS45NSAxOC4yNjAxIDU3NS43NSAxNy44MzAxIDU3NS41NiAxNy4zODAxQzU3NS4yNCAxNi42NDAxIDU3NC44NCAxNS43NjAxIDU3NC41NCAxNS4wOTAxTDU3NC4zMiAxNC41OTAxQzU3NC4zMiAxNC41OTAxIDYzMS4xOCAxNC41NjAxIDYzMi4wNSAxNC41NjAxQzY1MC45IDE0LjU2MDEgNjU5LjUgMTQuNTYwMSA2NjEuNjcgMjIuNjYwMUM2NjMuMyAyOC42NzAxIDY2MC40NyAzNy4zMDAxIDY0Ny42NiA0My40ODAxQzY0My41OSA0NS40MjAxIDYzOS42NCA0Ny4wODAxIDYzNS44OCA0OC40MTAxTDYzNS4zMiA0OC42MTAxTDY2Ni42OCA3Ni43ODAxSDY0MC4zMVY3Ni43NzAxWiIgZmlsbD0iIzIzMTgxNSIvPgo8cGF0aCBkPSJNNDgyLjk3IDI5LjIwMDFDNDgyLjk3IDI0LjIzMDEgNDgxLjY1IDIxLjI5MDEgNDgwLjQ3IDE4LjY5MDFDNDgwLjI4IDE4LjI1MDEgNDgwLjA4IDE3LjgyMDEgNDc5LjkxIDE3LjM5MDFDNDc5LjU5IDE2LjY1MDEgNDc5LjE5IDE1Ljc0MDEgNDc4Ljg5IDE1LjA2MDFMNDc4LjY3IDE0LjU2MDFINTU4LjM5TDU2My4zMyAyNS45NDAxSDUwMC43VjM5LjE3MDFINTU4LjczVjUwLjI3MDFINTAwLjcxTDUwMC42OSA2NS41MzAxSDU2NC42Mkw1NTkuNzcgNzYuNzcwMUg0ODIuOTVDNDgyLjk1IDc2Ljc3MDEgNDgyLjk3IDMzLjY4MDEgNDgyLjk3IDI5LjIwMDFaIiBmaWxsPSIjMjMxODE1Ii8+CjxwYXRoIGQ9Ik00MjEuMTUgNzYuNzk5OEw0MDguMiAyNi4zOTk4TDM5My43NyA3Ni43OTk4SDM2NS4zNkwzNDYuMzMgMTQuNTc5OEwzNjYuODIgMTQuNTU5OEwzODEuNDggNjcuNDA5OEwzODEuODMgNjYuMjM5OEMzODEuOTMgNjUuOTA5OCAzOTIuNjUgMzAuMTg5OCAzOTMuODEgMjUuOTA5OEMzOTQuMzEgMjQuMTA5OCAzOTQuMjYgMjIuMDk5OCAzOTMuNjggMjAuMTA5OEMzOTMuMzcgMTguOTk5OCAzOTIuNTcgMTYuMzk5OCAzOTIuMTQgMTUuMDE5OEwzOTIgMTQuNTU5OEg0MjMuMDVMNDM3LjUyIDY3LjExOThMNDM3Ljg4IDY1Ljk5OThDNDM3Ljk2IDY1Ljc0OTggNDQ3LjUgMzYuMzc5OCA0NTAuNTIgMjYuNTQ5OEM0NTEuMzEgMjQuMDM5OCA0NTEuMjkgMjEuODk5OCA0NTAuNDUgMTkuMTc5OEM0NTAuMTQgMTguMTI5OCA0NDkuNTUgMTYuMTU5OCA0NDkuMiAxNS4wMDk4TDQ0OS4wNyAxNC41NDk4SDQ2OS43OEw0NDkuNTggNzYuNzk5OEg0MjEuMTVaIiBmaWxsPSIjMjMxODE1Ii8+CjxwYXRoIGQ9Ik0yOTUuOCA4MC4xNTAyQzI4NC42MiA4MC4xNTAyIDI3NC43NyA3OS4yMzAyIDI2OC43NiA3Ny42NDAyQzI1OS4xNSA3NS4wODAyIDI1My4zNiA2OS42NDAyIDI1MS41NCA2MS40NjAyQzI0OS41MSA1Mi40MTAyIDI0OS41NiAzNi4yMTAyIDI1Mi42NyAyOC4wNzAyQzI1NS4zIDIxLjIzMDIgMjYwLjQ4IDE2LjYyMDIgMjY4LjQ4IDEzLjk4MDJDMjc1Ljc5IDExLjU2MDIgMjg4Ljc1IDExLjIwMDIgMjk1LjgyIDExLjIwMDJDMzAyLjg5IDExLjIwMDIgMzE1LjgxIDExLjU2MDIgMzIzLjEgMTMuOTgwMkMzMzEuMTYgMTYuNjMwMiAzMzYuMzQgMjEuMjUwMiAzMzguOTQgMjguMDcwMkMzNDIuMDYgMzYuMTkwMiAzNDIuMTIgNTIuMzkwMiAzNDAuMSA2MS40NjAyQzMzOC4yOCA2OS42MjAyIDMzMi40NyA3NS4wNzAyIDMyMi44MyA3Ny42NDAyQzMxNi45MiA3OS4yMTAyIDMwNi44MSA4MC4xNTAyIDI5NS44IDgwLjE1MDJaTTI5NS4yMyAyMi4yNjAyQzI5MC4zOSAyMi4yNjAyIDI4Ni4wOCAyMi41OTAyIDI4My43MSAyMy4xNTAyQzI3Ny4xNiAyNC42ODAyIDI3My4yMiAyNS42MDAyIDI3MC44MSAzMS43NTAyQzI2Ny44OCAzOS4zMjAyIDI2Ny45IDUzLjg2MDIgMjcwLjg1IDYwLjU2MDJDMjcyLjI4IDYzLjgwMDIgMjc0LjY1IDY2LjI5MDIgMjgxLjY1IDY3Ljg5MDJDMjg0LjcgNjguNTkwMiAyOTAgNjkuMDIwMiAyOTUuODEgNjkuMDMwMkMzMDEuNjIgNjkuMDIwMiAzMDYuOTEgNjguNTkwMiAzMDkuOTcgNjcuODkwMkMzMTYuOTYgNjYuMjgwMiAzMTkuMzQgNjMuODAwMiAzMjAuNzYgNjAuNTYwMkMzMjMuNzIgNTMuODEwMiAzMjMuNzMgMzkuMjgwMiAzMjAuNzYgMzEuNzUwMkMzMTguMzkgMjUuNjEwMiAzMTQuNDQgMjQuNjgwMiAzMDcuODkgMjMuMTUwMkMzMDUuNTIgMjIuNTkwMiAzMDEuMjEgMjIuMjYwMiAyOTYuMzggMjIuMjYwMkgyOTUuMjNaIiBmaWxsPSIjMjMxODE1Ii8+CjxwYXRoIGQ9Ik0xNTUuNCA3Ni43NzAxTDE1NS40MiAyOS42MDAxQzE1NS40MiAyNC4xNDAxIDE1NC4wOSAyMS4yMjAxIDE1Mi45MiAxOC42NDAxQzE1Mi43MyAxOC4yMDAxIDE1Mi41NCAxNy43ODAxIDE1Mi4zNSAxNy4zNTAxQzE1Mi4wNSAxNi42MTAxIDE1MS42NSAxNS43MzAxIDE1MS4zNSAxNS4wNjAxTDE1MS4xMyAxNC41NjAxSDE1MS42N0MxNTggMTQuNTYwMSAxOTAuMzQgMTQuNTgwMSAyMTEuMDcgMTQuNTgwMUMyMzEuOCAxNC41ODAxIDIzOC42OSAxNi45NjAxIDI0MC44NyAyNC4zNTAxQzI0Mi4xOCAyOC43NzAxIDI0MC4xNyA0MC4xMjAxIDIyNS42NiA0Ni45ODAxQzIwNy4zIDU1LjY3MDEgMTkxLjM3IDU3LjYyMDEgMTg4LjM3IDU3LjkyMDFMMTg4LjE1IDU3Ljk0MDFMMTgwLjg1IDQ2LjU3MDFMMTgxLjQ2IDQ2LjU0MDFDMTg1LjYxIDQ2LjMyMDEgMTk2LjkzIDQ1LjEzMDEgMjEyLjA5IDM4LjgwMDFDMjE3LjgyIDM2LjQwMDEgMjIwLjkgMzMuMjUwMSAyMjAuMzIgMzAuMzgwMUMyMTkuNzYgMjcuNTcwMSAyMTUuOTYgMjUuODgwMSAyMTAuMTYgMjUuODgwMUwxNzMuNCAyNS44NTAxTDE3My4zNyA3Ni43ODAxSDE1NS40Vjc2Ljc3MDFaIiBmaWxsPSIjMjMxODE1Ii8+CjxwYXRoIGQ9Ik0xMzguODIgMzkuMzcwMUgxMTIuODVWNTEuOTUwMUgxMzguODJWMzkuMzcwMVoiIGZpbGw9IiMyMzE4MTUiLz4KPHBhdGggZD0iTTU3LjkyOTkgMjYuMzhDNTQuMjY5OSAyNi4xNSA0NC4wOTk5IDI1LjkgMzguNjE5OSAyNi4zOEMzNC4xNjk5IDI2Ljc2IDMxLjg4OTkgMjcuMTcgMzEuMTk5OSAzMi4zQzMwLjk2OTkgMzQuMDggMzAuODU5OSAzNi45MSAzMC44NTk5IDM5LjU3QzM2LjE1OTkgMzkuNTcgNjUuMTA5OSAzOS41NyA2NS4xMDk5IDM5LjQ0QzY1LjEwOTkgMzcuMTQgNjUuMjA5OSAzNC4zMiA2NC44NDk5IDMxLjQ5QzY0LjM3OTkgMjguMTYgNjMuMjM5OSAyNi43IDU3LjkyOTkgMjYuMzhaIiBmaWxsPSIjMDBBMERGIi8+CjxwYXRoIGQ9Ik04My41NiAwSDEyLjM1QzUuNTQgMCAwIDUuNTQgMCAxMi4zNVY3OUMwIDg1LjgxIDUuNTQgOTEuMzUgMTIuMzUgOTEuMzVIODMuNTZDOTAuMzcgOTEuMzUgOTUuOTEgODUuODEgOTUuOTEgNzlWMTIuMzVDOTUuOTEgNS41NCA5MC4zNyAwIDgzLjU2IDBaTTg0LjY2IDUxLjIxQzg0LjY2IDUxLjMxIDM3Ljc3IDUxLjI4IDMwLjg2IDUxLjI4QzMwLjg2IDYzLjg5IDMzLjI4IDY0LjA3IDM4LjkzIDY0Ljc5QzQ5LjIzIDY2LjA4IDgzLjYyIDY0Ljc3IDgzLjYyIDY0Ljc3Vjc2LjM5QzgzLjYyIDc2LjM5IDQyLjg2IDc4LjQzIDI3LjI1IDc2LjU3QzE4LjA5IDc1LjQ5IDEzLjU5IDcwLjMxIDEyLjAxIDYwLjY1QzExIDU0LjQgMTAuNzggNDIuNTggMTIuMDEgMzMuNDJDMTMuMjIgMjQuMjEgMTcuNjEgMTYuNjUgMjcuMTMgMTUuMDFDMzUuODEgMTMuNTIgNTkuMzIgMTMuNzMgNjkuOTkgMTUuMjNDNzcuMjEgMTYuMjUgODIuMTYgMjAuMjYgODMuOTEgMjguNzhDODQuNzEgMzIuNjkgODQuODcgNDYuMjUgODQuNjYgNTEuMjFaIiBmaWxsPSIjMDBBMERGIi8+CjxwYXRoIGQ9Ik0yNy4xMyAxNS4wMTA0QzM1LjgxIDEzLjUyMDQgNTkuMzIwNCAxMy43MzExIDY5Ljk5MDQgMTUuMjMxMUM3Ny4yMTAxIDE2LjI1MTIgODIuMTYwMyAyMC4yNjExIDgzLjkxMDMgMjguNzgwOUM4NC43MTAxIDMyLjY5MjEgODQuODcwMyA0Ni4yNTA4IDg0LjY2MDMgNTEuMjEwNkM4NC41MzE4IDUxLjMxMDEgMzcuNzYyMiA1MS4yODA5IDMwLjg2MDUgNTEuMjgwOUMzMC44NjA2IDYzLjg4OTcgMzMuMjgwMiA2NC4wNzA3IDM4LjkyOTggNjQuNzkwNkM0OS4yMjQ3IDY2LjA4IDgzLjU4NDkgNjQuNzcxNSA4My42MjAzIDY0Ljc3MDFWNzYuMzkwMkM4My41NzYyIDc2LjM5MjUgNDIuODUxOCA3OC40Mjk5IDI3LjI1MDIgNzYuNTcwOUMxOC4wOTA1IDc1LjQ5MDkgMTMuNTkwMSA3MC4zMTAzIDEyLjAwOTkgNjAuNjUxQzExIDU0LjQwMTEgMTAuNzggNDIuNTgwMyAxMi4wMDk5IDMzLjQyMDVDMTMuMjE5OSAyNC4yMTA3IDE3LjYxMDIgMTYuNjUwNCAyNy4xMyAxNS4wMTA0Wk01Ny45Mjk4IDI2LjM4MDVDNTQuMjY5NyAyNi4xNTA1IDQ0LjEwMDIgMjUuOTAwNSAzOC42MjAzIDI2LjM4MDVDMzQuMTcwNCAyNi43NjA1IDMxLjg5MDQgMjcuMTcwOCAzMS4yMDAzIDMyLjMwMDRDMzAuOTcwNCAzNC4wODA0IDMwLjg2MDUgMzYuOTExMyAzMC44NjA1IDM5LjU3MDlDMzYuMTUxNSAzOS41NzA5IDY0Ljk5ODggMzkuNTcwMyA2NS4xMTA1IDM5LjQ0MUM2NS4xMTA1IDM3LjE0MTMgNjUuMjA5NiAzNC4zMjA1IDY0Ljg0OTggMzEuNDkwOEM2NC4zNzk3IDI4LjE2MDkgNjMuMjM5NyAyNi43MDA1IDU3LjkyOTggMjYuMzgwNVoiIGZpbGw9IndoaXRlIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfOF82MzgiPgo8cmVjdCB3aWR0aD0iNjY2LjY4IiBoZWlnaHQ9IjkxLjM1IiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPgo=");
+      --halo-svg: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTU4MCIgaGVpZ2h0PSIxNTgwIiB2aWV3Qm94PSIwIDAgMTU4MCAxNTgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8Y2lyY2xlIG9wYWNpdHk9IjAuOSIgY3g9Ijc5MCIgY3k9Ijc5MCIgcj0iNzkwIiBmaWxsPSJ1cmwoI3BhaW50MF9yYWRpYWxfMzg3Xzk4NzQpIi8+CjxkZWZzPgo8cmFkaWFsR3JhZGllbnQgaWQ9InBhaW50MF9yYWRpYWxfMzg3Xzk4NzQiIGN4PSIwIiBjeT0iMCIgcj0iMSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzkwIDc5MCkgcm90YXRlKDkwKSBzY2FsZSg3OTApIj4KPHN0b3Agc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iMC41Ii8+CjxzdG9wIG9mZnNldD0iMC4zNzAxOTIiIHN0b3AtY29sb3I9IiNCQ0JDQkMiIHN0b3Atb3BhY2l0eT0iMC44Ii8+CjxzdG9wIG9mZnNldD0iMC43MjExNTQiIHN0b3AtY29sb3I9IndoaXRlIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0I0QjRCNCIgc3RvcC1vcGFjaXR5PSIwIi8+CjwvcmFkaWFsR3JhZGllbnQ+CjwvZGVmcz4KPC9zdmc+Cg==");
+    }
+  .intro {
+    --logo-width: 666.68px;
+    --tag-size: 30px;
+    position: fixed; inset: 0; z-index: 9999;
+    overflow: hidden; isolation: isolate;
+    display: grid; place-items: center;
+    pointer-events: auto;
+  }
+  .intro[hidden] { display: none; }
+  .intro-bg { position: absolute; inset: 0; background: linear-gradient(180deg,#fff 0%,#849ea8 100%); }
+  .halo-center {
+    position: absolute; top: 50%; left: 50%;
+    width: var(--halo-size); aspect-ratio: 1;
+    transform: translate(-50%,-50%);
+  }
+  .halo {
+    width: 100%; height: 100%;
+    background: var(--halo-svg) center / contain no-repeat;
+    transform-origin: center;
+  }
+  .lockup {
+    position: relative; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 20px;
+    transform-origin: center;
+  }
+  .wordmark { position: relative; width: var(--logo-width); aspect-ratio: 667 / 92; }
+  /* 同一份原始 SVG 重複取用，僅遮罩出各字母的區域。
+     不拆改原始向量、不使用替代字型繪製 Logo。 */
+  .letter {
+    position: absolute; inset: 0;
+    background: var(--logo-svg) center / 100% 100% no-repeat;
+    clip-path: inset(0 var(--right) 0 var(--left));
+    opacity: 0;
+  }
+  .tagline {
+    margin: 0; color: #737373; font-weight: 400;
+    font-size: var(--tag-size); line-height: 2;
+    letter-spacing: var(--tag-size); text-align: center;
+    white-space: nowrap; opacity: 0;
+  }
+  /* 桌機：Figma 1440 / 1920；平板、手機尺寸寫在既有的 768~1199 與 767 區塊 */
+  .intro { --halo-size: clamp(1440px, calc(29.166667vw + 1020px), 1580px); }
+  /* 初始狀態：避免素材尚未就緒時顯示完整 Logo。 */
+  .intro:not(.playing) .halo { opacity: 0; }
+  .playing .halo {
+    animation: halo-enter var(--enter) cubic-bezier(.18,.62,.26,1) both,
+               halo-exit var(--exit) cubic-bezier(.6,0,.85,.35) var(--leave-at) forwards;
+  }
+  .playing .letter {
+    animation: letter-in calc(var(--enter) * .24) ease-out calc(var(--enter) * var(--start)) both;
+  }
+  .playing .tagline {
+    animation: tagline-in calc(var(--enter) * .25) ease-out calc(var(--enter) * .75) both;
+  }
+  .playing .lockup { animation: lockup-exit var(--exit) cubic-bezier(.6,0,.85,.35) var(--leave-at) forwards; }
+  .playing .intro-bg { animation: background-exit var(--exit) ease-in-out var(--leave-at) forwards; }
+  @keyframes halo-enter {
+    0%   { transform: scale(2.65); opacity: .42; }
+    23%  { opacity: .92; }
+    48%  { opacity: .63; }
+    75%  { opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes letter-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes tagline-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes halo-exit { from { transform: scale(1); opacity: 1; } to { transform: scale(.015); opacity: 0; } }
+  @keyframes lockup-exit { from { transform: scale(1); opacity: 1; } to { transform: scale(.015); opacity: 0; } }
+  @keyframes background-exit { from { opacity: 1; } to { opacity: 0; } }
+  /* 減少動態偏好：維持停留時間，但用淡入淡出取代縮放。 */
+  @media (prefers-reduced-motion: reduce) {
+    .playing .halo { animation-name: reduced-enter, reduced-exit; }
+    .playing .lockup { animation-name: reduced-exit; }
+  }
+  @keyframes reduced-enter { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes reduced-exit { from { opacity: 1; } to { opacity: 0; } }
+    .intro.done { pointer-events: none; }
   </style>
 
 
 
-  <!-- Loading Overlay -->
-  <div class="loading" id="loading">
-      <div class="loading-text">LOADING</div>
-      <div class="progress">
-          <div class="progress-bar"></div>
-      </div>
+  <!-- Loading：S0 動畫 -->
+  <div class="intro" id="loading" role="img" aria-label="e-POWER 跨世代電驅哲學">
+  <div class="intro-bg" aria-hidden="true"></div>
+  <div class="halo-center" aria-hidden="true"><div class="halo"></div></div>
+  <div class="lockup" aria-hidden="true">
+    <div class="wordmark">
+      <span class="letter" style="--left:0%;--right:85%;--start:.06"></span><!-- e -->
+      <span class="letter" style="--left:15%;--right:78%;--start:.14"></span><!-- - -->
+      <span class="letter" style="--left:22%;--right:63%;--start:.21"></span><!-- P -->
+      <span class="letter" style="--left:36.8%;--right:48.2%;--start:.28"></span><!-- O -->
+      <span class="letter" style="--left:51.3%;--right:29%;--start:.35"></span><!-- W -->
+      <span class="letter" style="--left:71.1%;--right:14.8%;--start:.42"></span><!-- E -->
+      <span class="letter" style="--left:85.5%;--right:0%;--start:.49"></span><!-- R -->
+    </div>
+    <p class="tagline">跨世代電驅哲學</p>
   </div>
+</div>
 
   <header class="fixed top-0 left-0 w-full z-[100] bg-transparent transition-all duration-300">
     <div id="web-header" class="absolute w-full mx-auto flex flex-row items-center justify-between ps-10 pe-20  py-6 gap-x-0">
@@ -3126,15 +3392,18 @@
         </a>
       </div>
       <nav id="web-menu" class="flex items-center gap-x-5 md:order-2">
-        <a href="#section-tvc-s2"
-          class="px-[2.5rem] py-2 text-sm font-normal text-white bg-[#2F1F1526] hover:bg-[#2F1F1580] border border-white/80 rounded-full transition-all duration-300 text-center shadow-[0px_0px_14px_0px_#FFFFFF80] backdrop-blur-sm">NISSAN
-          <span class="block text-xs">獨家電驅科技</span></a>
         <a href="#section-epower-s3"
           class="px-[2.5rem] py-2 text-sm font-normal text-white bg-[#2F1F1526] hover:bg-[#2F1F1580] border border-white/80 rounded-full transition-all duration-300 text-center shadow-[0px_0px_14px_0px_#FFFFFF80] backdrop-blur-sm">e-POWER
-          <span class="block text-xs">100%純電驅動</span></a>
-        <a href="#section-5in1-s4"
-          class="px-[2.5rem] py-2 text-sm font-normal text-white bg-[#2F1F1526] hover:bg-[#2F1F1580] border border-white/80 rounded-full transition-all duration-300 text-center shadow-[0px_0px_14px_0px_#FFFFFF80] backdrop-blur-sm">5-in-1
-          <span class="block text-xs">電動元件</span></a>
+          <span class="block text-xs">100% 純電驅動</span></a>
+        <a href="#section-tvc-s2"
+          class="px-[2.5rem] py-2 text-sm font-normal text-white bg-[#2F1F1526] hover:bg-[#2F1F1580] border border-white/80 rounded-full transition-all duration-300 text-center shadow-[0px_0px_14px_0px_#FFFFFF80] backdrop-blur-sm">e-POWER
+          <span class="block text-xs">6大電驅科技</span></a>
+        <a href="#section-car-s6"
+          class="px-[2.5rem] py-2 text-sm font-normal text-white bg-[#2F1F1526] hover:bg-[#2F1F1580] border border-white/80 rounded-full transition-all duration-300 text-center shadow-[0px_0px_14px_0px_#FFFFFF80] backdrop-blur-sm">e-POWER
+          <span class="block text-xs">搭載車型</span></a>
+        <a href="#section-question-s7"
+          class="px-[2.5rem] py-2 text-sm font-normal text-white bg-[#2F1F1526] hover:bg-[#2F1F1580] border border-white/80 rounded-full transition-all duration-300 text-center shadow-[0px_0px_14px_0px_#FFFFFF80] backdrop-blur-sm">e-POWER
+          <span class="block text-xs">常見的FAQ</span></a>
       </nav>
     </div>
     <div id="mobile-header" class="absolute mx-auto inline-flex flex-row items-center justify-start px-6 py-6 gap-x-4">
@@ -3150,19 +3419,14 @@
       </div>
       <div id="mobile-dropdown-menu" class="hidden absolute top-full left-3 bg-[#0A0A0A]/85 z-[150] px-6 py-8">
         <nav class="flex flex-col gap-y-6">
-          <a href="#section-tvc-s2"
-            class="mobile-menu-link text-base font-normal transition-colors duration-300 block text-center hover:brightness-125"
-           >NISSAN <span class="block text-xs">獨家電驅科技</span></a>
           <a href="#section-epower-s3"
-            class="mobile-menu-link text-base font-normal transition-colors duration-300 block text-center hover:brightness-125"
-           >e-POWER <span class="block text-xs">100%純電驅動</span></a>
-          <a href="#section-5in1-s4"
-            class="mobile-menu-link text-base font-normal transition-colors duration-300 block text-center hover:brightness-125"
-           >5-in-1 <span class="block text-xs">電動元件</span></a>
+            class="mobile-menu-link text-base font-normal transition-colors duration-300 block text-center hover:brightness-125">e-POWER <span class="block text-xs">100% 純電驅動</span></a>
+          <a href="#section-tvc-s2"
+            class="mobile-menu-link text-base font-normal transition-colors duration-300 block text-center hover:brightness-125">e-POWER <span class="block text-xs">6大電驅科技</span></a>
           <a href="#section-car-s6"
             class="mobile-menu-link text-base font-normal transition-colors duration-300 block text-center hover:brightness-125">e-POWER <span class="block text-xs">搭載車型</span></a>
           <a href="#section-question-s7"
-            class="mobile-menu-link text-base font-normal transition-colors duration-300 block text-center hover:brightness-125">NISSAN e-POWER <span class="block text-xs">常見問答FAQ</span></a>
+            class="mobile-menu-link text-base font-normal transition-colors duration-300 block text-center hover:brightness-125">e-POWER <span class="block text-xs">常見的FAQ</span></a>
         </nav>
       </div>
     </div>
@@ -3172,7 +3436,10 @@
     <div class="s1-sw swiper" id="s1-sw">
       <div class="swiper-wrapper">
         <div class="swiper-slide">
-          <img class="bn" src="./assets/img/banner/KV01.jpg" alt="QASHQAI 跨世代 e-POWER" />
+          <div class="kv">
+            <img class="bn" src="./assets/img/banner/KV01.jpg" alt="QASHQAI 跨世代 e-POWER" />
+            <img class="kv-logo" src="./assets/img/kv/epower-q-logo.svg" alt="e-POWER Q" />
+          </div>
           <!-- <div class="s1-thumb" role="button" aria-label="播放影片"><i></i></div> -->
         </div>
         <div class="swiper-slide">
@@ -3182,7 +3449,7 @@
       </div>
       <div class="s1-dots"></div>
     </div>
-    <div class="s1-thumb s1-m" role="button" aria-label="播放影片"><i></i></div>
+    <!-- <div class="s1-thumb s1-m" role="button" aria-label="播放影片"><i></i></div> -->
   </section>
   <div class="modal" id="s1-modal">
     <div class="fr">
@@ -3218,7 +3485,7 @@
         <button class="arr l" aria-label="上一頁"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
         <div class="swiper" id="s3sw">
           <div class="swiper-wrapper" id="s3wrap">
-            <div class="swiper-slide">
+            <div class="swiper-slide s3-epower">
               <h4 class="t">e-POWER與其他動力系統差異</h4>
               <div class="hl-track">
                 <div class="hl-card">
@@ -3227,7 +3494,7 @@
                 </div>
                 <div class="hl-card on">
                   <h5>
-                    <img src="./assets/img/icon/e-color.png" alt="e-POWER" />
+                    <img src="./assets/img/s3/epower-logo-w.svg" alt="e-POWER" />
                   </h5>
                   <img class="m" src="./assets/img/epower/動力-e-POWER.gif" alt="e-POWER" />
                 </div>
@@ -3237,7 +3504,7 @@
                 </div>
               </div>
             </div>
-            <div class="swiper-slide">
+            <div class="swiper-slide s3-tech">
               <h4 class="t">e-POWER 驅動技術</h4>
               <div class="hl-track">
                 <div class="hl-card tx">
@@ -3257,6 +3524,48 @@
                 </div>
               </div>
             </div>
+            <div class="swiper-slide s3-drive">
+              <h4 class="t">頂級純電駕馭體驗</h4>
+              <p class="st">性能、節能、靜謐、操控、無需取捨</p>
+              <ul class="cards">
+                <li><img src="./assets/img/s3/drive-icon-performance.svg" alt="" /><b>強</b><em>PERFORMANCE</em><span>100% 馬達驅動、線性扭力</span></li>
+                <li><img src="./assets/img/s3/drive-icon-efficiency.svg" alt="" /><b>省</b><em>EFFICIENCY</em><span>5合1電驅，最高熱效率 42%</span></li>
+                <li><img src="./assets/img/s3/drive-icon-quiet.svg" alt="" /><b>靜</b><em>QUIETNESS</em><span>聲源抑制與聲音調校</span></li>
+                <li><img src="./assets/img/s3/drive-icon-handling.svg" alt="" /><b>控</b><em>HANDLING</em><span>高剛性底盤，轉向輕巧穩定</span></li>
+              </ul>
+              <p class="best">透過五項關鍵技術實現</p>
+              <ul class="chips">
+                <li>高效能電池管理</li>
+                <li>6 大智慧充放電模式</li>
+                <li>e-Pedal 整合控制</li>
+                <li>e-BOOSTER 煞車倍力</li>
+                <li>CMF-C 底盤操控</li>
+              </ul>
+            </div>
+            <!-- 動力系統技術光譜 -->
+            <div class="swiper-slide s3-spec">
+              <h4 class="t">動力系統技術光譜</h4>
+              <p class="st">引擎與馬達在不同電氣化階段的驅動佔比</p>
+              <ul class="lb">
+              <li style="color:#e8735a"><b>ICE</b><span>純燃油</span></li>
+              <li style="color:#ec9455"><b>MHEV</b><span>純燃油</span></li>
+              <li style="color:#e9b04f"><b>P2 HEV</b><span>並聯油電</span></li>
+              <li style="color:#d7c35a"><b>THS</b><span>混聯油電</span></li>
+              <li style="color:#6fc49a"><b>發電驅動</b><span>電能直驅</span></li>
+              <li style="color:#68b8c6"><b>E:HEV</b><span>串並聯</span></li>
+              <li class="ep"><img src="./assets/img/icon/e-single.png" alt="e-POWER" /></li>
+              <li style="color:#6f91e6"><b>BEV</b><span>純電動</span></li>
+              </ul>
+              <img class="bar" src="./assets/img/s3/spectrum-bar.svg" alt="" />
+              <div class="ax"><span>機械驅動主導</span><i></i><span>電力驅動主導</span></div>
+              <p class="best">最佳電驅化動力系統</p>
+              <ul class="ic">
+              <li><img src="./assets/img/s3/icon-fuel.svg" alt="" /><span>油耗</span></li>
+              <li><img src="./assets/img/s3/icon-eco.svg" alt="" /><span>環保</span></li>
+              <li><img src="./assets/img/s3/icon-quiet.svg" alt="" /><span>靜謐</span></li>
+              <li><img src="./assets/img/s3/icon-performance.svg" alt="" /><span>性能</span></li>
+              </ul>
+            </div>
           </div>
         </div>
         <button class="arr r" aria-label="下一頁"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -3265,7 +3574,8 @@
   </section>
 
   <section id="section-tvc-s2">
-    <h1>NISSAN 獨家電驅科技</h1>
+    <div class="top-line"></div>
+    <h1>e-POWER 6大電驅科技</h1>
     <div class="star" aria-hidden="true"><i></i></div>
 
     <div class="swiper" id="sw">
@@ -3274,138 +3584,130 @@
           <div class="tab">
             <i class="wing l"><b><u></u></b></i>
             <i class="wing r"><b><u></u></b></i>
-            <b class="tn">e-4ORCE</b>
-            <span class="tz">電子四驅穩定系統</span>
+            <b class="tn">e-POWER</b>
+            <span class="tz">100%純電驅動</span>
           </div>
           <div class="card">
             <div class="video" data-t="0">
-              <video src="./assets/video/雙重動力魅力.mp4" muted loop playsinline preload="metadata"></video>
+              <video src="./assets/video/GT-R 賽道基因.mp4" muted loop playsinline preload="metadata"></video>
             </div>
-            <h2>每秒高頻動態調控，過彎更穩、乘坐更舒適</h2>
-            <p>整合前後雙電動馬達與四輪煞車系統，以最高每秒 1 萬次的頻率即時微調輸出。精準掌握四輪抓地力，不僅能從容應對各種路況，更能有效抑制車身晃動與側傾，守護全家人的平穩舒適。</p>
+            <p>由電動馬達全程驅動車輪，引擎專責發電。無需外接充電，即可感受電驅加速的流暢與直接。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="1">
           <div class="tab">
             <i class="wing l"><b><u></u></b></i>
             <i class="wing r"><b><u></u></b></i>
-            <b class="tn">e-POWER</b>
-            <span class="tz">動力系統</span>
+            <b class="tn">e-Pedal</b>
+            <span class="tz">電子油門煞車整合控制系統</span>
           </div>
           <div class="card">
             <div class="video" data-t="1">
-              <video src="./assets/video/GT-R 賽道基因.mp4" muted loop playsinline preload="metadata"></video>
+              <video src="./assets/video/行車安全提醒.mp4" muted loop playsinline preload="metadata"></video>
             </div>
-            <h2>電力自造 100% 純電驅動，無須充電的電馭快感</h2>
-            <p>搭載獨家先進 e-POWER 智能發電系統，全程由電動馬達100%驅動車輪。旅程中無須尋覓充電樁，結合高扭力輸出與高效發電，讓您輕鬆享有純電休旅的寧靜、平順與即時加速反應。</p>
+            <p>以油門踏板掌握加速與減速，鬆開踏板即可啟動回生減速。讓走走停停的城市節奏，依然平順從容。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="2">
           <div class="tab">
             <i class="wing l"><b><u></u></b></i>
             <i class="wing r"><b><u></u></b></i>
-            <b class="tn">e-Pedal</b>
-            <span class="tz">油門煞車整合控制系統</span>
+            <b class="tn">6大充放電</b>
           </div>
           <div class="card">
             <div class="video" data-t="2">
+              <!-- TODO: 暫用重複影片，待正式影片替換 -->
+              <video src="./assets/video/雙重動力魅力.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <p>依行駛狀況與電池狀態，智慧調配動力輸出與電能回收，兼顧行駛需求與電池管理。</p>
+          </div>
+        </div>
+        <div class="swiper-slide" data-i="3">
+          <div class="tab">
+            <i class="wing l"><b><u></u></b></i>
+            <i class="wing r"><b><u></u></b></i>
+            <b class="tn">e-4ORCE</b>
+            <span class="tz">電子四驅穩定系統</span>
+          </div>
+          <div class="card">
+            <div class="video" data-t="3">
+              <video src="./assets/video/雙重動力魅力.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <p>透過前後馬達與四輪制動的即時協調，為加速、轉向與減速帶來穩定而細膩的操控感受。<span class="only">(X-TRAIL 4WD專屬)</span></p>
+          </div>
+        </div>
+        <div class="swiper-slide" data-i="4">
+          <div class="tab">
+            <i class="wing l"><b><u></u></b></i>
+            <i class="wing r"><b><u></u></b></i>
+            <b class="tn">e-Drive</b>
+            <span class="tz">電動驅動技術</span>
+          </div>
+          <div class="card">
+            <div class="video" data-t="4">
+              <!-- TODO: 暫用重複影片，待正式影片替換 -->
+              <video src="./assets/video/GT-R 賽道基因.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <p>以電驅科技整合動力與控制，將每一次加速化為流暢、精準的行進體驗。</p>
+          </div>
+        </div>
+        <div class="swiper-slide" data-i="5">
+          <div class="tab">
+            <i class="wing l"><b><u></u></b></i>
+            <i class="wing r"><b><u></u></b></i>
+            <b class="tn">5-in-1引擎</b>
+          </div>
+          <div class="card">
+            <div class="video" data-t="5">
+              <!-- TODO: 暫用重複影片，待正式影片替換 -->
               <video src="./assets/video/行車安全提醒.mp4" muted loop playsinline preload="metadata"></video>
             </div>
-            <h2>單一踏板輕鬆駕馭，減速加氣、智慧回充</h2>
-            <p>透過油門踏板的操作即可進行加速、減速或煞停。踩油門時加速，鬆開時透過動能回收自動減速並回充電力，大幅減少轉換踏板的頻率與疲勞感，讓加減速更加自然平穩。</p>
+            <p>由電動馬達全程驅動車輪，引擎專責發電。無需外接充電，即可感受電驅加速的流暢與直接。<span class="only">(QASHQAI專屬)</span></p>
           </div>
         </div>
         <div class="swiper-slide" data-i="0">
           <div class="tab">
             <i class="wing l"><b><u></u></b></i>
             <i class="wing r"><b><u></u></b></i>
-            <b class="tn">e-4ORCE</b>
-            <span class="tz">電子四驅穩定系統</span>
+            <b class="tn">e-POWER</b>
+            <span class="tz">100%純電驅動</span>
           </div>
           <div class="card">
             <div class="video" data-t="0">
-              <video src="./assets/video/雙重動力魅力.mp4" muted loop playsinline preload="metadata"></video>
+              <video src="./assets/video/GT-R 賽道基因.mp4" muted loop playsinline preload="metadata"></video>
             </div>
-            <h2>每秒高頻動態調控，過彎更穩、乘坐更舒適</h2>
-            <p>整合前後雙電動馬達與四輪煞車系統，以最高每秒 1 萬次的頻率即時微調輸出。精準掌握四輪抓地力，不僅能從容應對各種路況，更能有效抑制車身晃動與側傾，守護全家人的平穩舒適。</p>
+            <p>由電動馬達全程驅動車輪，引擎專責發電。無需外接充電，即可感受電驅加速的流暢與直接。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="1">
           <div class="tab">
             <i class="wing l"><b><u></u></b></i>
             <i class="wing r"><b><u></u></b></i>
-            <b class="tn">e-POWER</b>
-            <span class="tz">動力系統</span>
+            <b class="tn">e-Pedal</b>
+            <span class="tz">電子油門煞車整合控制系統</span>
           </div>
           <div class="card">
             <div class="video" data-t="1">
-              <video src="./assets/video/GT-R 賽道基因.mp4" muted loop playsinline preload="metadata"></video>
+              <video src="./assets/video/行車安全提醒.mp4" muted loop playsinline preload="metadata"></video>
             </div>
-            <h2>電力自造 100% 純電驅動，無須充電的電馭快感</h2>
-            <p>搭載獨家先進 e-POWER 智能發電系統，全程由電動馬達100%驅動車輪。旅程中無須尋覓充電樁，結合高扭力輸出與高效發電，讓您輕鬆享有純電休旅的寧靜、平順與即時加速反應。</p>
+            <p>以油門踏板掌握加速與減速，鬆開踏板即可啟動回生減速。讓走走停停的城市節奏，依然平順從容。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="2">
           <div class="tab">
             <i class="wing l"><b><u></u></b></i>
             <i class="wing r"><b><u></u></b></i>
-            <b class="tn">e-Pedal</b>
-            <span class="tz">油門煞車整合控制系統</span>
+            <b class="tn">6大充放電</b>
           </div>
           <div class="card">
             <div class="video" data-t="2">
-              <video src="./assets/video/行車安全提醒.mp4" muted loop playsinline preload="metadata"></video>
-            </div>
-            <h2>單一踏板輕鬆駕馭，減速加氣、智慧回充</h2>
-            <p>透過油門踏板的操作即可進行加速、減速或煞停。踩油門時加速，鬆開時透過動能回收自動減速並回充電力，大幅減少轉換踏板的頻率與疲勞感，讓加減速更加自然平穩。</p>
-          </div>
-        </div>
-        <div class="swiper-slide" data-i="0">
-          <div class="tab">
-            <i class="wing l"><b><u></u></b></i>
-            <i class="wing r"><b><u></u></b></i>
-            <b class="tn">e-4ORCE</b>
-            <span class="tz">電子四驅穩定系統</span>
-          </div>
-          <div class="card">
-            <div class="video" data-t="0">
+              <!-- TODO: 暫用重複影片，待正式影片替換 -->
               <video src="./assets/video/雙重動力魅力.mp4" muted loop playsinline preload="metadata"></video>
             </div>
-            <h2>每秒高頻動態調控，過彎更穩、乘坐更舒適</h2>
-            <p>整合前後雙電動馬達與四輪煞車系統，以最高每秒 1 萬次的頻率即時微調輸出。精準掌握四輪抓地力，不僅能從容應對各種路況，更能有效抑制車身晃動與側傾，守護全家人的平穩舒適。</p>
+            <p>依行駛狀況與電池狀態，智慧調配動力輸出與電能回收，兼顧行駛需求與電池管理。</p>
           </div>
         </div>
-        <div class="swiper-slide" data-i="1">
-          <div class="tab">
-            <i class="wing l"><b><u></u></b></i>
-            <i class="wing r"><b><u></u></b></i>
-            <b class="tn">e-POWER</b>
-            <span class="tz">動力系統</span>
-          </div>
-          <div class="card">
-            <div class="video" data-t="1">
-              <video src="./assets/video/GT-R 賽道基因.mp4" muted loop playsinline preload="metadata"></video>
-            </div>
-            <h2>電力自造 100% 純電驅動，無須充電的電馭快感</h2>
-            <p>搭載獨家先進 e-POWER 智能發電系統，全程由電動馬達100%驅動車輪。旅程中無須尋覓充電樁，結合高扭力輸出與高效發電，讓您輕鬆享有純電休旅的寧靜、平順與即時加速反應。</p>
-          </div>
-        </div>
-        <div class="swiper-slide" data-i="2">
-          <div class="tab">
-            <i class="wing l"><b><u></u></b></i>
-            <i class="wing r"><b><u></u></b></i>
-            <b class="tn">e-Pedal</b>
-            <span class="tz">油門煞車整合控制系統</span>
-          </div>
-          <div class="card">
-            <div class="video" data-t="2">
-              <video src="./assets/video/行車安全提醒.mp4" muted loop playsinline preload="metadata"></video>
-            </div>
-            <h2>單一踏板輕鬆駕馭，減速加氣、智慧回充</h2>
-            <p>透過油門踏板的操作即可進行加速、減速或煞停。踩油門時加速，鬆開時透過動能回收自動減速並回充電力，大幅減少轉換踏板的頻率與疲勞感，讓加減速更加自然平穩。</p>
-          </div>
-        </div>
-        <div class="swiper-slide" data-i="0">
+        <div class="swiper-slide" data-i="3">
           <div class="tab">
             <i class="wing l"><b><u></u></b></i>
             <i class="wing r"><b><u></u></b></i>
@@ -3413,41 +3715,39 @@
             <span class="tz">電子四驅穩定系統</span>
           </div>
           <div class="card">
-            <div class="video" data-t="0">
+            <div class="video" data-t="3">
               <video src="./assets/video/雙重動力魅力.mp4" muted loop playsinline preload="metadata"></video>
             </div>
-            <h2>每秒高頻動態調控，過彎更穩、乘坐更舒適</h2>
-            <p>整合前後雙電動馬達與四輪煞車系統，以最高每秒 1 萬次的頻率即時微調輸出。精準掌握四輪抓地力，不僅能從容應對各種路況，更能有效抑制車身晃動與側傾，守護全家人的平穩舒適。</p>
+            <p>透過前後馬達與四輪制動的即時協調，為加速、轉向與減速帶來穩定而細膩的操控感受。<span class="only">(X-TRAIL 4WD專屬)</span></p>
           </div>
         </div>
-        <div class="swiper-slide" data-i="1">
+        <div class="swiper-slide" data-i="4">
           <div class="tab">
             <i class="wing l"><b><u></u></b></i>
             <i class="wing r"><b><u></u></b></i>
-            <b class="tn">e-POWER</b>
-            <span class="tz">動力系統</span>
+            <b class="tn">e-Drive</b>
+            <span class="tz">電動驅動技術</span>
           </div>
           <div class="card">
-            <div class="video" data-t="1">
+            <div class="video" data-t="4">
+              <!-- TODO: 暫用重複影片，待正式影片替換 -->
               <video src="./assets/video/GT-R 賽道基因.mp4" muted loop playsinline preload="metadata"></video>
             </div>
-            <h2>電力自造 100% 純電驅動，無須充電的電馭快感</h2>
-            <p>搭載獨家先進 e-POWER 智能發電系統，全程由電動馬達100%驅動車輪。旅程中無須尋覓充電樁，結合高扭力輸出與高效發電，讓您輕鬆享有純電休旅的寧靜、平順與即時加速反應。</p>
+            <p>以電驅科技整合動力與控制，將每一次加速化為流暢、精準的行進體驗。</p>
           </div>
         </div>
-        <div class="swiper-slide" data-i="2">
+        <div class="swiper-slide" data-i="5">
           <div class="tab">
             <i class="wing l"><b><u></u></b></i>
             <i class="wing r"><b><u></u></b></i>
-            <b class="tn">e-Pedal</b>
-            <span class="tz">油門煞車整合控制系統</span>
+            <b class="tn">5-in-1引擎</b>
           </div>
           <div class="card">
-            <div class="video" data-t="2">
+            <div class="video" data-t="5">
+              <!-- TODO: 暫用重複影片，待正式影片替換 -->
               <video src="./assets/video/行車安全提醒.mp4" muted loop playsinline preload="metadata"></video>
             </div>
-            <h2>單一踏板輕鬆駕馭，減速加氣、智慧回充</h2>
-            <p>透過油門踏板的操作即可進行加速、減速或煞停。踩油門時加速，鬆開時透過動能回收自動減速並回充電力，大幅減少轉換踏板的頻率與疲勞感，讓加減速更加自然平穩。</p>
+            <p>由電動馬達全程驅動車輪，引擎專責發電。無需外接充電，即可感受電驅加速的流暢與直接。<span class="only">(QASHQAI專屬)</span></p>
           </div>
         </div>
       </div>
@@ -3455,9 +3755,12 @@
 
     <nav class="nav" id="nav" aria-label="電驅科技">
       <span class="dot" id="dot"></span>
-      <button type="button">e-4ORCE</button>
       <button type="button">e-POWER</button>
       <button type="button">e-Pedal</button>
+      <button type="button">6大充放電</button>
+      <button type="button">e-4ORCE</button>
+      <button type="button">e-Drive</button>
+      <button type="button">5-in-1引擎</button>
     </nav>
   </section>
 
@@ -3473,7 +3776,7 @@
               <img src="./assets/img/icon/e-color.png" alt="e-POWER" /><img src="./assets/img/icon/q.png"
                 alt="QASHQAI" />
             </div>
-            <span>時尚前衛</span>
+            <span>高效節能</span>
           </div>
         </button><button class="cb x" data-k="x">
           <img class="c" src="./assets/img/car/X-TRAIL 1.png" alt="X-TRAIL" />
@@ -3559,12 +3862,13 @@
       <div class="s6btn">
         <a href="#"><img src="./assets/img/icon/search.svg" alt="" />了解更多</a>
         <a href="#"><img src="./assets/img/icon/car_btn.svg" alt="" />預約試乘</a>
+        <a href="https://event.nissan.com.tw/Qashqai_spec" target="_blank"><img src="./assets/img/icon/reserve_btn.svg" alt="" />規格配備表</a>
       </div>
     </div>
   </section>
 
   <section id="section-question-s7">
-    <h3>NISSAN e-POWER 常見的 FAQ</h3>
+    <h3>e-POWER 常見的 FAQ</h3>
     <div class="faq" id="faq">
       <div class="fi on">
         <button>
@@ -3572,23 +3876,23 @@
           <img src="./assets/img/icon/plus.svg" alt="" />
         </button>
         <div class="a">
-          <b>全程由馬達驅動，不需在引擎與馬達之間頻繁切換。</b>
-          e-POWER 全程由電動馬達驅動車輪，引擎只負責發電，不直接驅動，因此駕馭感受更接近純電車，同時無須外接充電。
+          <b>e-POWER 全程由馬達驅動，不需在引擎與馬達之間頻繁切換。</b>
+          相較於一般油電車在動力切換時可能產生的頓挫感，e-POWER 行駛更平順，零件耐用度也更有保障；踩下油門即可瞬間輸出最大扭力，不需等待引擎拉高轉速，起步與超車都更直接輕快。
         </div>
       </div>
       <div class="fi">
         <button>
-          e-POWER 為什麼無須外接充電？
+          e-POWER 為什麼開起來比較安靜？什麼時候會聽到引擎聲？
           <img src="./assets/img/icon/plus.svg" alt="" />
         </button>
         <div class="a">
-          <b>免插電的電動駕馭，日常使用與汽油車一樣便利。</b>
-          行駛中由引擎帶動發電機發電並供給馬達或儲存於電池，車輛自行產生電力，使用上與一般汽油車一樣便利。
+          <b><!-- TODO: 待提供答案文案 --></b>
+          <!-- TODO -->
         </div>
       </div>
       <div class="fi">
         <button>
-          e-POWER 的油耗表現如何？
+          e-POWER 真的省油嗎？實際油耗表現如何？
           <img src="./assets/img/icon/plus.svg" alt="" />
         </button>
         <div class="a">
@@ -3598,17 +3902,17 @@
       </div>
       <div class="fi">
         <button>
-          e-POWER 駕駛感受有什麼特色？
+          e-POWER 有變速箱嗎？後續保養與原廠保固如何？
           <img src="./assets/img/icon/plus.svg" alt="" />
         </button>
         <div class="a">
-          <b>電動馬達即時輸出扭力，加速線性順暢。</b>
-          電動馬達提供即時扭力輸出，加速線性順暢，並具備高靜音性與平順度。
+          <b><!-- TODO: 待提供答案文案 --></b>
+          <!-- TODO -->
         </div>
       </div>
       <div class="fi">
         <button>
-          什麼是 e-Pedal 單踏板駕駛？
+          什麼是 e-Pedal 單踏板控制系統？操作上會不會很難習慣？
           <img src="./assets/img/icon/plus.svg" alt="" />
         </button>
         <div class="a">
@@ -3642,25 +3946,31 @@
       let isLoadingFinished = !overlay;
 
       if (overlay) {
-          let isFinished = false;
-          const hideLoading = () => {
-              if (isFinished) return;
-              isFinished = true;
-              overlay.classList.add('fade-out');
-              overlay.style.opacity = '0';
-              setTimeout(() => {
-                  if (overlay.parentNode) overlay.remove();
-                  isLoadingFinished = true;
-              }, 600);
-          };
-
-          if (document.readyState === 'complete') {
-              hideLoading();
-          } else {
-              window.addEventListener('load', hideLoading, { once: true });
-          }
-
-          setTimeout(hideLoading, 3000);
+        // S0：等 SVG 解碼與頁面載入後播放，背景淡出結束即移除
+        const bg = overlay.querySelector('.intro-bg');
+        const done = () => {
+          if (isLoadingFinished) return;
+          isLoadingFinished = true;
+          overlay.classList.add('done');
+          overlay.remove();
+          document.dispatchEvent(new CustomEvent('s0:complete'));
+        };
+        bg.addEventListener('animationend', (e) => {
+          if (e.animationName === 'background-exit') done();
+        });
+        const styles = getComputedStyle(overlay);
+        const preload = (name) => {
+          const img = new Image();
+          img.src = styles.getPropertyValue(name).trim().replace(/^url\(["']?|["']?\)$/g, '');
+          return img.decode().catch(() => {});
+        };
+        const pageLoaded = document.readyState === 'complete'
+          ? Promise.resolve()
+          : new Promise((r) => { window.addEventListener('load', r, { once: true }); setTimeout(r, 4000); });
+        Promise.all([preload('--logo-svg'), preload('--halo-svg'), pageLoaded]).then(() => {
+          overlay.classList.add('playing');
+        });
+        setTimeout(done, 9000); // 保險：任何情況下都不卡住頁面
       }
 
 
@@ -3879,7 +4189,7 @@
           grabCursor: true,
           centeredSlides: true,
           slidesPerView: "auto",
-          initialSlide: 1,
+          initialSlide: 0,
           speed: 650,
           slideToClickedSlide: true,
           keyboard: { enabled: true },
@@ -4025,6 +4335,7 @@
       })();
 
       (function () {
+        // 依 Figma「頁面」S3 Bottom：比較、驅動技術、駕馭體驗、光譜 四頁（皆直接寫在 HTML）
         var s3 = new Swiper("#s3sw", {
           slidesPerView: 1,
           spaceBetween: 30,
@@ -4033,6 +4344,7 @@
           autoHeight: true,
           rewind: true,
           speed: 500,
+          initialSlide: 0,
         });
         var hl = document.getElementById("s3hl");
         hl.querySelector(".arr.l").onclick = function () {
@@ -4052,6 +4364,7 @@
         var sec = document.getElementById("section-5in1-s4"),
           acc = document.getElementById("acc"),
           st = document.getElementById("stage");
+        if (!sec || !acc || !st) return; // S4 區塊已隱藏（Figma 未使用），略過
 
         var parts = [].slice.call(st.querySelectorAll(".pt")),
           items = [].slice.call(acc.querySelectorAll(".ai")),
