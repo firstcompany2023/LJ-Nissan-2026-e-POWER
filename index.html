@@ -1754,17 +1754,27 @@
     }
 
     .band6::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at -500% 100%, #000000e3 0, #000000e6 100%);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    /* X-TRAIL 遮罩：疊在 ::before 上方，以透明度淡入淡出切換 */
+    .band6::after {
       content: "";
       position: absolute;
       inset: 0;
       z-index: -1;
       background: linear-gradient(115deg, rgba(86, 64, 46, 0.9) 0%, rgba(44, 31, 21, 0.9) 45%, rgba(24, 16, 10, 0.94) 100%);
       opacity: 0;
-      transition: opacity 0.5s ease;
+      transition: opacity 0.6s ease;
       pointer-events: none;
     }
 
-    .band6.x::before {
+    .band6.x::after {
       opacity: 1;
     }
 
@@ -1780,6 +1790,7 @@
       flex: 1;
       min-width: 0;
       margin: 0;
+      padding: 16px;
     }
 
     .s6w .swiper[hidden] {
@@ -1826,7 +1837,7 @@
       padding: 10px;
       border-radius: 16px;
       border: 2px solid #ffffff33;
-      background: rgba(255, 255, 255, 0.12);
+      background: linear-gradient(147deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.05) 100%);
       box-shadow:
         0 0 15px 0 #ffffff33,
         inset 0 0 10px 0 #ffffff33;
@@ -1907,8 +1918,23 @@
       letter-spacing: 0.08em;
       border-radius: 6px;
       background-color: #28594c;
-      background-image: linear-gradient(115deg, #2d726a 0%, #1f4a41 34%, #28594c 52%, #2b6b66 78%, #2f726f 100%);
       border-bottom: 2px solid #0e2b25;
+      transition: background-color 0.6s ease, border-color 0.6s ease;
+    }
+
+    /* 按鈕底圖：bg.jpg（Figma：不透明度 30%、模糊 10px）疊在遮罩色上 */
+    .s6btn a::after {
+      content: "";
+      position: absolute;
+      left: -28%;
+      top: -130%;
+      width: 218%;
+      height: 470%;
+      z-index: -2;
+      background: url(./assets/img/epower/bg.jpg) center / cover no-repeat;
+      opacity: 0.3;
+      filter: blur(10px);
+      pointer-events: none;
     }
     
     .s6btn a::before {
@@ -1935,8 +1961,11 @@
 
     .band6.x .s6btn a {
       background-color: #6a5844;
-      background-image: linear-gradient(115deg, #8d7a66 0%, #5b4a3a 36%, #6c5a49 62%, #86735f 100%);
       border-bottom-color: #3a2c20;
+    }
+
+    .band6.x .s6btn a::after {
+      filter: blur(10px) grayscale(1) sepia(0.6);
     }
 
     .band6.x .s6btn a::before {
@@ -2100,7 +2129,11 @@
 
     /* ===== Figma 2026-12 更新 ===== */
     .s1-sw .kv { position: relative; width: 100%; flex: none; }
-    .s1-sw .kv-logo { position: absolute; left: 51.15%; top: 25.65%; width: 38.4%; height: auto; pointer-events: none; }
+    /* KV logo：Figma 位置為 1920 寬設計稿；寬螢幕時圖片上方被裁切（--crop），logo 跟著下移、限制尺寸並避開車身 */
+    .s1-sw .kv { --crop: max(0px, 64.583vw - 100vh); }
+    .s1-sw .kv-logo { --w: min(38.4%, 68vh); --m: 15vh; position: absolute; left: 51.15%; top: max(25.65%, calc(var(--crop) + var(--m))); width: var(--w); height: auto; pointer-events: none; }
+    .s1-sw .kv-logo-q { left: min(calc(51.15% + 2 * max(0px, 48.02vw - 85vh)), calc(100% - var(--w) - 4vw)); }
+    .s1-sw .kv-logo-x { left: max(5vw, calc(51.15% - 4 * max(0px, 48.02vw - 85vh))); }
 
     /* S2 6大電驅科技 */
     #section-tvc-s2 h1 {
@@ -2525,7 +2558,8 @@
       }
 
       .s6w {
-        gap: 14px;
+        gap: 24px;
+        padding: 0px 20px;
       }
 
       .s6a {
@@ -2534,7 +2568,7 @@
       }
 
       .s6a img {
-        width: 12px;
+        width: 18px;
       }
 
       .vd span {
@@ -2549,6 +2583,7 @@
 
       .s6btn a {
         font-size: 14px;
+        width: 240px;
       }
 
       .s6btn a img {
@@ -3139,7 +3174,7 @@
       }
 
       .s6a img {
-        width: 11px;
+        width: 15px;
       }
 
       .vd span {
@@ -3148,11 +3183,11 @@
       }
 
       .s6btn {
-        margin-top: 18px;
-        gap: 10px;
+        margin-top: 24px;
+        gap: 20px;
         flex-direction: column;
         align-items: stretch;
-        padding: 0 10px;
+        padding: 0 20px;
       }
 
       .cb {
@@ -3206,15 +3241,16 @@
       }
 
       .s6a.l {
-        left: -15px;
+        left: -25px;
       }
 
       .s6a.r {
-        right: -15px;
+        right: -25px;
       }
 
       .s6w .swiper {
-        padding: 0 10px;
+        padding: 0 5px;
+        padding: 16px;
       }
 
       /* S7 FAQ */
@@ -3516,12 +3552,15 @@
         <div class="swiper-slide">
           <div class="kv">
             <img class="bn" src="./assets/img/banner/KV01.jpg" alt="QASHQAI 跨世代 e-POWER" />
-            <img class="kv-logo" src="./assets/img/kv/epower-q-logo.svg" alt="e-POWER Q" />
+            <img class="kv-logo kv-logo-q" src="./assets/img/kv/epower-q-logo.svg" alt="e-POWER Q" />
           </div>
           <!-- <div class="s1-thumb" role="button" aria-label="播放影片"><i></i></div> -->
         </div>
         <div class="swiper-slide">
-          <img class="bn" src="./assets/img/banner/KV02.jpg" alt="QASHQAI 跨世代 e-POWER" />
+          <div class="kv">
+            <img class="bn" src="./assets/img/banner/KV02.jpg" alt="X-TRAIL e-POWER" />
+            <img class="kv-logo kv-logo-x" src="./assets/img/kv/epower-x-logo.svg" alt="e-POWER X" />
+          </div>
           <!-- <div class="s1-thumb left" role="button" aria-label="播放影片"><i></i></div> -->
         </div>
       </div>
@@ -4603,7 +4642,7 @@
         var band = document.getElementById("band6");
         var opts = {
           slidesPerView: 1,
-          spaceBetween: 16,
+          spaceBetween: 36,
           breakpoints: {
             768: { slidesPerView: 2 },
             1200: { slidesPerView: 3 },
