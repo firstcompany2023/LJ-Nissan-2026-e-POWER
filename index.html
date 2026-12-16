@@ -1977,12 +1977,12 @@
        ========================================================================== */
     #section-question-s7 {
       background: #f4f8f7;
-      padding: 86px 20px 101px;
+      padding: 100px 20px 101px;
     }
 
     #section-question-s7 h3 {
       max-width: 1200px;
-      margin: 0 auto 43px;
+      margin: 0 auto 75px;
       text-align: left;
       color: #28594c;
       font-size: 36px;
@@ -2129,11 +2129,10 @@
 
     /* ===== Figma 2026-12 更新 ===== */
     .s1-sw .kv { position: relative; width: 100%; flex: none; }
-    /* KV logo：Figma 位置為 1920 寬設計稿；寬螢幕時圖片上方被裁切（--crop），logo 跟著下移、限制尺寸並避開車身 */
-    .s1-sw .kv { --crop: max(0px, 64.583vw - 100vh); }
-    .s1-sw .kv-logo { --w: min(38.4%, 68vh); --m: 15vh; position: absolute; left: 51.15%; top: max(25.65%, calc(var(--crop) + var(--m))); width: var(--w); height: auto; pointer-events: none; }
-    .s1-sw .kv-logo-q { left: min(calc(51.15% + 2 * max(0px, 48.02vw - 85vh)), calc(100% - var(--w) - 4vw)); }
-    .s1-sw .kv-logo-x { left: max(5vw, calc(51.15% - 4 * max(0px, 48.02vw - 85vh))); }
+    /* KV logo：依 Figma（Q 51.15%/25.65%、X 10.73%/25.46%，寬 38.4%，各尺寸比例相同）；寬螢幕時圖片上方被裁切（64.583vw - 100vh），logo 跟著下移、限制尺寸並避開車身 */
+    .s1-sw .kv-logo { --w: min(38.4%, 68vh); --m: 14vh; position: absolute; left: 51.15%; top: max(25.65%, calc(64.583vw - 100vh + var(--m))); width: var(--w); height: auto; pointer-events: none; }
+    .s1-sw .kv-logo-q { left: min(calc(51.15% + 2 * max(0px, 48.02vw - 90vh)), calc(100% - var(--w) - 4vw)); }
+    .s1-sw .kv-logo-x { left: max(3vw, calc(10.73% - max(0px, 48.02vw - 90vh))); top: max(25.46%, calc(64.583vw - 100vh + var(--m))); }
 
     /* S2 6大電驅科技 */
     #section-tvc-s2 h1 {
