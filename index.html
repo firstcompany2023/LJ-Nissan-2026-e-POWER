@@ -970,6 +970,11 @@
       font-size: 40px;
       font-weight: 400;
       letter-spacing: 0.12em;
+      color: #d7a972;
+      background: linear-gradient(90deg, #d7a972 0%, #dec4a5 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .band p {
@@ -2108,22 +2113,6 @@
     .nav { gap: clamp(28px, 5vw, 110px); }
     .nav button { white-space: nowrap; }
 
-    /* S3 光譜（寬螢幕） */
-    .s3-spec { text-align: center; padding: 10px 0 20px; }
-    .s3-spec .t { color: #d9b27a; margin-bottom: 8px !important; }
-    .s3-spec .st { color: #d8dcdb; font-size: 18px; letter-spacing: .15em; margin: 6px 0 34px; }
-    .s3-spec .lb { display: flex; justify-content: space-between; align-items: end; list-style: none; margin: 0 auto 8px; padding: 0 2%; max-width: 1660px; }
-    .s3-spec .lb li { display: flex; flex-direction: column; font-size: 20px; line-height: 1.15; letter-spacing: .05em; width: 12.5%; align-items: center; }
-    .s3-spec .lb li.ep img { width: 75%; max-width: 150px; height: auto; filter: brightness(0) invert(1); }
-    .s3-spec .bar { display: block; width: 100%; max-width: 1660px; height: auto; margin: 0 auto; }
-    .s3-spec .ax { display: flex; align-items: center; gap: 12px; max-width: 1660px; margin: 14px auto 0; color: #b9c0bf; font-size: 16px; }
-    .s3-spec .ax i { flex: 1; border-top: 1px dashed #6e7776; }
-    .s3-spec .best { color: #d8dcdb; font-size: 22px; letter-spacing: .15em; margin: 34px 0 18px; }
-    .s3-spec .ic { display: flex; justify-content: center; gap: 16px; list-style: none; padding: 0; margin: 0; }
-    .s3-spec .ic li { width: 230px; padding: 12px 0 14px; border: 1px solid #3c4645; border-radius: 10px; background: linear-gradient(180deg,#2b3534,#1a2221); color: #fff; font-size: 22px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .s3-spec .ic img { height: 64px; width: auto; }
-
-
     /* S3 下半部：Figma 深色版（依 Figma 1440 設計稿 S3 Bottom 數值） */
     .light { background: linear-gradient(180deg, #0a0f0d 0%, #000 100%); padding: 100px 30px; }
     .light h4.t,
@@ -2143,7 +2132,8 @@
     }
     .hl-card.on h5 { background: linear-gradient(90deg, #10564f 0%, rgba(16, 86, 79, 0) 100%); }
     .hl-card h5 img { height: 30px; width: auto; filter: none; }
-    .hl-card img.m { border-radius: 10px; background: #fff; }
+    .hl-card img.m { border-radius: 0; background: #fff; }
+    .hl-card.on img.m { border-radius: 10px; }
     .hl-card h6 { color: #fff; }
     .hl-card p { color: #b9c2c0; }
     /* 驅動技術：同其他頁黑底卡片 */
@@ -2159,33 +2149,87 @@
     }
     .hl .arr::before { background: linear-gradient(212deg, #b3a79e 0%, #fff 50%, #b3a79e 100%); }
     .hl .arr svg { width: 42px; height: 42px; stroke: #29323d; stroke-width: 1.45; }
+    .light h4.t .br-m { display: none; }
+
+    /* S3 共用：副標、小標 */
+    .hl .swiper-slide h4.t.has-st { margin-bottom: 0; }
+    .s3-drive, .s3-spec { text-align: center; }
+    .s3-drive .st, .s3-spec .st { margin: 0 0 60px; color: #dadada; font-size: 24px; line-height: 1.5; letter-spacing: .1em; }
+    .s3-drive .best, .s3-spec .best { margin: 0 0 30px; color: #c6d9d0; font-size: 28px; line-height: 1.5; letter-spacing: .1em; font-weight: 400; }
+
+    /* S3 頂級純電駕馭體驗（卡片：色塊遮罩 + bg.jpg overlay） */
+    .s3-drive .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1180px; margin: 0 auto 40px; padding: 0; list-style: none; }
+    .s3-drive .cards li {
+      position: relative; isolation: isolate; overflow: hidden; height: 200px; box-sizing: border-box;
+      display: flex; flex-direction: column; align-items: center; padding: 26px 10px 0;
+      border-radius: 18px; color: #e0e0e0;
+      background: linear-gradient(180deg, var(--c1) 0%, var(--c2) 100%);
+      box-shadow: 0px 0px 15px 0px #FFFFFF26;
+    }
+    .s3-drive .cards li::before {
+      content: ""; position: absolute; z-index: -1; left: -58%; top: -17%; width: 216%; height: 134%;
+      background: url(./assets/img/epower/bg.jpg) center / 100% 100% no-repeat;
+      mix-blend-mode: overlay; filter: blur(25px);
+    }
+    .s3-drive .cards li::after {
+      content: ""; position: absolute; inset: 0; border-radius: 18px; pointer-events: none;
+      border: 1px solid transparent;
+      background: linear-gradient(180deg, rgba(126, 139, 140, .5), rgba(70, 81, 83, .5)) border-box;
+      -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+    }
+    .s3-drive .cards li:nth-child(1) { --c1: #1d2c30; --c2: #2b3f44; }
+    .s3-drive .cards li:nth-child(2) { --c1: #13362d; --c2: #12493c; }
+    .s3-drive .cards li:nth-child(3) { --c1: #162f3a; --c2: #274551; }
+    .s3-drive .cards li:nth-child(4) { --c1: #093238; --c2: #195058; }
+    .s3-drive .cards img { width: 42px; height: 38px; margin-bottom: 8px; }
+    .s3-drive .cards b { font-size: 36px; font-weight: 400; line-height: 1.2; color: #e0e0e0; }
+    .s3-drive .cards em { margin-top: 2px; font-style: normal; font-size: 14px; line-height: 1.4; letter-spacing: .1em; color: #63746b; }
+    .s3-drive .cards span { margin-top: 12px; font-size: 16px; line-height: 1.5; color: #d3d3d3; }
+    .s3-drive .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 13px; margin: 0; padding: 0; list-style: none; }
+    .s3-drive .chips li {
+      height: 58px; box-sizing: border-box; display: flex; align-items: center; padding: 0 30px;
+      border-radius: 29px; border: 1px solid transparent; color: #ecf1ef; font-size: 18px; letter-spacing: .05em;
+      background: linear-gradient(180deg, #27302f, #1e2424) padding-box, linear-gradient(180deg, #72827d, #485650) border-box;
+    }
+
+    /* S3 動力系統技術光譜 */
+    .s3-spec .lb { display: flex; justify-content: space-between; align-items: flex-end; max-width: 1155px; margin: 0 auto 20px; padding: 0; list-style: none; }
+    .s3-spec .lb li { display: flex; flex-direction: column; align-items: center; font-size: 28px; line-height: 1.15; letter-spacing: .05em; }
+    .s3-spec .lb li b { font-weight: 400; }
+    .s3-spec .lb li.ep img { width: 180px; height: auto; margin-bottom: 14px; }
+    .s3-spec .lb li:nth-child(1) { color: #e38076; }
+    .s3-spec .lb li:nth-child(2) { color: #ef9562; }
+    .s3-spec .lb li:nth-child(3) { color: #e7b865; }
+    .s3-spec .lb li:nth-child(4) { color: #b5cd73; }
+    .s3-spec .lb li:nth-child(5) { color: #82c794; }
+    .s3-spec .lb li:nth-child(6) { color: #7abfcb; }
+    .s3-spec .lb li:nth-child(8) { color: #77a0f1; }
+    .s3-spec .bar {
+      position: relative; max-width: 1180px; height: 28px; margin: 0 auto; border-radius: 14px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, .29) 0%, rgba(0, 0, 0, 0) 15%, rgba(0, 0, 0, 0) 83%, rgba(0, 0, 0, .3) 100%),
+                  linear-gradient(90deg, #d95248 0%, #e67534 14.1%, #deaf36 32%, #60bb68 50%, #54b2a5 64.4%, #487ce0 83.5%, #2c4ace 100%);
+    }
+    .s3-spec .bar i { position: absolute; top: 50%; width: 2px; height: 14px; margin: -7px 0 0 -1px; border-radius: 1px; background: rgba(255, 255, 255, .87); }
+    .s3-spec .bar i.c { height: 20px; margin-top: -10px; background: #d5f4dd; }
+    .s3-spec .ax { display: flex; align-items: center; gap: 10px; max-width: 1180px; margin: 20px auto 60px; color: #aaa; font-size: 22px; letter-spacing: .05em; }
+    .s3-spec .ax i { flex: 1; height: 1px; background: repeating-linear-gradient(90deg, #767676 0 4px, transparent 4px 8px); }
+    .s3-spec .ax u { width: 7px; height: 7px; border-radius: 50%; background: #767676; text-decoration: none; }
+    .s3-spec .ax .l::after { content: "←"; margin-left: 8px; color: #767676; }
+    .s3-spec .ax .r::before { content: "→"; margin-right: 8px; color: #767676; }
+    .s3-spec .ic { display: grid; grid-template-columns: repeat(4, 1fr); gap: 21px; max-width: 1200px; margin: 0 auto; padding: 0; list-style: none; }
+    .s3-spec .ic li {
+      height: 142px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      border-radius: 18px; border: 1px solid transparent; color: #fafafa; font-size: 28px; letter-spacing: .05em;
+      background: linear-gradient(180deg, #27302f, #1e2424) padding-box, linear-gradient(180deg, #72827d, #485650) border-box;
+    }
+    .s3-spec .ic img { height: 76px; width: auto; }
 
     /* S1 幻燈片圓點：Figma 白灰色系 */
     .s1-dot::before { background: radial-gradient(50% 50% at 50% 50%, #c3c3c3 0%, rgba(186,186,186,.85) 70%, rgba(207,207,207,0) 100%); }
     .s1-dot::after { background: radial-gradient(50% 50% at 50% 50%, rgba(224,228,234,.43) 0%, rgba(224,228,234,.2322) 22%, rgba(224,228,234,0) 100%); }
     .s1-dot.on::before { background: radial-gradient(50% 50% at 50% 50%, #ffffff 0%, #f1f2f4 34%, rgba(205,209,214,.85) 70%, rgba(205,209,214,0) 100%); }
 
-    /* S3 頂級純電駕馭體驗 */
-    .s3-drive { text-align: center; padding: 10px 0 20px; }
-    .s3-drive .t { margin-bottom: 8px !important; }
-    .s3-drive .st { color: #d8dcdb; font-size: 18px; letter-spacing: .15em; margin: 0 0 40px; }
-    .s3-drive .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1340px; margin: 0 auto; list-style: none; padding: 0; }
-    .s3-drive .cards li {
-      position: relative; overflow: hidden; border-radius: 16px; border: 1px solid #ffffff2e;
-      padding: 25px 14px; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 4px;
-      background: radial-gradient(120% 90% at 30% 20%, var(--c1) 0%, transparent 60%), linear-gradient(160deg, var(--c2) 0%, #071214 100%);
-    }
-    .s3-drive .cards li:nth-child(1) { --c1: #1d5c63; --c2: #0d2a31; }
-    .s3-drive .cards li:nth-child(2) { --c1: #1f7a5e; --c2: #0d2e28; }
-    .s3-drive .cards li:nth-child(3) { --c1: #1d5f78; --c2: #0b2633; }
-    .s3-drive .cards li:nth-child(4) { --c1: #1a6066; --c2: #0b262b; }
-    .s3-drive .cards img { width: 42px; height: auto; margin-bottom: 6px; }
-    .s3-drive .cards b { font-size: 38px; font-weight: 400; line-height: 1.1; }
-    .s3-drive .cards em { font-style: normal; font-size: 12px; letter-spacing: .2em; color: #9fb3b1; }
-    .s3-drive .cards span { font-size: 15px; margin-top: 4px; }
-    .s3-drive .best { color: #d8dcdb; font-size: 22px; letter-spacing: .15em; margin: 40px 0 18px; }
-    .s3-drive .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; list-style: none; padding: 0; margin: 0; }
-    .s3-drive .chips li { padding: 8px 18px; border-radius: 999px; border: 1px solid #ffffff40; background: linear-gradient(180deg, #2b3534, #151c1b); color: #e6eaea; font-size: 15px; }
     /* S6 三顆按鈕 */
     .s6btn { flex-wrap: wrap; }
 
@@ -2323,36 +2367,36 @@
       }
 
       .light {
-        padding: 60px 30px;
+        padding: 70px 15px 76px;
       }
 
       .light h4.t {
-        font-size: 15px;
-        margin: 0 0 25px;
+        font-size: 30px;
+        margin: 0 0 32px;
       }
 
       .hl {
-        gap: 16px;
+        gap: 20px;
         justify-content: center;
       }
 
       .hl-track {
-        gap: 14px;
+        gap: 11px;
         grid-template-columns: 1fr;
         max-width: 380px;
         margin: auto;
       }
 
       .hl-card h5 {
-        font-size: 11px;
+        font-size: 28px;
       }
 
       .hl-card h6 {
-        font-size: 11px;
+        font-size: 17px;
       }
 
       .hl-card p {
-        font-size: 8px;
+        font-size: 13px;
       }
 
       .arr {
@@ -2361,24 +2405,24 @@
       }
 
       .hl .swiper-slide h4.t {
-        font-size: 20px;
-        margin: 0 0 30px;
+        font-size: 30px;
+        margin: 0 0 32px;
       }
 
       .hl .arr {
-        width: 47px;
-        height: 76px;
-        border-radius: 6px;
+        width: 60px;
+        height: 100px;
+        border-radius: 7px;
       }
 
       .hl .arr svg {
-        width: 14px;
-        height: 14px;
+        width: 42px;
+        height: 42px;
       }
 
       .hl .swiper {
-        flex: 0 1 380px;
-        width: 380px;
+        flex: 0 1 577px;
+        width: 577px;
         margin: 0;
       }
 
@@ -2584,14 +2628,27 @@
         --tag-size: clamp(20px, calc(1.488095vw + 8.571429px), 30px);
       }
 
-      /* Figma 2026-12：S3 比較卡片標題列 */
-      .hl-card h5 { height: 52px; margin-bottom: 10px; padding-left: 18px; font-size: 20px; }
-      .hl-card h5 img { height: 22px; }
-      .hl-card.tx h6 { font-size: 17px; }
-      .hl-card.tx p { font-size: 13px; }
-
-      /* Figma 2026-12：S3 駕馭體驗卡片兩欄 */
-      .s3-drive .cards { grid-template-columns: repeat(2, 1fr); max-width: 620px; }
+      /* Figma 2026-12：S3 駕馭體驗、光譜 */
+      .s3-drive .st, .s3-spec .st { font-size: 16px; margin-bottom: 40px; }
+      .s3-drive .best, .s3-spec .best { font-size: 22px; margin-bottom: 24px; }
+      .s3-drive .cards { grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 50px; }
+      .s3-drive .cards li { height: 180px; padding-top: 30px; }
+      .s3-drive .cards img { width: 38px; height: 35px; margin-bottom: 6px; }
+      .s3-drive .cards b { font-size: 32px; }
+      .s3-drive .cards em { font-size: 12px; }
+      .s3-drive .cards span { margin-top: 8px; font-size: 14px; }
+      .s3-drive .chips { gap: 13px; }
+      .s3-drive .chips li { height: 42px; padding: 0 20px; font-size: 14px; letter-spacing: 0; }
+      .s3-spec .lb { margin-bottom: 10px; padding: 0 2px; }
+      .s3-spec .lb li { font-size: 13px; }
+      .s3-spec .lb li.ep img { width: 76px; margin-bottom: 4px; }
+      .s3-spec .bar { height: 13.5px; }
+      .s3-spec .bar i { width: 1px; height: 7px; margin: -3.5px 0 0 -.5px; }
+      .s3-spec .bar i.c { height: 10px; margin-top: -5px; }
+      .s3-spec .ax { margin: 12px auto 44px; font-size: 13px; }
+      .s3-spec .ic { grid-template-columns: repeat(2, 1fr); gap: 15px 14px; }
+      .s3-spec .ic li { height: 128px; font-size: 22px; }
+      .s3-spec .ic img { height: 64px; }
     }
 
     /* ---- 平板直屏裝置 (768px ~ 1199px) ---- */
@@ -2863,22 +2920,26 @@
 
       /* S3 e-POWER */
       .light {
-        padding: 70px 15px;
+        padding: 60px 15px 80px;
       }
 
       .light h4.t {
-        font-size: 14px;
-        margin: 0 0 18px;
+        font-size: 30px;
+        margin: 0 0 60px;
+      }
+
+      .light h4.t .br-m {
+        display: inline;
       }
 
       .hl {
-        gap: 10px;
+        gap: 60px 20px;
         justify-content: center;
         flex-wrap: wrap;
       }
 
       .hl-track {
-        gap: 10px;
+        gap: 11px;
         grid-template-columns: 1fr;
         max-width: none;
         margin: auto;
@@ -2888,15 +2949,15 @@
       }
 
       .hl-card h5 {
-        font-size: 11px;
+        font-size: 28px;
       }
 
       .hl-card h6 {
-        font-size: 11px;
+        font-size: 16px;
       }
 
       .hl-card p {
-        font-size: 8px;
+        font-size: 12px;
       }
 
       .arr {
@@ -2905,21 +2966,21 @@
       }
 
       .hl .swiper-slide h4.t {
-        font-size: 20px;
-        margin: 0 0 30px;
+        font-size: 30px;
+        margin: 0 0 60px;
       }
 
       .hl .arr {
-        width: 98px;
-        height: 38px;
+        width: 90px;
+        height: 47px;
         border-radius: 6px;
         order: 2;
-        top: 10px;
+        top: 0;
       }
 
       .hl .arr svg {
-        width: 16px;
-        height: 16px;
+        width: 26px;
+        height: 26px;
       }
 
       .hl .swiper {
@@ -3243,27 +3304,44 @@
       .nav .dot::after { width: 50px; }
       .card p { font-size: 13px; }
 
-      .hl-card h5 { height: 44px; margin: 0 -6px 8px; padding-left: 14px; font-size: 18px; border-radius: 10px 0 0 0; }
-      .hl-card h5 img { height: 20px; }
-      .hl-card img.m { border-radius: 8px; }
+      /* Figma 2026-12：S3 驅動技術卡片 */
       .hl-card.tx { padding: 6px 6px 12px; }
-      .hl-card.tx h6 { margin-top: 10px; font-size: 16px; }
-      .hl-card.tx p { font-size: 12px; }
+      .hl-card.tx h6 { margin-top: 10px; }
 
-      /* Figma 2026-12：S3 駕馭體驗／光譜 */
-      .s3-drive .cards { grid-template-columns: repeat(2, 1fr); max-width: 620px; }
-      .s3-drive .st { font-size: 13px; margin-bottom: 24px; }
-      .s3-drive .cards { gap: 10px; }
-      .s3-drive .cards li { padding: 16px 8px; }
-      .s3-drive .cards b { font-size: 28px; }
-      .s3-drive .cards span { font-size: 12px; }
-      .s3-drive .best { font-size: 16px; margin-top: 28px; }
-      .s3-drive .chips { gap: 8px; }
-      .s3-drive .chips li { font-size: 12px; padding: 6px 12px; }
-      .s3-spec .lb li { font-size: 11px; }
-      .s3-spec .st { font-size: 13px; }
-      .s3-spec .ic { flex-wrap: wrap; }
-      .s3-spec .ic li { width: calc(50% - 8px); font-size: 16px; }
+      /* Figma 2026-12：S3 駕馭體驗 */
+      .s3-drive .st, .s3-spec .st { font-size: 16px; margin-bottom: 60px; letter-spacing: .05em; }
+      .s3-drive .best, .s3-spec .best { font-size: 22px; margin-bottom: 24px; }
+      .s3-drive .cards { grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 50px; }
+      .s3-drive .cards li { height: 180px; padding: 20px 8px 0; }
+      .s3-drive .cards img { width: 38px; height: 35px; margin-bottom: 4px; }
+      .s3-drive .cards b { font-size: 32px; }
+      .s3-drive .cards em { font-size: 12px; }
+      .s3-drive .cards span { margin-top: 8px; font-size: 14px; }
+      .s3-drive .chips { gap: 13px 12px; }
+      .s3-drive .chips li { height: 42px; padding: 0 20px; font-size: 14px; letter-spacing: 0; }
+
+      /* Figma 2026-12：S3 光譜（手機版文字直排） */
+      .s3-spec .lb { align-items: flex-end; margin-bottom: 8px; padding: 0 4px; }
+      .s3-spec .lb li { display: block; writing-mode: vertical-rl; text-orientation: mixed; font-size: 18px; line-height: 1; letter-spacing: .05em; }
+      .s3-spec .lb li b { margin-bottom: .3em; }
+      .s3-spec .lb li.ep { position: relative; writing-mode: horizontal-tb; width: 18px; height: 118px; }
+      .s3-spec .lb li.ep img { position: absolute; left: 50%; top: 50%; width: 118px; height: 16px; max-width: none; margin: 0; transform: translate(-50%, -50%) rotate(90deg); }
+      .s3-spec .lb li:nth-child(1) { color: #d95548; }
+      .s3-spec .lb li:nth-child(2) { color: #ea7430; }
+      .s3-spec .lb li:nth-child(3) { color: #dfa234; }
+      .s3-spec .lb li:nth-child(4) { color: #9dbd47; }
+      .s3-spec .lb li:nth-child(5) { color: #5ab572; }
+      .s3-spec .lb li:nth-child(6) { color: #50abba; }
+      .s3-spec .lb li:nth-child(8) { color: #4c82ed; }
+      .s3-spec .bar { height: 8.5px; }
+      .s3-spec .bar i { width: 1px; height: 4.4px; margin: -2.2px 0 0 -.5px; }
+      .s3-spec .bar i.c { height: 6px; margin-top: -3px; }
+      .s3-spec .ax { gap: 6px; margin: 10px auto 50px; font-size: 12px; }
+      .s3-spec .ax .l::after { margin-left: 4px; }
+      .s3-spec .ax .r::before { margin-right: 4px; }
+      .s3-spec .ic { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+      .s3-spec .ic li { height: 128px; font-size: 22px; }
+      .s3-spec .ic img { height: 60px; }
     }
     /* 手機橫屏裝置 */
     @media (max-width: 960px) and (orientation: landscape) and (max-height: 500px) {}
@@ -3486,7 +3564,7 @@
         <div class="swiper" id="s3sw">
           <div class="swiper-wrapper" id="s3wrap">
             <div class="swiper-slide s3-epower">
-              <h4 class="t">e-POWER與其他動力系統差異</h4>
+              <h4 class="t">e-POWER與<br class="br-m" />其他動力系統差異</h4>
               <div class="hl-track">
                 <div class="hl-card">
                   <h5>純電動車</h5>
@@ -3525,7 +3603,7 @@
               </div>
             </div>
             <div class="swiper-slide s3-drive">
-              <h4 class="t">頂級純電駕馭體驗</h4>
+              <h4 class="t has-st">頂級純電駕馭體驗</h4>
               <p class="st">性能、節能、靜謐、操控、無需取捨</p>
               <ul class="cards">
                 <li><img src="./assets/img/s3/drive-icon-performance.svg" alt="" /><b>強</b><em>PERFORMANCE</em><span>100% 馬達驅動、線性扭力</span></li>
@@ -3544,20 +3622,20 @@
             </div>
             <!-- 動力系統技術光譜 -->
             <div class="swiper-slide s3-spec">
-              <h4 class="t">動力系統技術光譜</h4>
+              <h4 class="t has-st">動力系統技術光譜</h4>
               <p class="st">引擎與馬達在不同電氣化階段的驅動佔比</p>
               <ul class="lb">
-              <li style="color:#e8735a"><b>ICE</b><span>純燃油</span></li>
-              <li style="color:#ec9455"><b>MHEV</b><span>純燃油</span></li>
-              <li style="color:#e9b04f"><b>P2 HEV</b><span>並聯油電</span></li>
-              <li style="color:#d7c35a"><b>THS</b><span>混聯油電</span></li>
-              <li style="color:#6fc49a"><b>發電驅動</b><span>電能直驅</span></li>
-              <li style="color:#68b8c6"><b>E:HEV</b><span>串並聯</span></li>
-              <li class="ep"><img src="./assets/img/icon/e-single.png" alt="e-POWER" /></li>
-              <li style="color:#6f91e6"><b>BEV</b><span>純電動</span></li>
+              <li><b>ICE</b> <span>純燃油</span></li>
+              <li><b>MHEV</b> <span>純燃油</span></li>
+              <li><b>P2 HEV</b> <span>並聯油電</span></li>
+              <li><b>THS</b> <span>混聯油電</span></li>
+              <li><b>發電驅動</b> <span>電能直驅</span></li>
+              <li><b>E:HEV</b> <span>串並聯</span></li>
+              <li class="ep"><img src="./assets/img/s3/epower-logo-w.svg" alt="e-POWER" /></li>
+              <li><b>BEV</b> <span>純電動</span></li>
               </ul>
-              <img class="bar" src="./assets/img/s3/spectrum-bar.svg" alt="" />
-              <div class="ax"><span>機械驅動主導</span><i></i><span>電力驅動主導</span></div>
+              <div class="bar"><i style="left:0.96%"></i><i style="left:12.71%"></i><i style="left:25.1%"></i><i style="left:37.48%"></i><i class="c" style="left:49.8%"></i><i style="left:62.1%"></i><i style="left:74.5%"></i><i style="left:86.9%"></i><i style="left:98.65%"></i></div>
+              <div class="ax"><span class="l">機械驅動主導</span><i></i><u></u><i></i><span class="r">電力驅動主導</span></div>
               <p class="best">最佳電驅化動力系統</p>
               <ul class="ic">
               <li><img src="./assets/img/s3/icon-fuel.svg" alt="" /><span>油耗</span></li>
