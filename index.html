@@ -1201,14 +1201,14 @@
       bottom: 0;
       aspect-ratio: 678 / 215;
       clip-path: polygon(11% 0, 89% 0, 100% 100%, 0 100%);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(75, 154, 149, 0.25) 70%, rgba(255, 255, 255, 0.5) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(75, 154, 149, 0.25) 85%, rgba(255, 255, 255, 0.5) 100%);
       opacity: 0;
       transition: opacity 0.4s ease;
       pointer-events: none;
     }
 
     .cb.x::before {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(130, 110, 86, 0.25) 70%, rgba(255, 255, 255, 0.5) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(130, 110, 86, 0.4) 85%, rgba(255, 255, 255, 0.5) 100%);
     }
 
     .cb.on::before {
@@ -1286,18 +1286,7 @@
       isolation: isolate;
       margin-top: 0px;
       padding: 80px 30px;
-      background-image: url(./assets/img/epower/bg.jpg);
-      background-position: center;
-      background-size: cover;
-    }
-
-    .band6::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: #101918c7;
-      z-index: -1;
-      pointer-events: none;
+      background: #101918;
     }
 
     .band6::after {
@@ -1305,15 +1294,20 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: rgba(35, 25, 14, 0.9);
-      opacity: 0;
-      transition: opacity 0.6s ease;
       pointer-events: none;
+      background-image: url(./assets/img/car/cover_bg.svg);
+      background-position: center;
+      background-size: cover;
     }
 
-    .band6.x::after {
-      opacity: 1;
+
+    .band6.x {
+      background: #23190E;
     }
+    .band6.x::after {
+      mix-blend-mode: Luminosity;
+    }
+
 
     .s6w {
       display: flex;
