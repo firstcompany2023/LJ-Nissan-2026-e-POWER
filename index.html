@@ -94,8 +94,8 @@
       white-space: nowrap;
       text-decoration: none;
       border-radius: 10px 0 0 10px;
-      background: linear-gradient(96.42deg, rgba(9, 29, 25, 0.8) 0%, rgba(10, 36, 30, 0.8) 50%, rgba(9, 29, 25, 0.8) 100%);
-      box-shadow: 0 0 10px 0 #ffffff40;
+      background: rgba(9, 21, 29, 0.8);
+      box-shadow: inset 0 0 0 1px #253d51, 0 0 10px 0 #ffffff40;
       -webkit-backdrop-filter: blur(4px);
       backdrop-filter: blur(4px);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -296,24 +296,20 @@
       flex: none;
     }
 
-    .s1-sw .kv-logo {
-      --w: min(38.4%, 68vh);
-      --m: 14vh;
+    .s1-sw .kv-title {
       position: absolute;
-      left: 51.15%;
-      top: max(25.65%, calc(64.583vw - 100vh + var(--m)));
-      width: var(--w);
+      right: 4.53%;
+      bottom: 5.24%;
       height: auto;
       pointer-events: none;
     }
 
-    .s1-sw .kv-logo-q {
-      left: min(calc(51.15% + 2 * max(0px, 48.02vw - 90vh)), calc(100% - var(--w) - 4vw));
+    .s1-sw .kv-title-q {
+      width: 22.64%;
     }
 
-    .s1-sw .kv-logo-x {
-      left: max(3vw, calc(10.73% - max(0px, 48.02vw - 90vh)));
-      top: max(25.46%, calc(64.583vw - 100vh + var(--m)));
+    .s1-sw .kv-title-x {
+      width: 20.37%;
     }
 
     /* ==========================================================================
@@ -321,8 +317,8 @@
        ========================================================================== */
 
     #section-tvc-s2 {
-      background: #030d0b url(./assets/img/tvc/bg.jpg) center/cover;
-      padding: 100px 0 140px;
+      background: url("./assets/img/tvc/Ellipse 6.svg") center center / 100% 100% no-repeat, linear-gradient(180deg, #8da8b3 0%, #e3e9eb 100%);
+      padding: 158px 0 134px;
       overflow: hidden;
       text-align: center;
     }
@@ -330,8 +326,13 @@
     #section-tvc-s2:before {
       content: "";
       position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at -500% 100%, #000000e3 0, #000000e6 100%);
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      opacity: 0.63;
+      background: radial-gradient(50% 50% at 50% 50%, rgba(255, 255, 255, 0.5) 0%, rgba(220, 236, 244, 0.8) 37%, #ffffff 72%, rgba(145, 194, 224, 0) 100%);
+      pointer-events: none;
+      display: none;
     }
 
     #section-tvc-s2::after {
@@ -339,12 +340,12 @@
       position: absolute;
       left: -5%;
       width: 110%;
-      background: #f4f8f7;
+      background: #f7f9f8;
       z-index: 2;
       bottom: -1px;
-      height: calc(46px + 1px);
+      height: calc(61px + 1px);
       border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-      box-shadow: 0 -3px 14px #4fd6bd99;
+      box-shadow: 0 -3px 14px #cbdce8;
     }
 
     #section-tvc-s2 .top-line {
@@ -355,9 +356,9 @@
       margin: auto;
       width: 100%;
       max-width: 1350px;
-      height: 2px;
-      opacity: 0.5;
-      background: linear-gradient(90deg, rgba(139, 180, 208, 0.00) 0%, rgba(139, 180, 208, 0.19) 30%, rgba(237, 244, 250, 0.75) 53%, rgba(139, 180, 208, 0.18) 72%, rgba(139, 180, 208, 0.00) 100%);
+      height: 5px;
+      background: linear-gradient(90deg, rgba(194, 167, 136, 0) 0%, #c2a788 53%, rgba(194, 167, 136, 0) 100%);
+      box-shadow: 0 0 10px #ffffff;
     }
 
     #section-tvc-s2 > * {
@@ -367,15 +368,15 @@
     #section-tvc-s2 h1 {
       position: relative;
       width: fit-content;
-      margin: 0 auto 30px;
+      margin: 0 auto 66px;
       font-family: "Nissan Brand", "Noto Sans JP", "Microsoft JhengHei", sans-serif;
       font-weight: 400;
       font-size: 44px;
       line-height: 1.2;
       letter-spacing: 0.15em;
       -webkit-text-fill-color: transparent;
-      color: #d6b98c;
-      background: linear-gradient(90deg, #f1dcb6 0%, #c49a62 100%);
+      color: #2f1e0b;
+      background: linear-gradient(90deg, #2f1e0b 0%, #6d491e 100%);
       -webkit-background-clip: text;
       background-clip: text;
     }
@@ -383,12 +384,12 @@
     #section-tvc-s2 h1::after {
       content: "";
       position: absolute;
-      left: 115%;
-      top: 55%;
-      width: 184px;
-      height: 184px;
-      transform: translate(-50%, -50%);
-      background: url(./assets/img/tvc/Light_flare.svg) center / contain no-repeat;
+      left: 107%;
+      top: 65%;
+      width: 150px;
+      height: 150px;
+      transform: translate(-50%, -50%) rotate(40.3deg);
+      background: url(./assets/img/tvc/Light_flare_white.svg) 24.85% 27.06% / 1043.5% 247.3% no-repeat;
       -webkit-text-fill-color: initial;
       pointer-events: none;
     }
@@ -397,157 +398,103 @@
       display: none;
     }
 
-    .star i {
-      display: block;
-      width: 14px;
-      height: 14px;
-      margin: auto;
-      background: #bff5e8;
-      clip-path: polygon( 50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40% );
-      filter: drop-shadow(0 0 6px #6fe3cb);
-    }
-
     #sw {
       overflow: visible;
-      padding: 30px 0 20px;
-      perspective: 1200px;
+      padding: 0 0 20px;
+      perspective: 5673px;
     }
 
     #sw .swiper-slide {
-      width: 792px;
-      transition: opacity 0.5s, filter 0.5s;
-      text-align: center;
-    }
-
-    #sw .swiper-slide:not(.swiper-slide-active) {
-      opacity: 0.5;
-      filter: brightness(0.55);
-    }
-
-    .tab {
-      position: relative;
-      width: 62%;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      padding: 30px 40px;
-      border-top-left-radius: 60px;
-      border-top-right-radius: 60px;
-      border-bottom-left-radius: 0;
-      border-bottom-right-radius: 0;
-      background: linear-gradient(139.09deg, rgba(255, 255, 255, 0.3) 10%, rgba(255, 255, 255, 0.5) 49.96%, rgba(255, 255, 255, 0.2) 89.92%);
-      border: 1px solid #ffffff66;
-      border-bottom: 0;
-      box-shadow: 0 0 20px 0 #ffffff99, inset 0 0 10px 0 #ffffff66;
-      color: #fff;
-      z-index: 2;
-    }
-
-    .tab > b.tn,
-    .tab > span.tz {
-      line-height: 1.2;
-    }
-
-    .tab > b.tn {
-      display: block;
-      font-size: 33.67px;
-      letter-spacing: 65%;
-      font-weight: 100;
-    }
-
-    .tab > span.tz {
-      display: block;
-      font-size: 29.93px;
-      letter-spacing: 25%;
-    }
-
-    .tab .wing {
-      position: absolute;
-      bottom: 0;
-      width: 16%;
-      height: 27px;
-      isolation: isolate;
-      pointer-events: none;
-    }
-
-    .tab .wing.l {
-      right: calc(100% + 1px);
-    }
-
-    .tab .wing.r {
-      left: calc(100% + 1px);
-      transform: scaleX(-1);
-    }
-
-    .tab .wing b {
-      display: block;
-      position: relative;
-      width: 100%;
-      height: 100%;
-      background: #bdbdbd;
-      overflow: hidden;
-    }
-
-    .tab .wing.l b,
-    .tab .wing.r b {
-      clip-path: polygon(0 100%, 100% 0, 100% 100%);
-    }
-
-    .tab .wing u {
-      position: absolute;
-      inset: 0;
-      filter: blur(3px);
-    }
-
-    .tab .wing u::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: #7e7e7e;
-      clip-path: polygon(8% 96%, 96% 8%, 96% 96%);
+      width: min(1000px, 52.08vw);
+      text-align: left;
     }
 
     .card {
       position: relative;
-      border-radius: 22px;
-      padding: 20px;
-      background: linear-gradient(139.09deg, rgba(255, 255, 255, 0.1) 10%, rgba(255, 255, 255, 0.2) 49.96%, rgba(255, 255, 255, 0.05) 89.92%);
-      border: 1px solid #ffffff66;
-      box-shadow: 0 0 20px 0 #ffffff99, inset 0 0 10px 0 #ffffff66;
     }
 
     .card .video {
       position: relative;
       aspect-ratio: 16/9;
-      border-radius: 10px;
       overflow: hidden;
       background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .card .video::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #000;
+      opacity: 0;
+      transition: opacity 0.5s;
+      pointer-events: none;
+    }
+
+    #sw .swiper-slide:not(.swiper-slide-active) .video::after {
+      opacity: 0.3;
     }
 
     .card .video video {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      background-size: cover;
-      background-position: center;
+    }
+
+    .card .cap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      column-gap: min(35px, 1.82vw);
+      min-height: min(56px, 2.92vw);
+      margin-top: min(26px, 1.35vw);
+      padding-left: min(53px, 2.76vw);
+      color: #0a2532;
+      line-height: 1.2;
+    }
+
+    .card .cap::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 0;
+      width: min(8px, 0.42vw);
+      height: 100%;
+      background: linear-gradient(180deg, rgba(164, 202, 228, 0.3) 0%, rgba(100, 174, 225, 0.5) 50%, rgba(164, 202, 228, 0.2) 100%);
+    }
+
+    .card .cap .tn {
+      font-size: min(45px, 2.34vw);
+      font-weight: 400;
+      letter-spacing: 0.25em;
+    }
+
+    .card .cap .tz {
+      font-size: min(30px, 1.56vw);
+      letter-spacing: 0.1em;
     }
 
     .card p {
-      line-height: 1.7;
-      color: #e4e9e8;
-      text-align: center;
-      margin: 3% 4% 2%;
-      font-size: 18px;
+      margin: min(34px, 1.77vw) 0 0;
+      font-size: min(30px, 1.56vw);
+      line-height: 1.5;
+      color: rgba(81, 107, 117, 0.8);
+      text-align: left;
+    }
+
+    .card p .only {
+      color: rgba(19, 96, 147, 0.8);
+      margin-left: .25em;
     }
 
     .nav {
       display: flex;
       justify-content: center;
-      margin-top: 40px;
+      margin-top: 89px;
       position: relative;
-      gap: clamp(28px, 5vw, 110px);
+      gap: 64px;
     }
 
     .nav::before {
@@ -558,38 +505,43 @@
       width: 100vw;
       height: 1px;
       transform: translateX(-50%);
-      background: linear-gradient(90deg, rgba(85, 214, 222, 0.2) 0%, rgba(85, 214, 222, 0.5) 50%, rgba(105, 229, 236, 0.2) 100%);
+      background: linear-gradient(90deg, rgba(40, 76, 95, 0.2) 0%, rgba(14, 46, 64, 0.5) 50%, rgba(40, 76, 95, 0.2) 100%);
       pointer-events: none;
     }
 
     .nav button {
       background: none;
       border: 0;
-      color: #6e8782;
       font-size: 0;
-      letter-spacing: 0.15em;
-      padding: 60px 6px 0;
+      width: 24px;
+      height: 60px;
+      padding: 0;
       position: relative;
       z-index: 1;
       cursor: pointer;
-      transition: color 0.3s;
-      white-space: nowrap;
     }
 
-    .nav button:before {
+    .nav button::before,
+    .nav button::after {
       content: "";
       position: absolute;
-      top: 25px;
       left: 50%;
-      width: 10px;
-      height: 10px;
-      margin-left: -5px;
+      top: 50%;
       border-radius: 50%;
-      background: radial-gradient(50% 50% at 50% 50%, #358585 0%, #2f7276 34%, rgba(23, 80, 86, 0.85) 70%, rgba(19, 76, 81, 0) 100%);
+      transform: translate(-50%, -50%);
     }
 
-    .nav button.on {
-      color: #bff5e8;
+    .nav button::before {
+      width: 60px;
+      height: 60px;
+      opacity: 0.5;
+      background: radial-gradient(50% 50% at 50% 50%, rgba(45, 148, 216, 0.43) 0%, rgba(45, 148, 216, 0.23) 22%, rgba(45, 148, 216, 0) 100%);
+    }
+
+    .nav button::after {
+      width: 24px;
+      height: 24px;
+      background: radial-gradient(50% 50% at 50% 50%, #96b5d5 0%, #728c9c 34%, rgba(51, 76, 93, 0.85) 70%, rgba(34, 55, 70, 0) 100%);
     }
 
     .nav .dot {
@@ -608,10 +560,10 @@
     .nav .dot::before {
       content: "";
       position: absolute;
-      left: 20px;
-      top: 20px;
-      width: 20px;
-      height: 20px;
+      left: 17px;
+      top: 17px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: radial-gradient(50% 50% at 50% 50%, #ffeac8 0%, #f3ec8b 34%, rgba(233, 217, 168, 0.85) 70%, rgba(211, 166, 76, 0) 100%);
     }
@@ -624,14 +576,8 @@
       width: 100px;
       height: 1px;
       transform: translate(-50%, -50%);
-      background: linear-gradient(90deg, rgba(85, 214, 222, 0) 0%, #8efbff 50%, rgba(105, 229, 236, 0) 100%);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #ffffff 50%, rgba(255, 255, 255, 0) 100%);
       z-index: -1;
-    }
-
-    .card p .only {
-      color: #e9b54f;
-      font-weight: 700;
-      margin-left: .25em;
     }
 
     /* ==========================================================================
@@ -644,9 +590,9 @@
 
     .band {
       position: relative;
-      background: #04100e url(./assets/img/epower/bg.jpg) center/cover;
+      background: url("./assets/img/s3/Ellipse 5.svg") center top / cover no-repeat, linear-gradient(180deg, #ffffff 0%, #849ea8 100%);
       text-align: center;
-      color: #fff;
+      color: #223646;
       padding: 140px 20px;
       overflow: hidden;
     }
@@ -656,14 +602,15 @@
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
-      top: -40%;
+      top: -19.375vw;
       margin: auto;
-      width: 100%;
+      width: 121.67%;
       height: 0;
-      padding-bottom: 100%;
+      padding-bottom: 121.67%;
       border-radius: 100%;
-      opacity: 0.9;
-      background: radial-gradient(50% 50% at 50% 50%, rgba(23, 79, 79, 0.50) 0%, rgba(0, 0, 0, 0.80) 37.02%, rgba(0, 0, 0, 0.95) 73.56%, rgba(0, 0, 0, 0.00) 100%);
+      opacity: 0.63;
+      background: radial-gradient(50% 50% at 50% 50%, rgba(255, 255, 255, 0.5) 0%, rgba(220, 236, 244, 0.8) 37%, #ffffff 72%, rgba(145, 194, 224, 0) 100%);
+      display: none;
     }
 
     .band .tt {
@@ -673,21 +620,8 @@
       position: relative;
     }
 
-    .band .tt:before {
-      content: "";
-      position: absolute;
-      left: -30%;
-      width: 184px;
-      height: 184px;
-      background: url(./assets/img/tvc/Light_flare.svg) center / contain no-repeat;
-      -webkit-text-fill-color: initial;
-      pointer-events: none;
-      transform: rotate(45deg);
-    }
-
     .band img {
       height: 50px;
-      filter: brightness(0) invert(1);
     }
 
     .band h3 {
@@ -695,8 +629,8 @@
       font-size: 40px;
       font-weight: 400;
       letter-spacing: 0.12em;
-      color: #d7a972;
-      background: linear-gradient(90deg, #d7a972 0%, #dec4a5 100%);
+      color: #2f1e0b;
+      background: linear-gradient(90deg, #2f1e0b 0%, #6d491e 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -706,13 +640,13 @@
       margin: 25px auto 0;
       font-size: 20px;
       line-height: 1.5;
-      color: #e4f3f0;
+      color: #223646;
       position: relative;
       z-index: 1;
     }
 
     .light {
-      background: linear-gradient(180deg, #0a0f0d 0%, #000 100%);
+      background: linear-gradient(180deg, #f7f9f8 0%, #ced9dd 100%);
       padding: 100px 30px;
     }
 
@@ -729,7 +663,7 @@
       display: flex;
       align-items: center;
       margin: 0 auto;
-      max-width: 1380px;
+      max-width: 1860px;
       gap: 32px;
     }
 
@@ -746,18 +680,17 @@
       position: relative;
       padding: 8px;
       border-radius: 16px;
-      color: #fff;
+      color: #232323;
       border: 2px solid transparent;
-      background: linear-gradient(180deg, #27302f 0%, #1e2424 100%) padding-box, linear-gradient(180deg, #383c3b 0%, #3d4441 100%) border-box;
+      background: linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(rgba(101, 116, 110, 0.3), rgba(101, 116, 110, 0.3)) border-box;
       overflow: hidden;
       text-align: left;
       transition: 0.35s;
     }
 
     .hl-card.on {
-      border: 2px solid #8fd1c3;
       border-color: transparent;
-      background: linear-gradient(180deg, #27302f 0%, #1e2424 100%) padding-box, linear-gradient(180deg, #72827d 0%, #485650 100%) border-box;
+      background: linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(180deg, #173f35 0%, #3ca58b 100%) border-box;
       box-shadow: 0 12px 28px rgba(23, 63, 53, .3);
     }
 
@@ -768,8 +701,8 @@
       margin: -8px -8px 8px -8px;
       padding: 12px 24px 12px 24px;
       border-radius: 14px 0 0 0;
-      background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0) 100%);
-      color: #fff;
+      background: linear-gradient(90deg, #ececec 0%, rgba(237, 237, 237, 0) 100%);
+      color: #626262;
       font-size: 28px;
       font-weight: 400;
       line-height: 42px;
@@ -801,14 +734,14 @@
       margin: 8px 6px 2px;
       font-size: 14px;
       font-weight: 500;
-      color: #fff;
+      color: #173f35;
     }
 
     .hl-card p {
       margin: 0 6px 8px;
       font-size: 10px;
       line-height: 1.7;
-      color: #b9c2c0;
+      color: #232323;
     }
 
     .arr {
@@ -854,7 +787,7 @@
     }
 
     .hl-card.on h5 {
-      background: linear-gradient(90deg, #10564f 0%, rgba(16, 86, 79, 0) 100%);
+      background: linear-gradient(90deg, #d8eef7 0%, rgba(216, 238, 247, 0) 100%);
     }
 
     .hl .arr {
@@ -899,8 +832,8 @@
       line-height: 1.5;
       letter-spacing: .15em;
       margin: 0 0 60px;
-      color: #d7a972;
-      background: linear-gradient(90deg, #d7a972 0%, #dec4a5 100%);
+      color: #2f1e0b;
+      background: linear-gradient(90deg, #2f1e0b 0%, #6d491e 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -947,7 +880,7 @@
     .s3-drive .st,
     .s3-spec .st {
       margin: 0 0 60px;
-      color: #dadada;
+      color: #6d6d6d;
       font-size: 24px;
       line-height: 1.5;
       letter-spacing: .1em;
@@ -956,7 +889,7 @@
     .s3-drive .best,
     .s3-spec .best {
       margin: 0 0 30px;
-      color: #c6d9d0;
+      color: #173b5b;
       font-size: 28px;
       line-height: 1.5;
       letter-spacing: .1em;
@@ -984,22 +917,9 @@
       align-items: center;
       padding: 26px 10px 0;
       border-radius: 18px;
-      color: #e0e0e0;
+      color: #182c3d;
       background: linear-gradient(180deg, var(--c1) 0%, var(--c2) 100%);
-      box-shadow: 0px 0px 15px 0px #FFFFFF26;
-    }
-
-    .s3-drive .cards li::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      left: -58%;
-      top: -17%;
-      width: 216%;
-      height: 134%;
-      background: url(./assets/img/epower/bg.jpg) center / 100% 100% no-repeat;
-      mix-blend-mode: overlay;
-      filter: blur(25px);
+      box-shadow: 0px 1px 30px 0px #FFFFFFAD inset;
     }
 
     .s3-drive .cards li::after {
@@ -1009,30 +929,38 @@
       border-radius: 18px;
       pointer-events: none;
       border: 1px solid transparent;
-      background: linear-gradient(180deg, rgba(126, 139, 140, .5), rgba(70, 81, 83, .5)) border-box;
+      background: linear-gradient(180deg, var(--b1), var(--b2)) border-box;
       -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
     }
 
     .s3-drive .cards li:nth-child(1) {
-      --c1: #1d2c30;
-      --c2: #2b3f44;
+      --c1: #bac4cf;
+      --c2: #dfe5ea;
+      --b1: #bdcfe0;
+      --b2: #94b1ca;
     }
 
     .s3-drive .cards li:nth-child(2) {
-      --c1: #13362d;
-      --c2: #12493c;
+      --c1: #a8c3cf;
+      --c2: #d4e0e6;
+      --b1: #b7d2e0;
+      --b2: #8db7ce;
     }
 
     .s3-drive .cards li:nth-child(3) {
-      --c1: #162f3a;
-      --c2: #274551;
+      --c1: #b1bacf;
+      --c2: #d3d8e0;
+      --b1: #c2cee5;
+      --b2: #9bafd2;
     }
 
     .s3-drive .cards li:nth-child(4) {
-      --c1: #093238;
-      --c2: #195058;
+      --c1: #acc3cf;
+      --c2: #ced6dc;
+      --b1: #b6d1e4;
+      --b2: #91b8d2;
     }
 
     .s3-drive .cards img {
@@ -1042,10 +970,10 @@
     }
 
     .s3-drive .cards b {
-      font-size: 36px;
+      font-size: 34px;
       font-weight: 400;
       line-height: 1.2;
-      color: #e0e0e0;
+      color: #182c3d;
     }
 
     .s3-drive .cards em {
@@ -1054,14 +982,14 @@
       font-size: 14px;
       line-height: 1.4;
       letter-spacing: .1em;
-      color: #63746b;
+      color: #285674;
     }
 
     .s3-drive .cards span {
       margin-top: 12px;
       font-size: 16px;
       line-height: 1.5;
-      color: #d3d3d3;
+      color: #484848;
     }
 
     .s3-drive .chips {
@@ -1082,129 +1010,22 @@
       padding: 0 30px;
       border-radius: 29px;
       border: 1px solid transparent;
-      color: #ecf1ef;
+      color: #173b5b;
       font-size: 18px;
       letter-spacing: .05em;
-      background: linear-gradient(180deg, #27302f, #1e2424) padding-box, linear-gradient(180deg, #72827d, #485650) border-box;
+      background: linear-gradient(180deg, #f8fcff, #d0d9e0) padding-box, linear-gradient(180deg, #c2d4e2, #93b2ca) border-box;
     }
 
-    .s3-spec .lb {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      max-width: 1155px;
-      margin: 0 auto 20px;
-      padding: 0;
-      list-style: none;
+    .s3-spec .sp {
+      display: block;
+      max-width: 1658px;
+      margin: 0 auto 60px;
     }
 
-    .s3-spec .lb li {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      font-size: 28px;
-      line-height: 1.15;
-      letter-spacing: .05em;
-    }
-
-    .s3-spec .lb li b {
-      font-weight: 400;
-    }
-
-    .s3-spec .lb li.ep img {
-      width: 180px;
+    .s3-spec .sp img {
+      display: block;
+      width: 100%;
       height: auto;
-      margin-bottom: 14px;
-    }
-
-    .s3-spec .lb li:nth-child(1) {
-      color: #e38076;
-    }
-
-    .s3-spec .lb li:nth-child(2) {
-      color: #ef9562;
-    }
-
-    .s3-spec .lb li:nth-child(3) {
-      color: #e7b865;
-    }
-
-    .s3-spec .lb li:nth-child(4) {
-      color: #b5cd73;
-    }
-
-    .s3-spec .lb li:nth-child(5) {
-      color: #82c794;
-    }
-
-    .s3-spec .lb li:nth-child(6) {
-      color: #7abfcb;
-    }
-
-    .s3-spec .lb li:nth-child(8) {
-      color: #77a0f1;
-    }
-
-    .s3-spec .bar {
-      position: relative;
-      max-width: 1180px;
-      height: 28px;
-      margin: 0 auto;
-      border-radius: 14px;
-      background: linear-gradient(180deg, rgba(0, 0, 0, .29) 0%, rgba(0, 0, 0, 0) 15%, rgba(0, 0, 0, 0) 83%, rgba(0, 0, 0, .3) 100%), linear-gradient(90deg, #d95248 0%, #e67534 14.1%, #deaf36 32%, #60bb68 50%, #54b2a5 64.4%, #487ce0 83.5%, #2c4ace 100%);
-    }
-
-    .s3-spec .bar i {
-      position: absolute;
-      top: 50%;
-      width: 2px;
-      height: 14px;
-      margin: -7px 0 0 -1px;
-      border-radius: 1px;
-      background: rgba(255, 255, 255, .87);
-    }
-
-    .s3-spec .bar i.c {
-      height: 20px;
-      margin-top: -10px;
-      background: #d5f4dd;
-    }
-
-    .s3-spec .ax {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      max-width: 1180px;
-      margin: 20px auto 60px;
-      color: #aaa;
-      font-size: 22px;
-      letter-spacing: .05em;
-    }
-
-    .s3-spec .ax i {
-      flex: 1;
-      height: 1px;
-      background: repeating-linear-gradient(90deg, #767676 0 4px, transparent 4px 8px);
-    }
-
-    .s3-spec .ax u {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #767676;
-      text-decoration: none;
-    }
-
-    .s3-spec .ax .l::after {
-      content: "←";
-      margin-left: 8px;
-      color: #767676;
-    }
-
-    .s3-spec .ax .r::before {
-      content: "→";
-      margin-right: 8px;
-      color: #767676;
     }
 
     .s3-spec .ic {
@@ -1227,10 +1048,10 @@
       gap: 4px;
       border-radius: 18px;
       border: 1px solid transparent;
-      color: #fafafa;
-      font-size: 28px;
+      color: #182e2a;
+      font-size: 30px;
       letter-spacing: .05em;
-      background: linear-gradient(180deg, #27302f, #1e2424) padding-box, linear-gradient(180deg, #72827d, #485650) border-box;
+      background: linear-gradient(180deg, #f8fcff, #d0d9e0) padding-box, linear-gradient(180deg, #c2d4e2, #93b2ca) border-box;
     }
 
     .s3-spec .ic img {
@@ -1260,7 +1081,7 @@
     .s6t h3 {
       margin: 10px 0 30px;
       font-size: 35px;
-      color: #2b3a36;
+      color: #616161;
       font-weight: 600;
       letter-spacing: 0.35em;
     }
@@ -1365,7 +1186,7 @@
     .cb .lb span {
       display: block;
       font-size: 14px;
-      color: #555;
+      color: #616161;
       letter-spacing: 0.2em;
       margin-top: 3px;
     }
@@ -1388,7 +1209,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at -500% 100%, #000000e3 0, #000000e6 100%);
+      background: #101918c7;
       z-index: -1;
       pointer-events: none;
     }
@@ -1398,7 +1219,7 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: linear-gradient(115deg, rgba(86, 64, 46, 0.9) 0%, rgba(44, 31, 21, 0.9) 45%, rgba(24, 16, 10, 0.94) 100%);
+      background: rgba(35, 25, 14, 0.9);
       opacity: 0;
       transition: opacity 0.6s ease;
       pointer-events: none;
@@ -1515,7 +1336,7 @@
     }
 
     .band6.x .vd span {
-      background: linear-gradient(90deg, #000000 0%, #30261c 48%, #000000 100%);
+      background: linear-gradient(90deg, #000000 0%, #3a2f22 48%, #000000 100%);
     }
 
     .s6btn {
@@ -1584,8 +1405,8 @@
     }
 
     .band6.x .s6btn a {
-      background-color: #6a5844;
-      border-bottom-color: #3a2c20;
+      background-color: #796956;
+      border-bottom-color: #352c21;
     }
 
     .band6.x .s6btn a::after {
@@ -1601,7 +1422,7 @@
        ========================================================================== */
 
     #section-question-s7 {
-      background: #f4f8f7;
+      background: #f7f9f8;
       padding: 100px 20px 101px;
     }
 
@@ -1609,7 +1430,7 @@
       max-width: 1200px;
       margin: 0 auto 75px;
       text-align: left;
-      color: #28594c;
+      color: #2e2e2e;
       font-size: 36px;
       line-height: 1.3;
       font-weight: 700;
@@ -1625,14 +1446,18 @@
 
     .fi {
       background: #fff;
-      border: 1px solid #e3ebe9;
+      border: 1px solid #dae3df;
       border-radius: 4px;
       transition: background-color 0.3s, border-color 0.3s;
     }
 
     .fi.on {
-      background: #eaf4f1;
-      border-color: #9fd2c5;
+      background: #f1f5f6;
+      border-color: #b9c8ce;
+    }
+
+    .fi.on button {
+      color: #284a59;
     }
 
     .fi button {
@@ -1647,7 +1472,7 @@
       gap: 16px;
       font-size: 18px;
       line-height: 1.5;
-      color: #28594c;
+      color: #282828;
       font-weight: 700;
       cursor: pointer;
     }
@@ -1669,7 +1494,7 @@
       padding: 0 20px;
       font-size: 16px;
       line-height: 1.7;
-      color: #65746e;
+      color: #656f74;
     }
 
     .fi .a b {
@@ -1677,7 +1502,7 @@
       margin-bottom: 6px;
       font-size: 16px;
       font-weight: 700;
-      color: #3e4b46;
+      color: #3e464b;
     }
 
     .fi.on .a {
@@ -1943,53 +1768,64 @@
       }
 
       /* S2 TVC 影音輪播 */
+      #section-tvc-s2 {
+        padding: 196px 0 171px;
+      }
+
+      #section-tvc-s2:before {
+        display: block;
+        top: calc(38.7% - 74.9vw);
+        width: 149.85vw;
+        height: 149.85vw;
+      }
+
+      #section-tvc-s2::after {
+        height: calc(31px + 1px);
+      }
+
       #sw .swiper-slide {
-        width: 590px;
+        width: 59.64vw;
       }
 
-      .tab {
-        padding: 22px 30px;
-        border-top-left-radius: 43px;
-        border-top-right-radius: 43px;
+      .card .cap {
+        column-gap: 2.09vw;
+        min-height: 3.34vw;
+        margin-top: 1.55vw;
+        padding-left: 3.16vw;
       }
 
-      .tab .wing {
-        height: 19px;
+      .card .cap::before {
+        width: 0.5vw;
       }
 
-      #section-tvc-s2 h1::after {
-        width: 150px;
-        height: 150px;
-        left: 107%;
-        top: -8%;
+      .card .cap .tn {
+        font-size: 2.68vw;
       }
 
-      .card {
-        padding: 14px;
+      .card .cap .tz {
+        font-size: 1.79vw;
       }
 
       .card p {
-        font-size: 11px;
-        margin: 0 2% 2% 2%;
+        margin-top: 2.03vw;
+        font-size: 1.79vw;
       }
 
       .nav {
-        gap: 92px;
-      }
-
-      .tab > b.tn {
-        font-size: 26.58px;
-        letter-spacing: 65%;
-      }
-
-      .tab > span.tz {
-        font-size: 23.63px;
-        letter-spacing: 25%;
+        gap: 62px;
+        margin-top: 56px;
       }
 
       /* S3 e-POWER */
+      .band:before {
+        display: block;
+        top: calc(100% - 59.7vw);
+        width: 119.4vw;
+        padding-bottom: 119.4vw;
+      }
+
       .light {
-        padding: 70px 15px 76px;
+        padding: 60px 15px 60px;
       }
 
       .light h4.t {
@@ -2003,14 +1839,19 @@
       }
 
       .hl-track {
-        gap: 11px;
+        gap: 9px;
         grid-template-columns: 1fr;
         max-width: 380px;
         margin: auto;
       }
 
       .hl-card h5 {
-        font-size: 28px;
+        font-size: 18px;
+        height: 45px;
+      }
+
+      .hl-card h5 img {
+        height: 18px;
       }
 
       .hl-card h6 {
@@ -2035,6 +1876,21 @@
         width: 60px;
         height: 100px;
         border-radius: 7px;
+        top: 38px;
+        transition: transform 0.4s, width 0.4s, height 0.4s;
+      }
+
+      .hl.nr .arr {
+        width: 48px;
+        height: 80px;
+      }
+
+      .hl.nr .arr.l {
+        transform: translateX(92px);
+      }
+
+      .hl.nr .arr.r {
+        transform: translateX(-92px);
       }
 
       .hl .arr svg {
@@ -2049,14 +1905,8 @@
       }
 
       .band {
-        padding: 85px 20px;
-      }
-
-      .band .tt:before {
-        width: 100px;
-        height: 100px;
-        left: -20%;
-        top: -100%;
+        padding: 102px 20px;
+        background: linear-gradient(180deg, #ffffff 0%, #849ea8 100%);
       }
 
       .band p {
@@ -2102,7 +1952,7 @@
       }
 
       .s3-drive .cards b {
-        font-size: 32px;
+        font-size: 30px;
       }
 
       .s3-drive .cards em {
@@ -2125,40 +1975,6 @@
         letter-spacing: 0;
       }
 
-      .s3-spec .lb {
-        margin-bottom: 10px;
-        padding: 0 2px;
-      }
-
-      .s3-spec .lb li {
-        font-size: 13px;
-      }
-
-      .s3-spec .lb li.ep img {
-        width: 76px;
-        margin-bottom: 4px;
-      }
-
-      .s3-spec .bar {
-        height: 13.5px;
-      }
-
-      .s3-spec .bar i {
-        width: 1px;
-        height: 7px;
-        margin: -3.5px 0 0 -.5px;
-      }
-
-      .s3-spec .bar i.c {
-        height: 10px;
-        margin-top: -5px;
-      }
-
-      .s3-spec .ax {
-        margin: 12px auto 44px;
-        font-size: 13px;
-      }
-
       .s3-spec .ic {
         grid-template-columns: repeat(2, 1fr);
         gap: 15px 14px;
@@ -2166,7 +1982,7 @@
 
       .s3-spec .ic li {
         height: 128px;
-        font-size: 22px;
+        font-size: 24px;
       }
 
       .s3-spec .ic img {
@@ -2398,108 +2214,125 @@
         bottom: 10px !important;
       }
 
+      .s1-sw .kv-title {
+        bottom: 4.7%;
+        right: 3.3%;
+      }
+
+      .s1-sw .kv-title-q {
+        width: 24.2%;
+      }
+
+      .s1-sw .kv-title-x {
+        width: 21.6%;
+      }
+
       /* S2 TVC 影音輪播 */
-      #sw .swiper-slide {
-        width: 296px;
-      }
-
-      .tab {
-        padding: 12px 15px;
-        border-top-left-radius: 24px;
-        border-top-right-radius: 24px;
-        gap: 5px;
-      }
-
-      .tab .wing {
-        height: 12px;
-      }
-
-      .card {
-        padding: 10px;
-      }
-
-      .card p {
-        margin: 0 2% 4% 2%;
-        font-size: 13px;
-      }
-
-      .nav {
-        gap: 0;
-        justify-content: space-between;
-        padding: 0 6px;
-        box-sizing: border-box;
-        width: 100%;
-      }
-
-      .tab > b.tn {
-        font-size: 16px;
-        letter-spacing: 30%;
-      }
-
-      .tab > span.tz {
-        font-size: 12px;
-        letter-spacing: 25%;
-      }
-
       #section-tvc-s2 {
-        padding: 60px 0 80px;
+        padding: 82px 0 78px;
+      }
+
+      #section-tvc-s2:before {
+        display: block;
+        top: calc(45% - 95.5vw);
+        width: 191vw;
+        height: 191vw;
+      }
+
+      #section-tvc-s2::after {
+        height: calc(12px + 1px);
       }
 
       #section-tvc-s2 h1 {
         font-size: 25px;
-        margin-bottom: 20px;
+        margin-bottom: 42px;
       }
 
-      #section-tvc-s2 h1::after {
-        width: 80px;
-        height: 80px;
-        left: 107%;
-        top: -8%;
+      #sw .swiper-slide {
+        width: 76.34vw;
+      }
+
+      .card .cap {
+        column-gap: 12px;
+        min-height: 25px;
+        margin-top: 13px;
+        padding-left: 23px;
+      }
+
+      .card .cap::before {
+        left: 0;
+        width: 3px;
+      }
+
+      .card .cap .tn {
+        font-size: 16px;
+      }
+
+      .card .cap .tz {
+        font-size: 12px;
+        letter-spacing: 0.05em;
+      }
+
+      .card p {
+        margin-top: 12px;
+        font-size: 13px;
+      }
+
+      .card p .only {
+        color: rgba(108, 191, 247, 0.8);
+      }
+
+      .nav {
+        gap: 25px;
+        margin-top: 70px;
       }
 
       .nav::before {
-        top: 14px;
+        top: 15px;
       }
 
       .nav button {
-        padding: 30px 0 0;
-        line-height: 1.5;
-        flex: 1 1 0;
-        min-width: 0;
-        font-size: 9.5px;
-        letter-spacing: 0;
-        padding-left: 0;
-        padding-right: 0;
-        text-align: center;
-        white-space: nowrap;
-      }
-
-      .nav button:before {
-        top: 10px;
-        width: 10px;
-        height: 10px;
-        margin-left: -5px;
-      }
-
-      .nav .dot {
-        width: 30px;
+        width: 14px;
         height: 30px;
       }
 
+      .nav button::before {
+        width: 35px;
+        height: 35px;
+      }
+
+      .nav button::after {
+        width: 14px;
+        height: 14px;
+      }
+
+      .nav .dot {
+        top: -2.5px;
+        width: 35px;
+        height: 35px;
+      }
+
       .nav .dot::before {
-        left: 10px;
-        top: 10px;
-        width: 10px;
-        height: 10px;
+        left: 8.5px;
+        top: 9.5px;
+        width: 17px;
+        height: 17px;
       }
 
       .nav .dot::after {
-        width: 50px;
+        width: 58px;
       }
 
       /* S3 e-POWER */
+      .band:before {
+        display: block;
+        top: calc(50% - 83.35vw);
+        width: 166.7vw;
+        padding-bottom: 166.7vw;
+      }
+
       .light {
-        padding: 60px 15px 80px;
+        padding: 42px 15px 39px;
       }
 
       .light h4.t {
@@ -2512,13 +2345,13 @@
       }
 
       .hl {
-        gap: 60px 20px;
+        gap: 33px 20px;
         justify-content: center;
         flex-wrap: wrap;
       }
 
       .hl-track {
-        gap: 11px;
+        gap: 10px;
         grid-template-columns: 1fr;
         max-width: none;
         margin: auto;
@@ -2528,7 +2361,12 @@
       }
 
       .hl-card h5 {
-        font-size: 28px;
+        font-size: 18px;
+        height: 45px;
+      }
+
+      .hl-card h5 img {
+        height: 18px;
       }
 
       .hl-card h6 {
@@ -2546,7 +2384,7 @@
 
       .hl .swiper-slide h4.t {
         font-size: 30px;
-        margin: 0 0 60px;
+        margin: 0 0 32px;
       }
 
       .hl .arr {
@@ -2569,7 +2407,8 @@
       }
 
       .band {
-        padding: 105px 20px;
+        padding: 105px 20px 125px;
+        background: linear-gradient(180deg, #ffffff 0%, #849ea8 100%);
       }
 
       .band .tt {
@@ -2578,16 +2417,12 @@
         gap: 0;
       }
 
-      .band .tt:before {
-        width: 100px;
-        height: 100px;
-        left: -5%;
-        top: -80%;
-      }
-
       .band p {
         font-size: 15px;
         line-height: 1.5;
+        margin-top: 26px;
+        padding: 0 5px;
+        letter-spacing: 0;
       }
 
       .band img {
@@ -2637,7 +2472,7 @@
       }
 
       .s3-drive .cards b {
-        font-size: 32px;
+        font-size: 30px;
       }
 
       .s3-drive .cards em {
@@ -2660,100 +2495,6 @@
         letter-spacing: 0;
       }
 
-      .s3-spec .lb {
-        align-items: flex-end;
-        margin-bottom: 8px;
-        padding: 0 4px;
-      }
-
-      .s3-spec .lb li {
-        display: block;
-        writing-mode: vertical-rl;
-        text-orientation: mixed;
-        font-size: 18px;
-        line-height: 1;
-        letter-spacing: .05em;
-      }
-
-      .s3-spec .lb li b {
-        margin-bottom: .3em;
-      }
-
-      .s3-spec .lb li.ep {
-        position: relative;
-        writing-mode: horizontal-tb;
-        width: 18px;
-        height: 118px;
-      }
-
-      .s3-spec .lb li.ep img {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: 118px;
-        height: 16px;
-        max-width: none;
-        margin: 0;
-        transform: translate(-50%, -50%) rotate(90deg);
-      }
-
-      .s3-spec .lb li:nth-child(1) {
-        color: #d95548;
-      }
-
-      .s3-spec .lb li:nth-child(2) {
-        color: #ea7430;
-      }
-
-      .s3-spec .lb li:nth-child(3) {
-        color: #dfa234;
-      }
-
-      .s3-spec .lb li:nth-child(4) {
-        color: #9dbd47;
-      }
-
-      .s3-spec .lb li:nth-child(5) {
-        color: #5ab572;
-      }
-
-      .s3-spec .lb li:nth-child(6) {
-        color: #50abba;
-      }
-
-      .s3-spec .lb li:nth-child(8) {
-        color: #4c82ed;
-      }
-
-      .s3-spec .bar {
-        height: 8.5px;
-      }
-
-      .s3-spec .bar i {
-        width: 1px;
-        height: 4.4px;
-        margin: -2.2px 0 0 -.5px;
-      }
-
-      .s3-spec .bar i.c {
-        height: 6px;
-        margin-top: -3px;
-      }
-
-      .s3-spec .ax {
-        gap: 6px;
-        margin: 10px auto 50px;
-        font-size: 12px;
-      }
-
-      .s3-spec .ax .l::after {
-        margin-left: 4px;
-      }
-
-      .s3-spec .ax .r::before {
-        margin-right: 4px;
-      }
-
       .s3-spec .ic {
         grid-template-columns: repeat(2, 1fr);
         gap: 15px;
@@ -2761,7 +2502,7 @@
 
       .s3-spec .ic li {
         height: 128px;
-        font-size: 22px;
+        font-size: 24px;
       }
 
       .s3-spec .ic img {
@@ -2858,7 +2599,7 @@
       .cb.on .lb {
         opacity: 1;
         transform: none;
-        clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+        clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
         background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(75, 154, 149, 0.25) 70%, rgba(255, 255, 255, 0.5) 100%);
       }
 
@@ -3021,14 +2762,14 @@
       <div class="swiper-wrapper">
         <div class="swiper-slide">
           <div class="kv">
-            <img class="bn" src="./assets/img/banner/KV01.jpg" alt="QASHQAI 跨世代 e-POWER" />
-            <img class="kv-logo kv-logo-q" src="./assets/img/kv/epower-q-logo.svg" alt="e-POWER Q" />
+            <img class="bn" src="./assets/img/banner/banner01.jpg" alt="QASHQAI 跨世代 e-POWER" />
+            <img class="kv-title kv-title-q" src="./assets/img/kv/kv-title-q.svg" alt="QASHQAI 跨世代 e-POWER" />
           </div>
         </div>
         <div class="swiper-slide">
           <div class="kv">
-            <img class="bn" src="./assets/img/banner/KV02.jpg" alt="X-TRAIL e-POWER" />
-            <img class="kv-logo kv-logo-x" src="./assets/img/kv/epower-x-logo.svg" alt="e-POWER X" />
+            <img class="bn" src="./assets/img/banner/banner02.jpg" alt="X-TRAIL e-POWER" />
+            <img class="kv-title kv-title-x" src="./assets/img/kv/kv-title-x.svg" alt="X-TRAIL 曜日 e-POWER" />
           </div>
         </div>
       </div>
@@ -3039,7 +2780,7 @@
   <section id="section-epower-s3">
     <div class="band">
       <div class="tt">
-        <img src="./assets/img/icon/e-single.png" alt="e-POWER" />
+        <img src="./assets/img/s3/epower-logo.svg" alt="e-POWER" />
         <h3>100%純電驅動</h3>
       </div>
       <p>
@@ -3062,7 +2803,7 @@
                 </div>
                 <div class="hl-card on">
                   <h5>
-                    <img src="./assets/img/s3/epower-logo-w.svg" alt="e-POWER" />
+                    <img src="./assets/img/s3/epower-logo.svg" alt="e-POWER" />
                   </h5>
                   <img class="m" src="./assets/img/epower/動力-e-POWER.gif" alt="e-POWER" />
                 </div>
@@ -3072,7 +2813,7 @@
                 </div>
               </div>
             </div>
-            <div class="swiper-slide s3-tech">
+            <!-- <div class="swiper-slide s3-tech">
               <h4 class="t">e-POWER 驅動技術</h4>
               <div class="hl-track">
                 <div class="hl-card tx">
@@ -3091,6 +2832,22 @@
                   <p>煞車時產生的摩擦會帶來能量。e-POWER 油電混合系統會回收原本在煞車時散失的部分能量，再生煞車系統會將減速時的動能轉換成電能，並回送至電池。</p>
                 </div>
               </div>
+            </div> -->
+            <div class="swiper-slide s3-spec">
+              <h4 class="t has-st">動力系統技術光譜</h4>
+              <p class="st">引擎與馬達在不同電氣化階段的驅動佔比</p>
+              <picture class="sp">
+                <source media="(max-width: 767px)" srcset="./assets/img/s3/光譜Mobile.svg" />
+                <source media="(max-width: 1199px)" srcset="./assets/img/s3/光譜Table.svg" />
+                <img src="./assets/img/s3/光譜Desktop.svg" alt="動力系統技術光譜：ICE 純燃油、MHEV 純燃油、P2 HEV 並聯油電、THS 混聯油電、發電驅動 電能直驅、E:HEV 串並聯、e-POWER、BEV 純電動，由機械驅動主導到電力驅動主導" />
+              </picture>
+              <p class="best">最佳電驅化動力系統</p>
+              <ul class="ic">
+              <li><img src="./assets/img/s3/icon-fuel.svg" alt="" /><span>油耗</span></li>
+              <li><img src="./assets/img/s3/icon-eco.svg" alt="" /><span>環保</span></li>
+              <li><img src="./assets/img/s3/icon-quiet.svg" alt="" /><span>靜謐</span></li>
+              <li><img src="./assets/img/s3/icon-performance.svg" alt="" /><span>性能</span></li>
+              </ul>
             </div>
             <div class="swiper-slide s3-drive">
               <h4 class="t has-st">頂級純電駕馭體驗</h4>
@@ -3110,29 +2867,6 @@
                 <li>CMF-C 底盤操控</li>
               </ul>
             </div>
-            <div class="swiper-slide s3-spec">
-              <h4 class="t has-st">動力系統技術光譜</h4>
-              <p class="st">引擎與馬達在不同電氣化階段的驅動佔比</p>
-              <ul class="lb">
-              <li><b>ICE</b> <span>純燃油</span></li>
-              <li><b>MHEV</b> <span>純燃油</span></li>
-              <li><b>P2 HEV</b> <span>並聯油電</span></li>
-              <li><b>THS</b> <span>混聯油電</span></li>
-              <li><b>發電驅動</b> <span>電能直驅</span></li>
-              <li><b>E:HEV</b> <span>串並聯</span></li>
-              <li class="ep"><img src="./assets/img/s3/epower-logo-w.svg" alt="e-POWER" /></li>
-              <li><b>BEV</b> <span>純電動</span></li>
-              </ul>
-              <div class="bar"><i style="left:0.96%"></i><i style="left:12.71%"></i><i style="left:25.1%"></i><i style="left:37.48%"></i><i class="c" style="left:49.8%"></i><i style="left:62.1%"></i><i style="left:74.5%"></i><i style="left:86.9%"></i><i style="left:98.65%"></i></div>
-              <div class="ax"><span class="l">機械驅動主導</span><i></i><u></u><i></i><span class="r">電力驅動主導</span></div>
-              <p class="best">最佳電驅化動力系統</p>
-              <ul class="ic">
-              <li><img src="./assets/img/s3/icon-fuel.svg" alt="" /><span>油耗</span></li>
-              <li><img src="./assets/img/s3/icon-eco.svg" alt="" /><span>環保</span></li>
-              <li><img src="./assets/img/s3/icon-quiet.svg" alt="" /><span>靜謐</span></li>
-              <li><img src="./assets/img/s3/icon-performance.svg" alt="" /><span>性能</span></li>
-              </ul>
-            </div>
           </div>
         </div>
         <button class="arr r" aria-label="下一頁"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -3148,165 +2882,141 @@
     <div class="swiper" id="sw">
       <div class="swiper-wrapper" id="wrap">
         <div class="swiper-slide" data-i="0">
-          <div class="tab">
-            <i class="wing l"><b><u></u></b></i>
-            <i class="wing r"><b><u></u></b></i>
-            <b class="tn">e-POWER</b>
-            <span class="tz">100%純電驅動</span>
-          </div>
           <div class="card">
             <div class="video" data-t="0">
               <video src="./assets/video/GT-R 賽道基因.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <div class="cap">
+              <b class="tn">e-POWER</b>
+              <span class="tz">100%純電驅動</span>
             </div>
             <p>由電動馬達全程驅動車輪，引擎專責發電。無需外接充電，即可感受電驅加速的流暢與直接。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="1">
-          <div class="tab">
-            <i class="wing l"><b><u></u></b></i>
-            <i class="wing r"><b><u></u></b></i>
-            <b class="tn">e-Pedal</b>
-            <span class="tz">電子油門煞車整合控制系統</span>
-          </div>
           <div class="card">
             <div class="video" data-t="1">
               <video src="./assets/video/行車安全提醒.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <div class="cap">
+              <b class="tn">e-Pedal</b>
+              <span class="tz">電子油門煞車整合控制系統</span>
             </div>
             <p>以油門踏板掌握加速與減速，鬆開踏板即可啟動回生減速。讓走走停停的城市節奏，依然平順從容。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="2">
-          <div class="tab">
-            <i class="wing l"><b><u></u></b></i>
-            <i class="wing r"><b><u></u></b></i>
-            <b class="tn">6大充放電</b>
-          </div>
           <div class="card">
             <div class="video" data-t="2">
               <video src="./assets/video/雙重動力魅力.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <div class="cap">
+              <b class="tn">6大充放電</b>
             </div>
             <p>依行駛狀況與電池狀態，智慧調配動力輸出與電能回收，兼顧行駛需求與電池管理。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="3">
-          <div class="tab">
-            <i class="wing l"><b><u></u></b></i>
-            <i class="wing r"><b><u></u></b></i>
-            <b class="tn">e-4ORCE</b>
-            <span class="tz">電子四驅穩定系統</span>
-          </div>
           <div class="card">
             <div class="video" data-t="3">
               <video src="./assets/video/雙重動力魅力.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <div class="cap">
+              <b class="tn">e-4ORCE</b>
+              <span class="tz">電子四驅穩定系統</span>
             </div>
             <p>透過前後馬達與四輪制動的即時協調，為加速、轉向與減速帶來穩定而細膩的操控感受。<span class="only">(X-TRAIL 4WD專屬)</span></p>
           </div>
         </div>
         <div class="swiper-slide" data-i="4">
-          <div class="tab">
-            <i class="wing l"><b><u></u></b></i>
-            <i class="wing r"><b><u></u></b></i>
-            <b class="tn">e-Drive</b>
-            <span class="tz">電動驅動技術</span>
-          </div>
           <div class="card">
             <div class="video" data-t="4">
               <video src="./assets/video/GT-R 賽道基因.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <div class="cap">
+              <b class="tn">e-Drive</b>
+              <span class="tz">電動驅動技術</span>
             </div>
             <p>以電驅科技整合動力與控制，將每一次加速化為流暢、精準的行進體驗。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="5">
-          <div class="tab">
-            <i class="wing l"><b><u></u></b></i>
-            <i class="wing r"><b><u></u></b></i>
-            <b class="tn">5-in-1引擎</b>
-          </div>
           <div class="card">
             <div class="video" data-t="5">
               <video src="./assets/video/行車安全提醒.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <div class="cap">
+              <b class="tn">5-in-1引擎</b>
             </div>
             <p>由電動馬達全程驅動車輪，引擎專責發電。無需外接充電，即可感受電驅加速的流暢與直接。<span class="only">(QASHQAI專屬)</span></p>
           </div>
         </div>
         <div class="swiper-slide" data-i="0">
-          <div class="tab">
-            <i class="wing l"><b><u></u></b></i>
-            <i class="wing r"><b><u></u></b></i>
-            <b class="tn">e-POWER</b>
-            <span class="tz">100%純電驅動</span>
-          </div>
           <div class="card">
             <div class="video" data-t="0">
               <video src="./assets/video/GT-R 賽道基因.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <div class="cap">
+              <b class="tn">e-POWER</b>
+              <span class="tz">100%純電驅動</span>
             </div>
             <p>由電動馬達全程驅動車輪，引擎專責發電。無需外接充電，即可感受電驅加速的流暢與直接。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="1">
-          <div class="tab">
-            <i class="wing l"><b><u></u></b></i>
-            <i class="wing r"><b><u></u></b></i>
-            <b class="tn">e-Pedal</b>
-            <span class="tz">電子油門煞車整合控制系統</span>
-          </div>
           <div class="card">
             <div class="video" data-t="1">
               <video src="./assets/video/行車安全提醒.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <div class="cap">
+              <b class="tn">e-Pedal</b>
+              <span class="tz">電子油門煞車整合控制系統</span>
             </div>
             <p>以油門踏板掌握加速與減速，鬆開踏板即可啟動回生減速。讓走走停停的城市節奏，依然平順從容。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="2">
-          <div class="tab">
-            <i class="wing l"><b><u></u></b></i>
-            <i class="wing r"><b><u></u></b></i>
-            <b class="tn">6大充放電</b>
-          </div>
           <div class="card">
             <div class="video" data-t="2">
               <video src="./assets/video/雙重動力魅力.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <div class="cap">
+              <b class="tn">6大充放電</b>
             </div>
             <p>依行駛狀況與電池狀態，智慧調配動力輸出與電能回收，兼顧行駛需求與電池管理。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="3">
-          <div class="tab">
-            <i class="wing l"><b><u></u></b></i>
-            <i class="wing r"><b><u></u></b></i>
-            <b class="tn">e-4ORCE</b>
-            <span class="tz">電子四驅穩定系統</span>
-          </div>
           <div class="card">
             <div class="video" data-t="3">
               <video src="./assets/video/雙重動力魅力.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <div class="cap">
+              <b class="tn">e-4ORCE</b>
+              <span class="tz">電子四驅穩定系統</span>
             </div>
             <p>透過前後馬達與四輪制動的即時協調，為加速、轉向與減速帶來穩定而細膩的操控感受。<span class="only">(X-TRAIL 4WD專屬)</span></p>
           </div>
         </div>
         <div class="swiper-slide" data-i="4">
-          <div class="tab">
-            <i class="wing l"><b><u></u></b></i>
-            <i class="wing r"><b><u></u></b></i>
-            <b class="tn">e-Drive</b>
-            <span class="tz">電動驅動技術</span>
-          </div>
           <div class="card">
             <div class="video" data-t="4">
               <video src="./assets/video/GT-R 賽道基因.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <div class="cap">
+              <b class="tn">e-Drive</b>
+              <span class="tz">電動驅動技術</span>
             </div>
             <p>以電驅科技整合動力與控制，將每一次加速化為流暢、精準的行進體驗。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="5">
-          <div class="tab">
-            <i class="wing l"><b><u></u></b></i>
-            <i class="wing r"><b><u></u></b></i>
-            <b class="tn">5-in-1引擎</b>
-          </div>
           <div class="card">
             <div class="video" data-t="5">
               <video src="./assets/video/行車安全提醒.mp4" muted loop playsinline preload="metadata"></video>
+            </div>
+            <div class="cap">
+              <b class="tn">5-in-1引擎</b>
             </div>
             <p>由電動馬達全程驅動車輪，引擎專責發電。無需外接充電，即可感受電驅加速的流暢與直接。<span class="only">(QASHQAI專屬)</span></p>
           </div>
@@ -3484,7 +3194,6 @@
 
   <div class="side-btn" id="side-btn">
     <a href="#" id="btn-reserve"><img src="./assets/img/icon/car_btn.svg" alt="" /><span>預約試乘</span></a>
-    <a href="https://event.nissan.com.tw/Qashqai_spec" target="_blank" id="btn-spec"><img src="./assets/img/icon/reserve_btn.svg" alt="" /><span class="sp-d">規格配備表</span><span class="sp-m">規配表</span></a>
   </div>
 
   <script>
@@ -3563,8 +3272,7 @@
 
       const isMobilePortrait = () =>
         window.innerWidth <= 1199;
-      const getChosenSection = () =>
-        isMobilePortrait() && ePowerSection ? ePowerSection : tvcSection;
+      const getChosenSection = () => ePowerSection;
 
       const handleScrollToggles = () => {
         const chosen = getChosenSection();
@@ -3598,7 +3306,7 @@
           );
         }
 
-        const sidePassed = rect.top <= window.innerHeight * (isMobilePortrait() ?  1 : 0.25);
+        const sidePassed = rect.top <= window.innerHeight * 0.25;
         if (sideBtn) sideBtn.classList.toggle("show", sidePassed);
       };
 
@@ -3625,6 +3333,10 @@
             n = document.getElementById("nav").getBoundingClientRect();
           dot.style.left = r.left + r.width / 2 - n.left + "px";
         }
+        function fitDepth(s) {
+          var sl = s.slides[s.activeIndex] || s.slides[0];
+          if (sl) s.params.coverflowEffect.depth = sl.offsetWidth * 0.383;
+        }
         var sw;
         sw = new Swiper("#sw", {
           effect: "coverflow",
@@ -3638,17 +3350,22 @@
           slideToClickedSlide: true,
           keyboard: { enabled: true },
           coverflowEffect: {
-            rotate: -20,
-            stretch: 0,
-            depth: 80,
+            rotate: -50,
+            stretch: "11.8%",
+            depth: 300,
             modifier: 1,
-            scale: 0.85,
+            scale: 1,
             slideShadows: false,
           },
           on: {
             init: function (s) {
+              fitDepth(s);
               sync(s);
               playActive();
+            },
+            resize: function (s) {
+              fitDepth(s);
+              s.setTranslate(s.translate);
             },
             slideChange: function (s) {
               sync(s);
@@ -3760,8 +3477,16 @@
           rewind: true,
           speed: 500,
           initialSlide: 0,
+          on: {
+            slideChange: function (s) { markNarrow(s); },
+          },
         });
         var hl = document.getElementById("s3hl");
+        function markNarrow(s) {
+          var sl = s.slides[s.activeIndex];
+          hl.classList.toggle("nr", !!sl && (sl.classList.contains("s3-epower") || sl.classList.contains("s3-tech")));
+        }
+        markNarrow(s3);
         hl.querySelector(".arr.l").onclick = function () {
           s3.slidePrev();
         };
@@ -3779,7 +3504,7 @@
         var band = document.getElementById("band6");
         var opts = {
           slidesPerView: 1,
-          spaceBetween: 36,
+          spaceBetween: (window.innerWidth < 768 ? 36 : 24),
           breakpoints: {
             768: { slidesPerView: 2 },
             1200: { slidesPerView: 3 },
