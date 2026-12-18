@@ -1287,6 +1287,7 @@
       margin-top: 0px;
       padding: 80px 30px;
       background: #101918;
+      transition: background-color 0.6s ease;
     }
 
     .band6::after {
@@ -1300,14 +1301,12 @@
       background-size: cover;
     }
 
-
     .band6.x {
       background: #23190E;
     }
     .band6.x::after {
       mix-blend-mode: Luminosity;
     }
-
 
     .s6w {
       display: flex;
@@ -1322,10 +1321,29 @@
       min-width: 0;
       margin: 0;
       padding: 16px;
+      transition: opacity 0.25s ease;
     }
 
     .s6w .swiper[hidden] {
       display: none;
+    }
+
+    .s6w .swiper.is-fading {
+      opacity: 0;
+    }
+
+    .s6w .swiper.is-entering .swiper-slide {
+      animation: s6-in 0.5s ease var(--s6-d, 0s) both;
+    }
+
+    @keyframes s6-in {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
     }
 
     .s6a {
@@ -3580,8 +3598,9 @@
         document.getElementById("s6n").onclick = function () {
           sets[cur].sw.slideNext();
         };
-        function show(k) {
-          cur = k;
+        var fadeTimer;
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function swap(k) {
           Object.keys(sets).forEach(function (n) {
             var on = n === k;
             sets[n].el.hidden = !on;
@@ -3593,6 +3612,33 @@
           });
           sets[k].sw.update();
           sets[k].sw.slideTo(0, 0);
+        }
+        // 切換車型：目前內容淡出後，新卡片依序淡入
+        function show(k) {
+          if (k === cur) return;
+          var from = sets[cur].el, to = sets[k].el;
+          cur = k;
+          clearTimeout(fadeTimer);
+          if (reduceMotion) {
+            swap(k);
+            return;
+          }
+          Object.keys(sets).forEach(function (n) {
+            sets[n].el.classList.remove("is-fading", "is-entering");
+          });
+          from.classList.add("is-fading");
+          fadeTimer = setTimeout(function () {
+            from.classList.remove("is-fading");
+            swap(k);
+            // 新內容的卡片依序柔和淡入
+            to.querySelectorAll(".swiper-slide").forEach(function (s, i) {
+              s.style.setProperty("--s6-d", Math.min(i, 4) * 0.08 + "s");
+            });
+            to.classList.add("is-entering");
+            fadeTimer = setTimeout(function () {
+              to.classList.remove("is-entering");
+            }, 900);
+          }, 250);
         }
         document.querySelectorAll(".cb").forEach(function (b) {
           b.addEventListener("click", function () {
