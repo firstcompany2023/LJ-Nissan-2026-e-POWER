@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css" />
   <script src="./assets/js/tailwindcss.js"></script>
   <script src="./assets/js/swiper-bundle.min.js"></script>
-  <!-- <version>20261216000000001</version> -->
+  <!-- <version>20261221000000001</version> -->
 </head>
 
 <body>
@@ -319,6 +319,7 @@
       padding: 20px;
       background: #FFFFFFE5;
       box-shadow: 0px 0px 20px 0px #00000040;
+      margin-top: 10px;
     }
 
     #mobile-dropdown-menu .mobile-menu-link {
@@ -444,7 +445,7 @@
 
     #section-tvc-s2 {
       background: url("./assets/img/tvc/Ellipse 6.svg") center center / 100% 100% no-repeat, linear-gradient(180deg, #8da8b3 0%, #e3e9eb 100%);
-      padding: 158px 0 134px;
+      padding: 150px 0;
       overflow: hidden;
       text-align: center;
     }
@@ -481,10 +482,19 @@
       top: 0;
       margin: auto;
       width: 100%;
-      max-width: 1350px;
-      height: 5px;
+      height: 0.2vw;
       background: linear-gradient(90deg, rgba(194, 167, 136, 0) 0%, #c2a788 53%, rgba(194, 167, 136, 0) 100%);
-      box-shadow: 0 0 10px #ffffff;
+    }
+
+    #section-tvc-s2 .top-line::after {
+      content: '';
+      display: block;
+      width: 100%;
+      opacity: 0.8;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.00) 0%, #FFF 53%, rgba(255, 255, 255, 0.00) 100%);
+      height: 0.6vw;
+      position: absolute;
+      top: 100%;
     }
 
     #section-tvc-s2 > * {
@@ -558,8 +568,12 @@
     }
 
     #sw .swiper-slide:not(.swiper-slide-active) .video::after {
-      opacity: 0.3;
+      opacity: 0.7;
     }
+
+    #sw .swiper-slide:not(.swiper-slide-active) .card {
+      filter: blur(1px);
+    } 
 
     .card .video video {
       display: block;
@@ -618,7 +632,7 @@
     .nav {
       display: flex;
       justify-content: center;
-      margin-top: 89px;
+      margin-top: 60px;
       position: relative;
       gap: 64px;
     }
@@ -1854,16 +1868,12 @@
         display: none !important;
       }
 
-      #mobile-header {
-        background: none;
-      }
-
       #mobile-header::before {
         content: "";
         position: absolute;
         inset: 0;
         z-index: -1;
-        background: linear-gradient(90deg, rgba(6, 17, 18, 0.56) 0%, rgba(6, 17, 18, 0) 100%);
+        background: #0A0F0D;
         opacity: 1;
         transition: opacity 0.3s ease;
         pointer-events: none;
@@ -1881,7 +1891,7 @@
 
       /* S2 TVC 影音輪播 */
       #section-tvc-s2 {
-        padding: 196px 0 171px;
+        padding: 150px 0;
       }
 
       #section-tvc-s2:before {
@@ -1925,7 +1935,7 @@
 
       .nav {
         gap: 62px;
-        margin-top: 56px;
+        margin-top: 40px;
       }
 
       /* S3 e-POWER */
@@ -2262,9 +2272,6 @@
       }
 
       /* 頁首導航 */
-      #mobile-header {
-        background: none;
-      }
 
       #mobile-header::before {
         content: "";
@@ -2428,7 +2435,7 @@
       }
 
       .light {
-        padding: 42px 15px 39px;
+        padding: 60px 15px;
       }
 
       .light h4.t {
@@ -2441,7 +2448,7 @@
       }
 
       .hl {
-        gap: 33px 20px;
+        gap: 60px 20px;
         justify-content: center;
         flex-wrap: wrap;
       }
@@ -2823,7 +2830,7 @@
         </a>
       </div>
       <div id="mobile-dropdown-menu" class="hidden absolute top-full left-3 bg-[#0A0A0A]/85 z-[150] px-6 py-8">
-        <nav class="flex flex-col gap-y-6">
+        <nav class="flex flex-col">
           <a href="#section-epower-s3"
             class="mobile-menu-link text-base font-normal transition-colors duration-300 block text-center hover:brightness-125">e-POWER <span class="block text-xs">100% 純電驅動</span></a>
           <a href="#section-tvc-s2"
