@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css" />
   <script src="./assets/js/tailwindcss.js"></script>
   <script src="./assets/js/swiper-bundle.min.js"></script>
-  <!-- <version>20261221000000001</version> -->
+  <!-- <version>20261221000000002</version> -->
 </head>
 
 <body>
@@ -1369,6 +1369,16 @@
       border: 0;
       background: none;
       cursor: pointer;
+    }
+
+    .s6a.is-off {
+      visibility: hidden;
+    }
+
+    .s6a:disabled {
+      opacity: 0.1;
+      cursor: default;
+      pointer-events: none;
     }
 
     .s6a img {
@@ -3222,7 +3232,8 @@
           <img src="./assets/img/icon/plus.svg" alt="" />
         </button>
         <div class="a">
-          <b></b>
+          <b>車輪全程由馬達驅動，引擎只負責發電。</b>
+          引擎不直接帶動車輪，大部分時間可以安靜停機；只有在電池電量偏低、需要較大動力，或空調等用電需求增加時才會啟動發電。系統也會盡量在路噪較大時運轉引擎，讓車內維持安靜舒適。
         </div>
       </div>
       <div class="fi">
@@ -3241,7 +3252,8 @@
           <img src="./assets/img/icon/plus.svg" alt="" />
         </button>
         <div class="a">
-          <b></b>
+          <b>由馬達直接驅動，沒有傳統多段式變速箱。</b>
+          e-POWER 透過減速齒輪將馬達動力傳至車輪，沒有換檔頓挫，結構也更單純。日常保養項目與一般汽油車相近，依原廠建議定期回廠即可；保固內容請以原廠公告為準，詳情歡迎洽詢各地經銷據點。
         </div>
       </div>
       <div class="fi">
@@ -3593,18 +3605,33 @@
             768: { slidesPerView: 2 },
             1200: { slidesPerView: 3 },
           },
+          on: {
+            slideChange: function () { updNav(); },
+            resize: function () { updNav(); },
+          },
         };
         var sets = {
           q: { el: document.getElementById("sw6"), sw: new Swiper("#sw6", opts) },
           x: { el: document.getElementById("sw6x"), sw: new Swiper("#sw6x", opts) },
         };
         var cur = "q";
-        document.getElementById("s6p").onclick = function () {
+        var prev = document.getElementById("s6p"), next = document.getElementById("s6n");
+        function updNav() {
+          if (!sets) return;
+          var sw = sets[cur].sw;
+          var off = sw.isLocked;
+          prev.classList.toggle("is-off", off);
+          next.classList.toggle("is-off", off);
+          prev.disabled = off || sw.isBeginning;
+          next.disabled = off || sw.isEnd;
+        }
+        prev.onclick = function () {
           sets[cur].sw.slidePrev();
         };
-        document.getElementById("s6n").onclick = function () {
+        next.onclick = function () {
           sets[cur].sw.slideNext();
         };
+        updNav();
         var fadeTimer;
         var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         function swap(k) {
@@ -3619,6 +3646,7 @@
           });
           sets[k].sw.update();
           sets[k].sw.slideTo(0, 0);
+          updNav();
         }
         // 切換車型：目前內容淡出後，新卡片依序淡入
         function show(k) {
