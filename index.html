@@ -24,7 +24,6 @@
   <script src="./assets/js/swiper-bundle.min.js"></script>
   <!-- <version>20261224000000001</version> -->
 
-
   <!-- Google Tag Manager -->
   <script>
     (function (w, d, s, l, i) {
@@ -633,17 +632,18 @@
       letter-spacing: 0.1em;
     }
 
+    .card .cap .only {
+      font-size: min(24px, 1.25vw);
+      letter-spacing: 0.25em;
+      color: #136093;
+    }
+
     .card p {
       margin: min(34px, 1.77vw) 0 0;
       font-size: min(30px, 1.56vw);
       line-height: 1.5;
       color: rgba(81, 107, 117, 0.8);
       text-align: left;
-    }
-
-    .card p .only {
-      color: rgba(19, 96, 147, 0.8);
-      margin-left: .25em;
     }
 
     .nav {
@@ -829,7 +829,7 @@
       min-width: 0;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      align-items: start;
+      align-items: stretch;
       gap: 25px;
     }
 
@@ -843,34 +843,47 @@
       overflow: hidden;
       text-align: left;
       transition: 0.35s;
+      display: flex;
+      flex-direction: column;
     }
 
     .hl-card.on {
       border-color: transparent;
-      background: linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(180deg, #173f35 0%, #3ca58b 100%) border-box;
+      background: linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(180deg, #00a0df 0%, #83c8e3 100%) border-box;
       box-shadow: 0 12px 28px rgba(23, 63, 53, .3);
     }
 
     .hl-card h5 {
-      height: 66px;
       min-height: 0;
       box-sizing: border-box;
       margin: -8px -8px 8px -8px;
-      padding: 12px 24px 12px 24px;
+      padding: 20px clamp(15px, 1.25vw, 24px);
       border-radius: 14px 0 0 0;
       background: linear-gradient(90deg, #ececec 0%, rgba(237, 237, 237, 0) 100%);
-      color: #626262;
-      font-size: 28px;
-      font-weight: 400;
-      line-height: 42px;
+      color: #231815;
+      font-size: clamp(18px, 1.46vw, 28px);
+      font-weight: 700;
+      line-height: 30px;
       letter-spacing: 1px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      white-space: nowrap;
+    }
+
+    .hl-card h5 small {
+      font-size: clamp(14px, 1.04vw, 20px);
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: 1px;
+      color: #626262;
+      white-space: nowrap;
     }
 
     .hl-card h5 img {
       display: block;
-      height: 30px;
+      height: clamp(18px, 1.46vw, 28px);
       width: auto;
       filter: none;
     }
@@ -880,6 +893,25 @@
       display: block;
       border-radius: 0;
       background: #fff;
+      clip-path: inset(0 0.3% 0 0);
+    }
+
+    .hl-card .fl {
+      display: flex;
+      align-items: center;
+      min-height: 74px;
+      margin: auto -8px -8px;
+      padding: 10px clamp(15px, 2.08vw, 40px);
+      border-radius: 0 0 14px 14px;
+      background: linear-gradient(90deg, #565656 0%, #b6aa9c 100%);
+      color: #ffffff;
+      font-size: clamp(14px, 0.94vw, 18px);
+      line-height: 1.5;
+      letter-spacing: 0;
+    }
+
+    .hl-card.on .fl {
+      background: linear-gradient(90deg, #0c3d50 0%, #3793b7 100%);
     }
 
     .arr {
@@ -979,6 +1011,7 @@
 
     .hl-card.on img.m {
       border-radius: 10px;
+      clip-path: inset(0 0.3% 0 0 round 10px);
     }
 
     .light h4.t .br-m {
@@ -1982,6 +2015,10 @@
         font-size: 1.79vw;
       }
 
+      .card .cap .only {
+        font-size: 1.43vw;
+      }
+
       .card p {
         margin-top: 2.03vw;
         font-size: 1.79vw;
@@ -2023,7 +2060,18 @@
 
       .hl-card h5 {
         font-size: 18px;
-        height: 45px;
+        padding: 13px 24px;
+        line-height: 18px;
+      }
+
+      .hl-card h5 small {
+        font-size: 14px;
+      }
+
+      .hl-card .fl {
+        min-height: 0;
+        padding: 10px 15px;
+        font-size: 14px;
       }
 
       .hl-card h5 img {
@@ -2446,13 +2494,14 @@
         letter-spacing: 0.05em;
       }
 
+      .card .cap .only {
+        flex-basis: 100%;
+        font-size: 12px;
+      }
+
       .card p {
         margin-top: 12px;
         font-size: 13px;
-      }
-
-      .card p .only {
-        color: rgba(108, 191, 247, 0.8);
       }
 
       .nav {
@@ -2535,7 +2584,18 @@
 
       .hl-card h5 {
         font-size: 18px;
-        height: 45px;
+        padding: 13px 24px;
+        line-height: 18px;
+      }
+
+      .hl-card h5 small {
+        font-size: 14px;
+      }
+
+      .hl-card .fl {
+        min-height: 0;
+        padding: 10px 15px;
+        font-size: 14px;
       }
 
       .hl-card h5 img {
@@ -2961,18 +3021,22 @@
               <h4 class="t">e-POWER與<br class="br-m" />其他動力系統差異</h4>
               <div class="hl-track">
                 <div class="hl-card">
-                  <h5>純電動車</h5>
+                  <h5>純電動車<small>零排放純電駕馭</small></h5>
                   <img class="m" src="./assets/img/epower/動力-純電動車.gif" alt="純電動車" />
+                  <p class="fl">電池 → 逆變器 → 電動馬達 → 車輪</p>
                 </div>
                 <div class="hl-card on">
                   <h5>
                     <img src="./assets/img/s3/epower-logo.svg" alt="e-POWER" />
+                    <small>免充電的純電體驗</small>
                   </h5>
                   <img class="m" src="./assets/img/epower/動力-e-POWER.gif" alt="e-POWER" />
+                  <p class="fl">引擎/發電機 → 電池 → 逆變器 → 電動馬達 → 車輪</p>
                 </div>
                 <div class="hl-card">
-                  <h5>油電混合車</h5>
+                  <h5>油電混合車<small>油電切換的雙動能</small></h5>
                   <img class="m" src="./assets/img/epower/動力-油電混合車.gif" alt="油電混合車" />
+                  <p class="fl">引擎 → 變速箱 → 車輪<br />電池 → 逆變器 → 電動馬達 → 車輪</p>
                 </div>
               </div>
             </div>
@@ -3067,8 +3131,9 @@
             <div class="cap">
               <b class="tn">e-4ORCE</b>
               <span class="tz">電子四驅穩定系統</span>
+              <span class="only">X-TRAIL 4WD專屬</span>
             </div>
-            <p>透過前後馬達與四輪制動的即時協調，為加速、轉向與減速帶來穩定而細膩的操控感受。<span class="only">(X-TRAIL 4WD專屬)</span></p>
+            <p>透過前後馬達與四輪制動的即時協調，為加速、轉向與減速帶來穩定而細膩的操控感受。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="4">
@@ -3090,8 +3155,9 @@
             </div>
             <div class="cap">
               <b class="tn">5-in-1引擎</b>
+              <span class="only">QASHQAI專屬</span>
             </div>
-            <p>由電動馬達全程驅動車輪，引擎專責發電。無需外接充電，即可感受電驅加速的流暢與直接。<span class="only">(QASHQAI專屬)</span></p>
+            <p>由電動馬達全程驅動車輪，引擎專責發電。無需外接充電，即可感受電驅加速的流暢與直接。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="0">
@@ -3137,8 +3203,9 @@
             <div class="cap">
               <b class="tn">e-4ORCE</b>
               <span class="tz">電子四驅穩定系統</span>
+              <span class="only">X-TRAIL 4WD專屬</span>
             </div>
-            <p>透過前後馬達與四輪制動的即時協調，為加速、轉向與減速帶來穩定而細膩的操控感受。<span class="only">(X-TRAIL 4WD專屬)</span></p>
+            <p>透過前後馬達與四輪制動的即時協調，為加速、轉向與減速帶來穩定而細膩的操控感受。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="4">
@@ -3160,8 +3227,9 @@
             </div>
             <div class="cap">
               <b class="tn">5-in-1引擎</b>
+              <span class="only">QASHQAI專屬</span>
             </div>
-            <p>由電動馬達全程驅動車輪，引擎專責發電。無需外接充電，即可感受電驅加速的流暢與直接。<span class="only">(QASHQAI專屬)</span></p>
+            <p>由電動馬達全程驅動車輪，引擎專責發電。無需外接充電，即可感受電驅加速的流暢與直接。</p>
           </div>
         </div>
       </div>
