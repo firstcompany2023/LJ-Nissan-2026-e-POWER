@@ -1748,10 +1748,24 @@
     }
 
     .halo {
+      position: relative;
       width: 100%;
       height: 100%;
       background: var(--halo-svg) center / contain no-repeat;
       transform-origin: center;
+    }
+
+    /* 光球邊緣掃光 */
+    .halo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(255, 255, 255, 0) 0deg, rgba(255, 255, 255, .4) 40deg, #ffffff 66deg, rgba(255, 255, 255, 0) 90deg, rgba(255, 255, 255, 0) 360deg);
+      -webkit-mask: radial-gradient(closest-side, transparent 62%, #000 71%, #000 79%, transparent 90%);
+      mask: radial-gradient(closest-side, transparent 62%, #000 71%, #000 79%, transparent 90%);
+      filter: blur(4px) drop-shadow(0 0 12px rgba(255, 255, 255, .9));
+      opacity: 0;
     }
 
     .lockup {
@@ -1784,7 +1798,8 @@
       font-weight: 400;
       font-size: var(--tag-size);
       line-height: 2;
-      letter-spacing: var(--tag-size);
+      letter-spacing: calc(var(--tag-size) * .4);
+      padding-left: calc(var(--tag-size) * .4);
       text-align: center;
       white-space: nowrap;
       opacity: 0;
@@ -1796,6 +1811,10 @@
 
     .playing .halo {
       animation: halo-enter var(--enter) cubic-bezier(.18,.62,.26,1) both, halo-exit var(--exit) cubic-bezier(.6,0,.85,.35) var(--leave-at) forwards;
+    }
+
+    .playing .halo::after {
+      animation: halo-sweep calc(var(--enter) * .5 + var(--hold)) cubic-bezier(.45,0,.35,1) calc(var(--enter) * .5) both;
     }
 
     .playing .letter {
@@ -1831,6 +1850,23 @@
       100% {
         transform: scale(1);
         opacity: 1;
+      }
+    }
+
+    @keyframes halo-sweep {
+      0% {
+        transform: rotate(-120deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: rotate(240deg);
+        opacity: 0;
       }
     }
 
@@ -1896,6 +1932,10 @@
 
       .playing .lockup {
         animation-name: reduced-exit;
+      }
+
+      .playing .halo::after {
+        animation: none;
       }
     }
 
@@ -2915,7 +2955,7 @@
   </noscript>
   <!-- End Google Tag Manager (noscript) -->
 
-  <div class="intro" id="loading" role="img" aria-label="e-POWER 跨世代電驅哲學">
+  <div class="intro" id="loading" role="img" aria-label="e-POWER NISSAN 品牌獨家 世界唯一">
     <div class="intro-bg" aria-hidden="true"></div>
     <div class="halo-center" aria-hidden="true"><div class="halo"></div></div>
     <div class="lockup" aria-hidden="true">
@@ -2928,7 +2968,7 @@
         <span class="letter" style="--left:71.1%;--right:14.8%;--start:.42"></span>
         <span class="letter" style="--left:85.5%;--right:0%;--start:.49"></span>
       </div>
-      <p class="tagline">跨世代電驅哲學</p>
+      <p class="tagline">NISSAN 品牌獨家 世界唯一</p>
     </div>
   </div>
 
