@@ -1397,26 +1397,70 @@
        ========================================================================== */
 
     #section-car-s6 {
-      padding: calc(84 * var(--u)) 0;
+      padding: calc(100 * var(--u)) 0;
       overflow: hidden;
     }
 
     .lu-cars {
       display: grid;
-      grid-template-columns: repeat(2, calc(500 * var(--u)));
+      grid-template-columns: repeat(2, calc(530 * var(--u)));
       justify-content: center;
-      gap: calc(132 * var(--u));
+      gap: calc(200 * var(--u));
       color: var(--ink);
     }
 
-    .lu-spec {
-      display: grid;
-      grid-template-rows: 1fr;
-      transition: grid-template-rows 0.9s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.6s ease;
+    .lu-car {
+      --stage: url(./assets/img/lineup/stage-q.png);
     }
 
+    .lu-car:nth-child(2) {
+      --stage: url(./assets/img/lineup/stage-x.png);
+    }
+
+    /* 規格區留在原位，捲動時由車款區塊往上蓋住並淡出（數值由 JS 依捲動進度寫入） */
     .lu-spec > div {
-      overflow: hidden;
+      transform-origin: 50% 0;
+    }
+
+    .lu-body {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 選取中車款的展示台 */
+    .lu-body::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      left: 50%;
+      bottom: calc(-46 * var(--u));
+      width: calc(729 * var(--u));
+      height: calc(201 * var(--u));
+      background: var(--stage) center / 100% 100% no-repeat;
+      opacity: 0;
+      transform: translateX(-50%);
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    .lu-car.on .lu-body::before {
+      opacity: 1;
+    }
+
+    .lu-pick {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      padding: 0;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .lu-pick:focus-visible {
+      outline: 2px solid var(--sky);
+      outline-offset: 4px;
     }
 
     .lu-spec h4 {
@@ -1446,7 +1490,7 @@
       display: flex;
       align-items: center;
       gap: calc(10 * var(--u));
-      margin: calc(10 * var(--u)) 0 0;
+      margin: calc(13 * var(--u)) 0 0;
       font-size: max(12px, calc(15 * var(--u)));
       font-weight: 700;
       line-height: 1.5;
@@ -1463,12 +1507,32 @@
       display: flex;
       align-items: center;
       gap: calc(20 * var(--u));
-      margin-top: calc(10 * var(--u));
+      margin-top: calc(18 * var(--u));
     }
 
     .lu-spec .eg-row img {
       flex: none;
       width: calc(152 * var(--u));
+    }
+
+    /* 進入此屏時引擎圖由大縮小並淡入 */
+    .lu-car.rv .eg-row img {
+      opacity: 0;
+    }
+
+    .lu-car.rv.in .eg-row img {
+      animation: lu-engine 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--rv-d, 0s) + 0.25s) both;
+    }
+
+    @keyframes lu-engine {
+      from {
+        opacity: 0;
+        transform: scale(1.6);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
     }
 
     .lu-spec dl {
@@ -1480,8 +1544,8 @@
 
     .lu-spec dl div {
       display: flex;
-      padding: calc(9 * var(--u)) 0;
-      border-bottom: 1px solid rgba(17, 29, 39, 0.12);
+      padding: calc(9 * var(--u)) 0 calc(10 * var(--u));
+      background: linear-gradient(90deg, rgba(33, 54, 67, 0.15) 50%, transparent 0) left bottom / 4px 1px repeat-x;
     }
 
     .lu-spec dt {
@@ -1498,15 +1562,22 @@
       position: relative;
       z-index: 2;
       height: max(11px, calc(14 * var(--u)));
-      margin-top: calc(22 * var(--u));
+      margin-top: calc(70 * var(--u));
     }
 
     .lu-img {
+      position: relative;
+      z-index: 1;
       display: block;
-      width: calc(735 * var(--u));
+      width: calc(530 * var(--u));
       max-width: none;
-      margin: calc(-70 * var(--u)) 0 calc(-64 * var(--u)) calc(-117 * var(--u));
+      margin: calc(-14 * var(--u)) 0;
       pointer-events: none;
+    }
+
+    .lu-car:nth-child(2) .lu-img {
+      width: calc(502 * var(--u));
+      margin: calc(-11 * var(--u)) auto calc(3 * var(--u));
     }
 
     .lu-btn {
@@ -1514,7 +1585,7 @@
       z-index: 2;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: calc(20 * var(--u));
+      gap: calc(10 * var(--u));
     }
 
     .lu-btn a {
@@ -1529,7 +1600,7 @@
       white-space: nowrap;
       text-decoration: none;
       background: rgba(255, 255, 255, 0.3);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.5);
       transition: background-color 0.3s, box-shadow 0.3s;
     }
 
@@ -1545,25 +1616,20 @@
     }
 
     .lu-vd {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      transition: grid-template-rows 0.9s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.6s ease 0.2s;
-    }
-
-    .lu-vd > div {
-      overflow: hidden;
+      position: relative;
+      z-index: 1;
     }
 
     .lu-vd .s6w {
       position: relative;
-      margin: calc(56 * var(--u)) 0 0 calc((100% - 1380 * var(--u)) / 2);
+      box-sizing: border-box;
+      width: calc(100% - 80 * var(--u));
+      margin: calc(46 * var(--u)) auto 0;
+      padding: calc(31 * var(--u)) calc(81 * var(--u)) calc(43 * var(--u));
+      background: rgba(221, 242, 242, 0.3);
+      border: 2px solid #fff;
     }
 
-    .lu.open .lu-spec {
-      grid-template-rows: 0fr;
-      opacity: 0;
-    }
 
     .lu.open .lu-vd {
       grid-template-rows: 1fr;
@@ -1571,11 +1637,24 @@
     }
 
     #sw6 {
-      overflow: visible;
+      column-gap: calc(20 * var(--u));
     }
 
     #sw6 .swiper-slide {
-      width: calc(470 * var(--u));
+      width: calc((100% - 40 * var(--u)) / 3);
+    }
+
+    .vc {
+      margin: calc(12 * var(--u)) 0 0;
+      padding: 0 calc(25 * var(--u));
+      color: var(--ink);
+      font-size: max(12px, calc(15 * var(--u)));
+      line-height: 1.45;
+      letter-spacing: 0.05em;
+    }
+
+    .vc span {
+      display: block;
     }
 
     .vi {
@@ -1595,51 +1674,47 @@
       position: absolute;
       top: 50%;
       z-index: 3;
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
       padding: 0;
       background: none;
       border: 0;
+      color: #29323d;
       cursor: pointer;
-      transform: translateY(-50%);
-      transition: opacity 0.3s;
+      transform: translate(-50%, -50%);
+      transition: color 0.3s, opacity 0.3s;
     }
 
     .s6a.l {
-      left: -60px;
+      left: calc(50 * var(--u));
     }
 
     .s6a.r {
-      right: 24px;
+      left: calc(100% - 50 * var(--u));
     }
 
-    .s6a img {
-      display: block;
-      width: 100%;
-      height: 100%;
+    .s6a svg {
+      width: max(10px, calc(15 * var(--u)));
+      height: max(20px, calc(30 * var(--u)));
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 3;
+      overflow: visible;
     }
 
-    .s6a .h {
-      display: none;
+    .s6a:hover {
+      color: #9d9d9d;
     }
 
     .s6a:disabled {
-      opacity: 0.1;
+      opacity: 0.25;
       pointer-events: none;
     }
 
     .s6a.is-off {
       visibility: hidden;
-    }
-
-    @media (hover: hover) {
-      .s6a:hover .n {
-        display: none;
-      }
-
-      .s6a:hover .h {
-        display: block;
-      }
     }
 
     /* ==========================================================================
@@ -1969,7 +2044,8 @@
       .kv-sweep,
       .s1-sw .kv-shine,
       .ep-logo::after,
-      .pt-card.on.in li.ok::before {
+      .pt-card.on.in li.ok::before,
+      .lu-car.rv.in .eg-row img {
         animation: none;
       }
 
@@ -2170,8 +2246,13 @@
       }
 
       .lu-img {
-        width: 150%;
-        margin: -12% 0 -10% -25%;
+        width: 100%;
+        margin: -3% 0;
+      }
+
+      .lu-car:nth-child(2) .lu-img {
+        width: 95%;
+        margin: -2% auto 1%;
       }
 
       .lu-btn {
@@ -2184,15 +2265,8 @@
       }
 
       .lu-vd .s6w {
-        margin: 40px 0 0 calc(var(--gut));
-      }
-
-      #sw6 .swiper-slide {
-        width: 44vw;
-      }
-
-      .s6a.r {
-        right: 12px;
+        width: var(--wrap);
+        margin: 40px auto 0;
       }
 
       /* S7 05 FAQ 與頁尾 */
@@ -2593,8 +2667,13 @@
       }
 
       .lu-img {
-        width: 140%;
-        margin: -10% 0 -9% -20%;
+        width: 100%;
+        margin: -3% 0;
+      }
+
+      .lu-car:nth-child(2) .lu-img {
+        width: 95%;
+        margin: -2% auto 1%;
       }
 
       .lu-btn {
@@ -2607,24 +2686,34 @@
       }
 
       .lu-vd .s6w {
-        margin: 36px 0 0 var(--gut);
+        width: var(--wrap);
+        margin: 36px auto 0;
+        padding: 16px 32px 20px;
+      }
+
+      #sw6 {
+        column-gap: 16px;
       }
 
       #sw6 .swiper-slide {
-        width: 76vw;
+        width: 100%;
+      }
+
+      .vc {
+        padding: 0 4px;
       }
 
       .s6a {
-        width: 36px;
-        height: 36px;
+        width: 32px;
+        height: 32px;
       }
 
       .s6a.l {
-        display: none;
+        left: 16px;
       }
 
       .s6a.r {
-        right: 8px;
+        left: calc(100% - 16px);
       }
       /* S7 05 FAQ 與頁尾 */
       #section-question-s7 {
@@ -3029,7 +3118,7 @@
     </div>
     <div class="lu" id="lu">
       <div class="lu-cars">
-        <div class="lu-car">
+        <div class="lu-car on">
           <div class="lu-spec">
             <div>
               <h4>e-POWER Q<span>節能</span></h4>
@@ -3045,12 +3134,14 @@
               </div>
             </div>
           </div>
-          <div class="lu-logo"><span class="ep-logo ep-logo--q"><img src="./assets/img/lineup/logo-qashqai.svg" alt="e-POWER QASHQAI" /></span></div>
-          <img class="lu-img" src="./assets/img/lineup/qashqai.png" alt="QASHQAI e-POWER" />
-          <div class="lu-btn">
-            <a href="#"><img src="./assets/img/icon/search.svg" alt="" />了解更多</a>
-            <a href="https://service.nissan.com.tw/testdrive" target="_blank" rel="noopener"><img src="./assets/img/icon/car_btn.svg" alt="" />預約試乘</a>
-            <a href="https://event.nissan.com.tw/Qashqai_spec/QASHQAI_OnlineSpec.pdf" target="_blank" rel="noopener"><img src="./assets/img/icon/reserve_btn.svg" alt="" />規格配備表</a>
+          <div class="lu-body">
+            <div class="lu-logo"><span class="ep-logo ep-logo--q"><img src="./assets/img/lineup/logo-qashqai.svg" alt="e-POWER QASHQAI" /></span></div>
+            <button type="button" class="lu-pick" data-car="q" aria-pressed="true" aria-label="觀看 QASHQAI e-POWER 影片"><img class="lu-img" src="./assets/img/lineup/qashqai.png" alt="QASHQAI e-POWER" /></button>
+            <div class="lu-btn">
+              <a href="#"><img src="./assets/img/icon/search.svg" alt="" />了解更多</a>
+              <a href="https://service.nissan.com.tw/testdrive" target="_blank" rel="noopener"><img src="./assets/img/icon/car_btn.svg" alt="" />預約試乘</a>
+              <a href="https://event.nissan.com.tw/Qashqai_spec/QASHQAI_OnlineSpec.pdf" target="_blank" rel="noopener"><img src="./assets/img/icon/reserve_btn.svg" alt="" />規格配備表</a>
+            </div>
           </div>
         </div>
         <div class="lu-car">
@@ -3069,35 +3160,28 @@
               </div>
             </div>
           </div>
-          <div class="lu-logo"><span class="ep-logo ep-logo--x"><img src="./assets/img/lineup/logo-xtrail.svg" alt="e-POWER X-TRAIL" /></span></div>
-          <img class="lu-img" src="./assets/img/lineup/xtrail.png" alt="X-TRAIL e-POWER" />
-          <div class="lu-btn">
-            <a href="https://new.nissan.com.tw/nissan/cars/x-trail%20e-power" target="_blank" rel="noopener"><img src="./assets/img/icon/search.svg" alt="" />了解更多</a>
-            <a href="https://service.nissan.com.tw/testdrive/?_gl=1*vup55d*_gcl_aw*R0NMLjE3OTc1MDI4ODUuQ2owS0NRaUFyWTdaQmhEcUFSSXNBT1h4MG8wcnc4STdOZFJHYjlzM1JWNWVaYm9nU3pYdXZCSWJEM2tFdl8zY2EtLWRncHI4dzMzcjROTWFBcHRxRUFMd193Y0I.*_gcl_au*MTIxMzQxNTM1MC4xNzk2NzE5NzQwLjE4NTAzMDg1NjkuMTc5ODAyNDE1OS4xNzk4MDc5ODg1*_ga*MTA5NzI4MDgxOC4xNzk2NzE5NzQw*_ga_MCZZN9G6P2*czE3OTgwNzk3NzMkbzckZzEkdDE3OTgwNzk4ODUkajE1JGwwJGgw*_ga_MJ9SQE6DW6*czE3OTgwNzk3NzMkbzckZzEkdDE3OTgwNzk4ODUkajE1JGwwJGgw&modelId=X-TRAIL%20e-POWER" target="_blank" rel="noopener"><img src="./assets/img/icon/car_btn.svg" alt="" />預約試乘</a>
-            <a href="https://new.nissan.com.tw/nissan/cars/spec/x-trail%20e-power" target="_blank" rel="noopener"><img src="./assets/img/icon/reserve_btn.svg" alt="" />規格配備表</a>
+          <div class="lu-body">
+            <div class="lu-logo"><span class="ep-logo ep-logo--x"><img src="./assets/img/lineup/logo-xtrail.svg" alt="e-POWER X-TRAIL" /></span></div>
+            <button type="button" class="lu-pick" data-car="x" aria-pressed="false" aria-label="觀看 X-TRAIL e-POWER 影片"><img class="lu-img" src="./assets/img/lineup/xtrail.png" alt="X-TRAIL e-POWER" /></button>
+            <div class="lu-btn">
+              <a href="https://new.nissan.com.tw/nissan/cars/x-trail%20e-power" target="_blank" rel="noopener"><img src="./assets/img/icon/search.svg" alt="" />了解更多</a>
+              <a href="https://service.nissan.com.tw/testdrive/?_gl=1*vup55d*_gcl_aw*R0NMLjE3OTc1MDI4ODUuQ2owS0NRaUFyWTdaQmhEcUFSSXNBT1h4MG8wcnc4STdOZFJHYjlzM1JWNWVaYm9nU3pYdXZCSWJEM2tFdl8zY2EtLWRncHI4dzMzcjROTWFBcHRxRUFMd193Y0I.*_gcl_au*MTIxMzQxNTM1MC4xNzk2NzE5NzQwLjE4NTAzMDg1NjkuMTc5ODAyNDE1OS4xNzk4MDc5ODg1*_ga*MTA5NzI4MDgxOC4xNzk2NzE5NzQw*_ga_MCZZN9G6P2*czE3OTgwNzk3NzMkbzckZzEkdDE3OTgwNzk4ODUkajE1JGwwJGgw*_ga_MJ9SQE6DW6*czE3OTgwNzk3NzMkbzckZzEkdDE3OTgwNzk4ODUkajE1JGwwJGgw&modelId=X-TRAIL%20e-POWER" target="_blank" rel="noopener"><img src="./assets/img/icon/car_btn.svg" alt="" />預約試乘</a>
+              <a href="https://new.nissan.com.tw/nissan/cars/spec/x-trail%20e-power" target="_blank" rel="noopener"><img src="./assets/img/icon/reserve_btn.svg" alt="" />規格配備表</a>
+            </div>
           </div>
         </div>
       </div>
       <div class="lu-vd">
         <div>
           <div class="s6w">
-            <button class="s6a l" id="s6p" aria-label="上一個">
-              <img class="n" src="./assets/img/icon/left_arrow.svg" alt="" />
-              <img class="h" src="./assets/img/icon/left_arrow_hover.svg" alt="" />
-            </button>
+            <button type="button" class="s6a l" id="s6p" aria-label="上一個"><svg viewBox="0 0 15 30" aria-hidden="true"><path d="M14 1L1.5 15 14 29" /></svg></button>
             <div class="swiper" id="sw6">
               <div class="swiper-wrapper">
-                <div class="swiper-slide"><div class="vi"><iframe class="yt" src="https://www.youtube.com/embed/kp4hRssdQ68?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=kp4hRssdQ68&amp;playsinline=1&amp;rel=0&amp;enablejsapi=1" title="NISSAN QASHQAI｜跨世代登場" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>
-                <div class="swiper-slide"><div class="vi"><iframe class="yt" src="https://www.youtube.com/embed/KInpfbfxQpk?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=KInpfbfxQpk&amp;playsinline=1&amp;rel=0&amp;enablejsapi=1" title="一桶油跑台灣2圈" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>
-                <div class="swiper-slide"><div class="vi"><iframe class="yt" src="https://www.youtube.com/embed/kp4hRssdQ68?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=kp4hRssdQ68&amp;playsinline=1&amp;rel=0&amp;enablejsapi=1" title="e-POWER" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>
-                <div class="swiper-slide"><div class="vi"><iframe class="yt" src="https://www.youtube.com/embed/KInpfbfxQpk?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=KInpfbfxQpk&amp;playsinline=1&amp;rel=0&amp;enablejsapi=1" title="e-DRIVE" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>
-                <div class="swiper-slide"><div class="vi"><iframe class="yt" src="https://www.youtube.com/embed/GtRNBijbbFE?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=GtRNBijbbFE&amp;playsinline=1&amp;rel=0&amp;enablejsapi=1" title="e-4ORCE" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>
+                <div class="swiper-slide"><div class="vi"><iframe class="yt" src="https://www.youtube.com/embed/kp4hRssdQ68?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=kp4hRssdQ68&amp;playsinline=1&amp;rel=0&amp;enablejsapi=1" title="NISSAN QASHQAI｜跨世代登場" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p class="vc"><span>NISSAN QASHQAI</span><span>跨世代登場</span></p></div>
+                <div class="swiper-slide"><div class="vi"><iframe class="yt" src="https://www.youtube.com/embed/KInpfbfxQpk?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=KInpfbfxQpk&amp;playsinline=1&amp;rel=0&amp;enablejsapi=1" title="一桶油跑台灣2圈" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p class="vc"><span>NISSAN QASHQAI</span><span>e-POWER Q 跨世代電驅科技</span></p></div>
               </div>
             </div>
-            <button class="s6a r" id="s6n" aria-label="下一個">
-              <img class="n" src="./assets/img/icon/right_arrow.svg" alt="" />
-              <img class="h" src="./assets/img/icon/right_arrow_hover.svg" alt="" />
-            </button>
+            <button type="button" class="s6a r" id="s6n" aria-label="下一個"><svg viewBox="0 0 15 30" aria-hidden="true"><path d="M1 1l12.5 14L1 29" /></svg></button>
           </div>
         </div>
       </div>
@@ -3468,53 +3552,170 @@
         });
       })();
 
-      // S6 搭載車型：往下捲動時規格收合、車子上移，影片列出現
+      // S6 搭載車型：點車款切換影片；規格與車款完整顯示後再往下捲，04 標題固定，車款區塊上移蓋住規格，影片區塊出現
       (function () {
         var lu = document.getElementById("lu");
         if (!lu) return;
+        var sec = document.getElementById("section-car-s6");
+        var head = sec.querySelector(".sec-hd");
+        var cars = Array.prototype.slice.call(lu.querySelectorAll(".lu-car"));
+        var bodies = Array.prototype.slice.call(lu.querySelectorAll(".lu-body"));
+        var specs = Array.prototype.slice.call(lu.querySelectorAll(".lu-spec > div"));
+        var vd = lu.querySelector(".lu-vd");
+        var btnRow = lu.querySelector(".lu-btn");
+        var sw6el = document.getElementById("sw6");
+        var prev = document.getElementById("s6p"), next = document.getElementById("s6n");
+
+        // 各車款的影片，c 為影片下方兩行說明
+        var videos = {
+          q: [
+            { id: "kp4hRssdQ68", t: "NISSAN QASHQAI｜跨世代登場", c: ["NISSAN QASHQAI", "跨世代登場"] },
+            { id: "KInpfbfxQpk", t: "一桶油跑台灣2圈", c: ["NISSAN QASHQAI", "e-POWER Q 跨世代電驅科技"] },
+          ],
+          x: [
+            { id: "kp4hRssdQ68", t: "NISSAN QASHQAI｜跨世代登場", c: ["NISSAN QASHQAI", "跨世代登場"] },
+            { id: "KInpfbfxQpk", t: "一桶油跑台灣2圈", c: ["NISSAN QASHQAI", "e-POWER Q 跨世代電驅科技"] },
+            { id: "GtRNBijbbFE", t: "e-4ORCE", c: ["NISSAN QASHQAI", "e-POWER Q 跨世代電驅科技"] },
+          ],
+        };
+
+        function gap6() {
+          return parseFloat(getComputedStyle(sw6el).columnGap) || 0;
+        }
         var sw = new Swiper("#sw6", {
           slidesPerView: "auto",
-          spaceBetween: (window.innerWidth < 768 ? 16 : 24),
+          spaceBetween: gap6(),
+          centerInsufficientSlides: true,
           watchOverflow: true,
           on: {
             slideChange: function () { updNav(); },
-            resize: function () { updNav(); },
+            resize: function (s) {
+              var g = gap6();
+              if (s.params.spaceBetween !== g) {
+                s.params.spaceBetween = g;
+                s.update();
+              }
+              updNav();
+            },
             reachEnd: function () { updNav(); },
           },
         });
-        var prev = document.getElementById("s6p"), next = document.getElementById("s6n");
         function updNav() {
-          if (!sw || !prev) return;
-          var off = sw.isLocked;
-          prev.classList.toggle("is-off", off);
-          next.classList.toggle("is-off", off);
-          prev.disabled = off || sw.isBeginning;
-          next.disabled = off || sw.isEnd;
+          if (!sw) return;
+          var few = sw.slides.length < 3;
+          prev.classList.toggle("is-off", few);
+          next.classList.toggle("is-off", few);
+          prev.disabled = sw.isLocked || sw.isBeginning;
+          next.disabled = sw.isLocked || sw.isEnd;
         }
         prev.onclick = function () { sw.slidePrev(); };
         next.onclick = function () { sw.slideNext(); };
         updNav();
-        var sec = document.getElementById("section-car-s6");
-        var open = false;
-        function setOpen(v) {
-          if (v === open) return;
-          open = v;
-          lu.classList.toggle("open", v);
-          sw.el.querySelectorAll("iframe.yt").forEach(function (f) {
-            if (!f.contentWindow) return;
-            f.contentWindow.postMessage(JSON.stringify({ event: "command", func: v ? "playVideo" : "pauseVideo", args: [] }), "*");
+
+        var playing = false;
+        function command(f, func) {
+          if (f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: [] }), "*");
+        }
+        function setPlaying(v) {
+          playing = v;
+          sw6el.querySelectorAll("iframe.yt").forEach(function (f) { command(f, v ? "playVideo" : "pauseVideo"); });
+        }
+        function slideHTML(v) {
+          var src = "https://www.youtube.com/embed/" + v.id + "?autoplay=1&mute=1&loop=1&playlist=" + v.id + "&playsinline=1&rel=0&enablejsapi=1";
+          return '<div class="swiper-slide"><div class="vi"><iframe class="yt" src="' + src + '" title="' + v.t + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>' +
+            '<p class="vc"><span>' + v.c[0] + '</span><span>' + v.c[1] + '</span></p></div>';
+        }
+        function pick(key) {
+          cars.forEach(function (car) {
+            var btn = car.querySelector(".lu-pick");
+            var on = btn.getAttribute("data-car") === key;
+            car.classList.toggle("on", on);
+            btn.setAttribute("aria-pressed", on ? "true" : "false");
           });
-          setTimeout(function () { sw.update(); updNav(); }, 950);
+          sw.removeAllSlides();
+          sw.appendSlide(videos[key].map(slideHTML));
+          sw.slideTo(0, 0);
+          // 新影片載入後依目前是否顯示決定播放或暫停
+          sw6el.querySelectorAll("iframe.yt").forEach(function (f) {
+            f.addEventListener("load", function () { if (!playing) command(f, "pauseVideo"); }, { once: true });
+          });
+          updNav();
         }
-        function check() {
-          var top = sec.getBoundingClientRect().top;
+        lu.addEventListener("click", function (e) {
+          var btn = e.target.closest(".lu-pick");
+          if (!btn || btn.getAttribute("aria-pressed") === "true") return;
+          pick(btn.getAttribute("data-car"));
+        });
+
+        // 捲動固定：以位移模擬固定，區塊多出 pin 段的捲動距離
+        var desk = window.matchMedia("(min-width: 768px)");
+        var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+        var siteHeader = document.getElementById("mobile-header");
+        var basePad = 0, specH = 0, hold = 0, dist = 0, start = 0, active = false, frame = null;
+        function pageY(el) {
+          var y = 0;
+          for (; el; el = el.offsetParent) y += el.offsetTop;
+          return y;
+        }
+        function apply(pin, p) {
+          var t = pin ? "translate3d(0," + pin + "px,0)" : "";
+          head.style.transform = t;
+          lu.style.transform = t;
+          var lift = p ? "translate3d(0," + (-specH * p) + "px,0)" : "";
+          bodies.forEach(function (b) { b.style.transform = lift; });
+          vd.style.transform = lift;
+          vd.style.opacity = active ? String(Math.min(1, p * 1.4)) : "";
+          specs.forEach(function (d) {
+            d.style.opacity = p ? String(Math.max(0, 1 - p * 1.6)) : "";
+            d.style.transform = p ? "scale(" + (1 - 0.04 * p) + ")" : "";
+          });
+        }
+        function measure() {
+          sec.style.paddingBottom = "";
+          apply(0, 0);
+          active = desk.matches && !still.matches;
+          if (!active) {
+            vd.style.opacity = "";
+            return;
+          }
+          basePad = parseFloat(getComputedStyle(sec).paddingBottom) || 0;
+          specH = Math.max.apply(null, specs.map(function (d) { return d.offsetHeight; }));
           var vh = window.innerHeight;
-          if (!open && top < vh * 0.12) setOpen(true);
-          else if (open && top > vh * 0.45) setOpen(false);
+          // 固定後先停一小段再開始上蓋，讓按鈕列完整停留在畫面上
+          hold = Math.round(Math.min(160, vh * 0.15));
+          dist = hold + Math.round(specH * 1.6);
+          // 開始固定：04 標題接近頂端（頁首下方 24px），且按鈕列完整進入視窗（底部留 40px）
+          var btnStart = pageY(btnRow) + btnRow.offsetHeight - vh + 40;
+          var headH = siteHeader ? siteHeader.offsetHeight : 0;
+          var titleStart = pageY(head) - headH - 24;
+          start = Math.max(btnStart, titleStart);
+          sec.style.paddingBottom = basePad + dist - specH + "px";
         }
-        window.addEventListener("scroll", check, { passive: true });
-        window.addEventListener("resize", debounce(check, 100));
-        check();
+        function draw() {
+          frame = null;
+          if (!active) return;
+          var d = window.scrollY - start;
+          var pin = Math.max(0, Math.min(dist, d));
+          var p = Math.max(0, Math.min(1, (pin - hold) / (dist - hold)));
+          apply(pin, p);
+          var show = p > 0.6;
+          if (show !== playing) setPlaying(show);
+        }
+        function queue() {
+          if (!frame) frame = requestAnimationFrame(draw);
+        }
+        function reset() {
+          measure();
+          draw();
+          sw.update();
+          updNav();
+        }
+        window.addEventListener("scroll", queue, { passive: true });
+        window.addEventListener("resize", debounce(reset, 150));
+        // 圖片或字型載入造成高度改變時重新計算
+        if ("ResizeObserver" in window) new ResizeObserver(debounce(reset, 150)).observe(lu.querySelector(".lu-cars"));
+        window.addEventListener("load", reset);
+        reset();
       })();
 
       // S7 FAQ
