@@ -230,7 +230,6 @@
     }
 
     :root {
-      /* 以 1920 設計稿為基準等比縮放，1440 約為 0.75 倍。 */
       --u: min(1px, calc(100vw / 1920));
       --gut: 150px;
       --ink: #111d27;
@@ -430,8 +429,8 @@
     }
 
     #ep-progress {
-      --rail-ink: #123346;
-      --rail-accent: #062b40;
+      --rail-ink: #172734;
+      --rail-accent: #172734;
       position: fixed;
       z-index: 85;
       right: var(--ep-rail-edge);
@@ -476,7 +475,7 @@
     }
 
     #ep-progress .ep-track {
-      opacity: 0.35;
+      opacity: 0.32;
     }
 
     #ep-progress .ep-fill {
@@ -498,10 +497,10 @@
       padding: 0 26px 0 0;
       white-space: nowrap;
       color: var(--rail-ink);
-      font: 500 13px/1.2 "Helvetica Neue", Arial, sans-serif;
+      font: 600 13px/16px Inter, "Helvetica Neue", Arial, sans-serif;
       font-variant-numeric: tabular-nums;
       text-decoration: none;
-      letter-spacing: 0.03em;
+      letter-spacing: 0;
       pointer-events: auto;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
@@ -524,40 +523,38 @@
     }
 
     #ep-progress a[aria-current="location"] {
-      font-weight: 700;
       color: var(--rail-accent);
     }
 
     #ep-progress a[aria-current="location"]::after {
-      width: 15px;
-      height: 15px;
+      width: 13px;
+      height: 13px;
       box-sizing: border-box;
       border: 1.5px solid currentColor;
     }
 
-    /* Start 節點改為回到頂端的箭頭 */
+    /* Start 節點：圓點左側為指向右方的箭頭，點擊回到頂端 */
     #ep-progress a.top {
-      place-items: center;
-      left: calc(100% - 24px);
-      width: 24px;
-      padding: 0;
-      transform: translateY(-100%);
+      color: #000;
     }
 
-    #ep-progress a.top::before,
-    #ep-progress a.top::after {
-      display: none;
+    #ep-progress a.top.over-dark {
+      color: var(--rail-ink);
+    }
+
+    #ep-progress a.top::before {
+      color: var(--rail-accent);
     }
 
     #ep-progress a.top svg {
-      width: 12px;
-      height: 12px;
+      width: 16px;
+      height: 16px;
       fill: currentColor;
       transition: transform 0.3s ease;
     }
 
     #ep-progress a.top:hover svg {
-      transform: translateY(-3px);
+      transform: translateX(3px);
     }
 
     #ep-progress a:focus-visible {
@@ -593,31 +590,29 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
-      width: 46px;
-      padding: 12px 0;
-      color: var(--ink);
-      font-size: 14px;
-      line-height: 1.25;
+      box-sizing: border-box;
+      width: 50px;
+      padding: 10px 5px 14px;
+      color: #111d27;
+      font-size: 16px;
+      line-height: 18px;
       letter-spacing: 0.1em;
       text-decoration: none;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid var(--ink);
-      border-radius: 2px;
-      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      background: linear-gradient(180deg, #fff 0%, #d4edf6 100%);
+      border: 1px solid #223646;
+      transition: box-shadow 0.3s ease;
     }
 
     .side-btn a:hover {
-      background: #fff;
       box-shadow: 0 0 14px 0 rgba(255, 255, 255, 0.9);
     }
 
     .side-btn a img {
-      width: 22px;
-      height: 22px;
+      width: 40px;
+      height: 40px;
       flex: none;
       display: block;
-      filter: brightness(0) opacity(0.85);
+      filter: brightness(0);
     }
 
     .side-btn a span {
@@ -995,7 +990,7 @@
     }
 
     #sw .swiper-slide:not(.swiper-slide-active) .card {
-      opacity: 0.35;
+      opacity: 0.08;
       filter: blur(1px) saturate(0.6);
     }
 
@@ -1006,7 +1001,8 @@
       background: #000;
     }
 
-    .card .video video {
+    .card .video video,
+    .card .video img {
       display: block;
       width: 100%;
       height: 100%;
@@ -1057,37 +1053,38 @@
       place-items: center;
       background: none;
       border: 0;
-      color: var(--ink);
+      color: #29323d;
       cursor: pointer;
       transform: translate(-50%, -50%);
-      transition: opacity 0.3s, transform 0.3s;
+      transition: color 0.3s, opacity 0.3s;
     }
 
     .s2a.l {
-      left: calc(50% - 470 * var(--u));
+      left: calc(50% - 406 * var(--u));
     }
 
     .s2a.r {
-      left: calc(50% + 470 * var(--u));
+      left: calc(50% + 406 * var(--u));
     }
 
     .s2a svg {
-      width: 22px;
-      height: 22px;
+      width: max(10px, calc(15 * var(--u)));
+      height: max(20px, calc(30 * var(--u)));
       fill: none;
       stroke: currentColor;
-      stroke-width: 1.5;
+      stroke-width: 3;
+      overflow: visible;
     }
 
     .s2a:hover {
-      opacity: 0.6;
+      color: #9d9d9d;
     }
 
     .nav {
       display: flex;
       justify-content: center;
       position: relative;
-      gap: calc(64 * var(--u));
+      gap: max(18px, calc(46 * var(--u)));
       margin-top: calc(60 * var(--u));
     }
 
@@ -1120,29 +1117,27 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 10px;
-      height: 10px;
-      box-sizing: border-box;
-      border: 1.5px solid #8a9aa4;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
-      background: #eef6f8;
+      background: radial-gradient(circle closest-side, #fff 0%, #b9b9b9 45%, rgba(141, 141, 141, 0.85) 75%, rgba(148, 148, 148, 0) 100%);
       transform: translate(-50%, -50%);
-      transition: border-color 0.3s;
+      transition: transform 0.3s;
     }
 
     .nav button:hover::before {
-      border-color: var(--sky);
+      transform: translate(-50%, -50%) scale(1.2);
     }
 
     .nav .dot {
       position: absolute;
       top: 50%;
       z-index: 2;
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
-      background: radial-gradient(circle, var(--sky) 0 4px, rgba(0, 160, 223, 0.25) 5px 100%);
-      box-shadow: 0 0 10px rgba(0, 160, 223, 0.6);
+      background: radial-gradient(circle closest-side, #fff 0%, #00a0df 30%, #00a0df 75%, rgba(0, 160, 223, 0) 100%);
+      box-shadow: 0 0 18px 10px rgba(0, 160, 223, 0.18);
       transform: translate(-50%, -50%);
       transition: left 0.5s;
       pointer-events: none;
@@ -2277,12 +2272,18 @@
         transform: translate(-100%, 0);
       }
 
+      #ep-progress a.top::before {
+        display: none;
+      }
+
       #ep-progress a.top svg {
-        transform: rotate(-90deg);
+        width: 12px;
+        height: 12px;
+        transform: rotate(180deg);
       }
 
       #ep-progress a.top:hover svg {
-        transform: rotate(-90deg) translateY(-3px);
+        transform: rotate(180deg) translateX(3px);
       }
 
       html.ep-rail-ready {
@@ -2855,8 +2856,8 @@
     </div>
 
     <div class="s2w">
-    <button type="button" class="s2a l" id="s2p" aria-label="上一個"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" /></svg></button>
-    <button type="button" class="s2a r" id="s2n" aria-label="下一個"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" /></svg></button>
+    <button type="button" class="s2a l" id="s2p" aria-label="上一個"><svg viewBox="0 0 15 30"><path d="M14 1L1.5 15 14 29" /></svg></button>
+    <button type="button" class="s2a r" id="s2n" aria-label="下一個"><svg viewBox="0 0 15 30"><path d="M1 1l12.5 14L1 29" /></svg></button>
     <div class="swiper" id="sw">
       <div class="swiper-wrapper" id="wrap">
         <div class="swiper-slide" data-i="0">
@@ -2868,7 +2869,7 @@
               <b class="tn">e-POWER</b>
               <span class="tz">100%純電驅動</span>
             </div>
-            <p>由電動馬達全程驅動車輪，引擎專責發電。無需外接充電，即可感受電驅加速的流暢與直接。</p>
+            <p>引擎負責發電，電動馬達全程驅動車輪。無需外接充電，也能享受電動車般順暢、直接的加速感受。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="1">
@@ -2880,18 +2881,18 @@
               <b class="tn">e-Pedal</b>
               <span class="tz">電子油門煞車整合控制系統</span>
             </div>
-            <p>以油門踏板掌握加速與減速，鬆開踏板即可啟動回生減速。讓走走停停的城市節奏，依然平順從容。</p>
+            <p>踩下踏板即可加速，鬆開踏板則啟動回生減速。輕鬆掌握走停節奏，享受自在順暢的駕馭體驗。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="2">
           <div class="card">
             <div class="video" data-t="2">
-              <video src="./assets/video/e-POWER/e-4FORE 電子四驅穩定系統.mp4" muted loop playsinline preload="metadata"></video>
+              <img src="./assets/img/s3/6-modes.jpg" alt="三放三充 依路況智慧切換" loading="lazy" />
             </div>
             <div class="cap">
-              <b class="tn">6大充放電</b>
+              <b class="tn">6大智慧充放電模式</b>
             </div>
-            <p>依行駛狀況與電池狀態，智慧調配動力輸出與電能回收，兼顧行駛需求與電池管理。</p>
+            <p>系統依行駛狀況智慧切換六大充放電模式，靈活調配動力與電能，兼顧行車需求與電池管理。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="3">
@@ -2904,7 +2905,7 @@
               <span class="tz">電子四驅穩定系統</span>
               <span class="only">X-TRAIL 4WD專屬</span>
             </div>
-            <p>透過前後馬達與四輪制動的即時協調，為加速、轉向與減速帶來穩定而細膩的操控感受。</p>
+            <p>透過前後馬達與四輪制動的即時協調，穩定控制加速、轉向與減速，帶來平穩細膩的操控感受。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="4">
@@ -2916,7 +2917,7 @@
               <b class="tn">e-Drive</b>
               <span class="tz">電動驅動技術</span>
             </div>
-            <p>以電驅科技整合動力與控制，將每一次加速化為流暢、精準的行進體驗。</p>
+            <p>整合電動馬達與智慧控制系統，讓動力輸出更流暢，帶來精準、順暢的駕馭體驗。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="5">
@@ -2928,7 +2929,7 @@
               <b class="tn">5-in-1引擎</b>
               <span class="only">QASHQAI專屬</span>
             </div>
-            <p>由電動馬達全程驅動車輪，引擎專責發電。無需外接充電，即可感受電驅加速的流暢與直接。</p>
+            <p>將增速齒輪、發電機、逆變器、驅動馬達與減速齒輪整合於單一電驅單元，提升系統整合效率，兼顧動力、靜肅與輕量化。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="0">
@@ -2940,7 +2941,7 @@
               <b class="tn">e-POWER</b>
               <span class="tz">100%純電驅動</span>
             </div>
-            <p>由電動馬達全程驅動車輪，引擎專責發電。無需外接充電，即可感受電驅加速的流暢與直接。</p>
+            <p>引擎負責發電，電動馬達全程驅動車輪。無需外接充電，也能享受電動車般順暢、直接的加速感受。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="1">
@@ -2952,18 +2953,18 @@
               <b class="tn">e-Pedal</b>
               <span class="tz">電子油門煞車整合控制系統</span>
             </div>
-            <p>以油門踏板掌握加速與減速，鬆開踏板即可啟動回生減速。讓走走停停的城市節奏，依然平順從容。</p>
+            <p>踩下踏板即可加速，鬆開踏板則啟動回生減速。輕鬆掌握走停節奏，享受自在順暢的駕馭體驗。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="2">
           <div class="card">
             <div class="video" data-t="2">
-              <video src="./assets/video/e-POWER/e-4FORE 電子四驅穩定系統.mp4" muted loop playsinline preload="metadata"></video>
+              <img src="./assets/img/s3/6-modes.jpg" alt="三放三充 依路況智慧切換" loading="lazy" />
             </div>
             <div class="cap">
-              <b class="tn">6大充放電</b>
+              <b class="tn">6大智慧充放電模式</b>
             </div>
-            <p>依行駛狀況與電池狀態，智慧調配動力輸出與電能回收，兼顧行駛需求與電池管理。</p>
+            <p>系統依行駛狀況智慧切換六大充放電模式，靈活調配動力與電能，兼顧行車需求與電池管理。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="3">
@@ -2976,7 +2977,7 @@
               <span class="tz">電子四驅穩定系統</span>
               <span class="only">X-TRAIL 4WD專屬</span>
             </div>
-            <p>透過前後馬達與四輪制動的即時協調，為加速、轉向與減速帶來穩定而細膩的操控感受。</p>
+            <p>透過前後馬達與四輪制動的即時協調，穩定控制加速、轉向與減速，帶來平穩細膩的操控感受。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="4">
@@ -2988,7 +2989,7 @@
               <b class="tn">e-Drive</b>
               <span class="tz">電動驅動技術</span>
             </div>
-            <p>以電驅科技整合動力與控制，將每一次加速化為流暢、精準的行進體驗。</p>
+            <p>整合電動馬達與智慧控制系統，讓動力輸出更流暢，帶來精準、順暢的駕馭體驗。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="5">
@@ -3000,7 +3001,7 @@
               <b class="tn">5-in-1引擎</b>
               <span class="only">QASHQAI專屬</span>
             </div>
-            <p>由電動馬達全程驅動車輪，引擎專責發電。無需外接充電，即可感受電驅加速的流暢與直接。</p>
+            <p>將增速齒輪、發電機、逆變器、驅動馬達與減速齒輪整合於單一電驅單元，提升系統整合效率，兼顧動力、靜肅與輕量化。</p>
           </div>
         </div>
       </div>
@@ -3177,7 +3178,7 @@
   <nav id="ep-progress" aria-label="頁面區塊導覽" hidden>
     <span class="ep-track" aria-hidden="true"></span>
     <span class="ep-fill" aria-hidden="true"></span>
-    <a href="#section-banner-s1" class="top" aria-label="回到頂端"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l6 10.5-6-3-6 3z" /></svg></a>
+    <a href="#section-banner-s1" class="top" aria-label="回到頂端"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.1 2.3L14.9 8 1.1 13.7 4.5 8z" /></svg></a>
     <a href="#section-epower-s3" aria-label="01 動力差異">01</a>
     <a href="#section-benefit" aria-label="02 駕馭體驗">02</a>
     <a href="#section-tvc-s2" aria-label="03 六大電驅科技">03</a>
@@ -3331,9 +3332,7 @@
           btns.forEach(function (b, k) {
             b.classList.toggle("on", k === i);
           });
-          var r = btns[i].getBoundingClientRect(),
-            n = document.getElementById("nav").getBoundingClientRect();
-          dot.style.left = r.left + r.width / 2 - n.left + "px";
+          dot.style.left = btns[i].offsetLeft + btns[i].offsetWidth / 2 + "px";
         }
         function fitDepth(s) {
           var sl = s.slides[s.activeIndex] || s.slides[0];
