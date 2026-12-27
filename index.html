@@ -59,7 +59,8 @@
       width: 100%;
       height: auto !important;
       overflow-x: hidden !important;
-      overflow-y: auto !important;
+      overflow-x: clip !important;
+      overflow-y: visible !important;
       position: relative;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -230,8 +231,8 @@
     }
 
     :root {
-      --u: min(1px, calc(100vw / 1920));
-      --gut: 150px;
+      --u: 1px;
+      --gut: 40px;
       --ink: #111d27;
       --sky: #00a0df;
       --wrap: min(calc(1380 * var(--u)), calc(100% - var(--gut) * 2));
@@ -251,7 +252,7 @@
 
     .sec-hd .no {
       font-family: "Nissan Brand", "Noto Sans TC", sans-serif;
-      font-size: calc(140 * var(--u));
+      font-size: 140px;
       font-weight: 400;
       line-height: 1;
       letter-spacing: 0;
@@ -274,7 +275,7 @@
     .sec-hd .en {
       margin: 0;
       font-family: "Nissan Brand", "Noto Sans TC", sans-serif;
-      font-size: calc(50 * var(--u));
+      font-size: 50px;
       font-weight: 400;
       line-height: 1.5;
       letter-spacing: 0.15em;
@@ -286,7 +287,7 @@
       align-items: center;
       gap: 0.3em;
       margin: 0;
-      font-size: calc(30 * var(--u));
+      font-size: 30px;
       line-height: 1.5;
       letter-spacing: 0.15em;
       white-space: nowrap;
@@ -637,8 +638,8 @@
     }
 
     .svg-mask--logo {
-      width: 96px;
-      height: 96px;
+      width: 120px;
+      height: 120px;
       background-color: #fff;
       -webkit-mask-image: url("./assets/img/icon/logo_circle_light.svg");
       mask-image: url("./assets/img/icon/logo_circle_light.svg");
@@ -654,17 +655,22 @@
 
     #web-header {
       display: flex;
+      padding: 30px 88px 24px 48px;
       transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+    }
+
+    #web-menu {
+      gap: 70px;
     }
 
     #web-menu .menu-link {
       position: relative;
       display: block;
-      padding: 8px 6px 14px;
+      padding: 20px 5px;
       color: #ffffff;
-      font-size: 15px;
-      line-height: 1.4;
-      letter-spacing: 0.1em;
+      font-size: 19.92px;
+      line-height: 1;
+      letter-spacing: 0;
       text-align: center;
       text-shadow: 0 0 10px rgba(0, 0, 0, 0.35);
       transition: color 0.3s ease, text-shadow 0.3s ease;
@@ -1015,11 +1021,12 @@
       flex-wrap: wrap;
       column-gap: 0.6em;
       margin-top: calc(24 * var(--u));
+      padding: 0 calc(24 * var(--u));
       color: var(--ink);
-      font-size: max(16px, calc(22 * var(--u)));
+      font-size: 24px;
       font-weight: 700;
       line-height: 1.5;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
     }
 
     .card .cap .tn,
@@ -1028,18 +1035,19 @@
     }
 
     .card .cap .only {
-      font-size: 0.7em;
+      font-size: 1em;
       font-weight: 400;
-      letter-spacing: 0.2em;
-      color: #136093;
+      letter-spacing: 0.1em;
+      color: #00a0df;
     }
 
     .card p {
       margin: calc(10 * var(--u)) 0 0;
-      font-size: max(13px, calc(16 * var(--u)));
-      line-height: 1.7;
-      letter-spacing: 0.05em;
-      color: #2b3a44;
+      padding: 0 calc(24 * var(--u));
+      font-size: 18px;
+      line-height: 1.5;
+      letter-spacing: 0.1em;
+      color: #272d32;
       text-align: left;
     }
 
@@ -1155,7 +1163,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: calc(90 * var(--u));
+      gap: calc(50 * var(--u));
       width: var(--wrap);
       margin: 0 auto calc(200 * var(--u));
       color: var(--ink);
@@ -1179,25 +1187,25 @@
 
     .band h3 {
       margin: 0;
-      font-size: calc(36 * var(--u));
+      font-size: 40px;
       font-weight: 400;
-      line-height: 1.4;
-      letter-spacing: 0.42em;
+      line-height: 1.5;
+      letter-spacing: 0.37em;
       white-space: nowrap;
     }
 
     .band p {
       margin: 0;
-      font-size: max(14px, calc(18 * var(--u)));
+      font-size: 18px;
       line-height: 2;
-      letter-spacing: 0.05em;
+      letter-spacing: 0;
     }
 
     .pt-cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 0 calc(18 * var(--u));
-      width: min(calc(1344 * var(--u)), calc(100% - var(--gut) * 2));
+      width: min(calc(1344 * var(--u)), calc(100% - 200px));
       margin: 0 auto;
       color: var(--ink);
     }
@@ -1246,7 +1254,7 @@
       gap: 0.8em;
       height: 1.5em;
       margin: calc(24 * var(--u)) calc(12 * var(--u)) calc(14 * var(--u));
-      font-size: max(14px, calc(18 * var(--u)));
+      font-size: 18px;
       font-weight: 700;
       line-height: 1.5;
       letter-spacing: 0.1em;
@@ -1275,7 +1283,7 @@
       min-height: calc(45.5 * var(--u));
       padding: calc(11.25 * var(--u)) 0;
       border-bottom: max(0.75px, calc(0.75 * var(--u))) dashed rgba(34, 54, 70, 0.3);
-      font-size: max(12px, calc(15 * var(--u)));
+      font-size: 14px;
       line-height: 1.5;
       letter-spacing: 0.1em;
     }
@@ -1304,41 +1312,94 @@
     }
 
     .pt-card.on.in li.ok::before {
-      animation: tick-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--rv-d, 0s) + 0.7s) both;
+      animation: tick-pop 2.6s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--rv-d, 0s) + 0.8s) both;
     }
 
     .pt-card.on.in li.ok + li.ok::before {
-      animation-delay: calc(var(--rv-d, 0s) + 1.15s);
+      animation-delay: calc(var(--rv-d, 0s) + 1.3s);
     }
 
+    /* 放大後停留一段時間再縮回 */
     @keyframes tick-pop {
       0%, 100% {
         transform: scale(1);
       }
-      45% {
+      15%, 78% {
         transform: scale(1.8);
       }
     }
 
 
     #section-benefit {
-      padding: calc(100 * var(--u)) 0;
+      padding: calc(70 * var(--u)) 0 calc(151 * var(--u));
     }
 
+    /* 02、04 標題：捲到該區時固定在畫面上方，縮小至 0.75 並加上漸層底色（is-stuck 由 JS 切換） */
+    .sk-hd {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      padding: calc(30 * var(--u)) 0;
+      margin-bottom: calc(45 * var(--u));
+      pointer-events: none;
+    }
+
+    .sk-hd::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 calc(35 * var(--u));
+      background: linear-gradient(180deg, rgba(236, 248, 250, 0.95) 0%, rgba(236, 248, 250, 0.72) 55%, rgba(236, 248, 250, 0) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .sk-hd .sec-hd {
+      margin-bottom: 0;
+      transform-origin: 0 0;
+      transition: transform 0.4s ease;
+    }
+
+    .sk-hd.is-stuck::before {
+      opacity: 1;
+    }
+
+    .sk-hd.is-stuck .sec-hd {
+      transform: scale(0.75);
+    }
+
+    /* 圖卡左右交錯，標籤疊在圖片外側上角 */
     .bf {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: calc(24 * var(--u));
-      width: var(--wrap);
-      margin: 0 auto;
-      padding: 0;
+      margin: 0;
+      padding: calc(26 * var(--u)) 0 0;
       list-style: none;
       color: var(--ink);
       text-align: center;
     }
 
+    /* 1200～1439 寬時縮小左右位移，避免圖卡超出畫面 */
     .bf li {
-      min-width: 0;
+      --x: min(calc(150 * var(--u)), calc((100% - 1000 * var(--u)) / 2 - 20px));
+      position: relative;
+      box-sizing: border-box;
+      width: calc(1000 * var(--u));
+      margin-left: calc(50% - 500 * var(--u) + var(--x));
+      padding: calc(50 * var(--u)) calc(100 * var(--u)) 0;
+    }
+
+    .bf li + li {
+      margin-top: calc(24 * var(--u));
+    }
+
+    .bf li:nth-child(2) {
+      --x: max(calc(-150 * var(--u)), calc((1000 * var(--u) - 100%) / 2 + 20px));
+    }
+
+    .bf li:nth-child(3) {
+      --x: min(calc(119 * var(--u)), calc((100% - 1000 * var(--u)) / 2 - 20px));
+    }
+
+    .bf li:nth-child(4) {
+      --x: max(calc(-119 * var(--u)), calc((1000 * var(--u) - 100%) / 2 + 20px));
     }
 
     .bf .ph {
@@ -1348,7 +1409,7 @@
     .bf img {
       display: block;
       width: 100%;
-      aspect-ratio: 327 / 282;
+      aspect-ratio: 800 / 435;
       object-fit: cover;
       transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
     }
@@ -1357,30 +1418,53 @@
       transform: scale(1.05);
     }
 
+    .bf .tag {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: calc(8 * var(--u));
+      padding: calc(25 * var(--u));
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid #fff;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .bf li:nth-child(even) .tag {
+      right: auto;
+      left: 0;
+    }
+
     .bf h5 {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: calc(10 * var(--u));
-      margin: calc(12 * var(--u)) 0 0;
+      gap: calc(11.25 * var(--u));
+      margin: 0;
+      padding: 0 calc(20 * var(--u));
+      border-bottom: 1px solid #fff;
       font-weight: 400;
     }
 
     .bf h5 b {
-      font-size: calc(37 * var(--u));
+      font-size: 37.5px;
       font-weight: 400;
       line-height: 1.5;
+      letter-spacing: 0;
     }
 
     .bf h5 em {
       font-family: Inter, "Helvetica Neue", Arial, sans-serif;
-      font-size: max(12px, calc(18 * var(--u)));
+      font-size: 18.75px;
       font-style: normal;
       font-weight: 500;
       line-height: 1.5;
       letter-spacing: 0.15em;
-      color: #272032;
-      background: linear-gradient(90deg, #272032 0%, #778898 100%);
+      color: #272d32;
+      background: linear-gradient(90deg, #272d32 0%, #778898 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -1388,8 +1472,9 @@
 
     .bf p {
       margin: 0;
-      font-size: max(12px, calc(15 * var(--u)));
+      font-size: 15px;
       line-height: 2;
+      letter-spacing: 0;
     }
 
     /* ==========================================================================
@@ -1397,24 +1482,16 @@
        ========================================================================== */
 
     #section-car-s6 {
-      padding: calc(100 * var(--u)) 0;
-      overflow: hidden;
+      padding: calc(70 * var(--u)) 0 calc(100 * var(--u));
+      overflow: clip;
     }
 
     .lu-cars {
       display: grid;
       grid-template-columns: repeat(2, calc(530 * var(--u)));
       justify-content: center;
-      gap: calc(200 * var(--u));
+      gap: calc(min(1460px, 100% - 40px) / 2 - 530 * var(--u));
       color: var(--ink);
-    }
-
-    .lu-car {
-      --stage: url(./assets/img/lineup/stage-q.png);
-    }
-
-    .lu-car:nth-child(2) {
-      --stage: url(./assets/img/lineup/stage-x.png);
     }
 
     /* 規格區留在原位，捲動時由車款區塊往上蓋住並淡出（數值由 JS 依捲動進度寫入） */
@@ -1436,7 +1513,7 @@
       bottom: calc(-46 * var(--u));
       width: calc(729 * var(--u));
       height: calc(201 * var(--u));
-      background: var(--stage) center / 100% 100% no-repeat;
+      background: url(./assets/img/lineup/stage.png) center / 100% 100% no-repeat;
       opacity: 0;
       transform: translateX(-50%);
       pointer-events: none;
@@ -1469,18 +1546,18 @@
       gap: 10px;
       margin: 0;
       color: var(--sky);
-      font-size: calc(24 * var(--u));
+      font-size: 24px;
       font-weight: 700;
       line-height: 1.35;
       letter-spacing: 0.1em;
     }
 
     .lu-spec h4 span {
-      padding: 3px 8px;
+      padding: 3px 10px;
       border-radius: 999px;
-      background: var(--sky);
+      background: linear-gradient(90deg, #097bb0 0%, #45a7d9 50%, #097bb0 100%);
       color: #fff;
-      font-size: max(11px, calc(12 * var(--u)));
+      font-size: 12px;
       font-weight: 400;
       line-height: 1;
       letter-spacing: 0.15em;
@@ -1491,7 +1568,7 @@
       align-items: center;
       gap: calc(10 * var(--u));
       margin: calc(13 * var(--u)) 0 0;
-      font-size: max(12px, calc(15 * var(--u)));
+      font-size: 15px;
       font-weight: 700;
       line-height: 1.5;
       letter-spacing: 0.1em;
@@ -1538,7 +1615,8 @@
     .lu-spec dl {
       flex: 1;
       margin: 0;
-      font-size: max(11px, calc(12 * var(--u)));
+      letter-spacing: 0;
+      font-size: 12px;
       line-height: 1.5;
     }
 
@@ -1595,7 +1673,7 @@
       gap: 6px;
       height: max(30px, calc(32 * var(--u)));
       color: var(--ink);
-      font-size: max(11px, calc(12 * var(--u)));
+      font-size: 12px;
       letter-spacing: 0.1em;
       white-space: nowrap;
       text-decoration: none;
@@ -1620,14 +1698,19 @@
       z-index: 1;
     }
 
+    /* 影片框內的按鈕列：平板顯示目前選取車款的按鈕 */
+    .lu-btn-vd {
+      display: none;
+    }
+
+    /* 影片列：滿版淺色底，三支並排，左右箭頭 */
     .lu-vd .s6w {
       position: relative;
       box-sizing: border-box;
-      width: calc(100% - 80 * var(--u));
+      width: 100%;
       margin: calc(46 * var(--u)) auto 0;
-      padding: calc(31 * var(--u)) calc(81 * var(--u)) calc(43 * var(--u));
-      background: rgba(221, 242, 242, 0.3);
-      border: 2px solid #fff;
+      padding: calc(30 * var(--u)) calc(80 * var(--u)) calc(43 * var(--u));
+      background: rgba(255, 255, 255, 0.2);
     }
 
 
@@ -1646,15 +1729,19 @@
 
     .vc {
       margin: calc(12 * var(--u)) 0 0;
-      padding: 0 calc(25 * var(--u));
+      padding: 0 calc(24 * var(--u));
       color: var(--ink);
-      font-size: max(12px, calc(15 * var(--u)));
+      font-size: 15px;
       line-height: 1.45;
       letter-spacing: 0.05em;
     }
 
     .vc span {
       display: block;
+    }
+
+    .vc span:first-child {
+      font-weight: 700;
     }
 
     .vi {
@@ -1725,8 +1812,12 @@
       padding: calc(100 * var(--u)) 0;
     }
 
+    #section-question-s7 .sec-hd {
+      width: min(calc(1500 * var(--u)), calc(100% - 240px));
+    }
+
     .faq {
-      width: var(--wrap);
+      width: min(calc(1380 * var(--u)), calc(100% - 360px));
       margin: auto;
       display: flex;
       flex-direction: column;
@@ -1750,13 +1841,14 @@
       text-align: left;
       background: none;
       border: 0;
-      padding: 16px 20px;
+      padding: 21px 25px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
       font-size: 18px;
       line-height: 1.5;
+      letter-spacing: 0;
       color: var(--ink);
       font-weight: 700;
       cursor: pointer;
@@ -1775,10 +1867,11 @@
       max-height: 0;
       overflow: hidden;
       transition: max-height 0.4s;
-      padding: 0 20px;
+      padding: 0 25px;
       font-size: 16px;
-      line-height: 1.7;
-      color: #3e4a52;
+      line-height: 1.5;
+      letter-spacing: 0;
+      color: #272d32;
     }
 
     .fi .a b {
@@ -2082,18 +2175,24 @@
        10. 響應式媒體查詢 (Media Queries)
        ========================================================================== */
 
+    /* 1920 以上：01 卡片清單文字依 Large Desktop 1920 設計稿 */
+    @media (min-width: 1920px) {
+      .pt-card li {
+        font-size: 15px;
+      }
+    }
+
     @media (min-width: 768px) and (max-width: 1199px) {
-      /* 區塊導覽：平板沿用右側直排，縮小邊距與文字 */
+      /* 區塊導覽：平板依設計稿只留預約試乘按鈕（貼齊右緣），不顯示進度條；--u 以 991 設計寬換算 */
       :root {
-        --u: calc(100vw / 1280);
-        --gut: 72px;
-        --ep-rail-edge: max(8px, env(safe-area-inset-right, 0px));
+        --u: calc(100vw / 991);
+        --gut: calc(40 * var(--u));
+        --ep-rail-edge: env(safe-area-inset-right, 0px);
         --ep-rail-width: 56px;
       }
 
-      #ep-progress a {
-        padding-right: 23px;
-        font-size: 12px;
+      #ep-progress {
+        display: none;
       }
 
       /* 通用元件 */
@@ -2145,45 +2244,44 @@
         transform: scale(1.4) translateX(4%) translateY(-7%);
       }
 
-      /* 區塊標題 */
+      /* 區塊標題：平板版標題為桌機的 0.75 倍 */
       .sec-hd {
-        gap: calc(150 * var(--u));
+        gap: calc(116 * var(--u));
+        width: calc(100% - 200 * var(--u));
+        margin-bottom: calc(40 * var(--u));
+      }
+
+      .sec-hd .no {
+        font-size: 105px;
+      }
+
+      .sec-hd .ln {
+        left: calc(-91 * var(--u));
+        top: calc(28 * var(--u));
+        width: calc(56 * var(--u));
+      }
+
+      .sec-hd .en {
+        font-size: 37.5px;
       }
 
       .sec-hd .zh {
-        font-size: max(17px, calc(30 * var(--u)));
+        font-size: 22.5px;
       }
 
       /* S2 03 電驅科技 */
-      #sw .swiper-slide {
-        width: 62vw;
-      }
-
-      .s2a {
-        top: calc(62vw * 9 / 32);
-      }
-
-      .s2a.l {
-        left: calc(19vw - 26px);
-      }
-
-      .s2a.r {
-        left: calc(81vw + 26px);
-      }
-
-      .card .cap {
-        font-size: 18px;
-      }
-
-      .card p {
-        font-size: 14px;
+      #section-tvc-s2 {
+        padding: calc(150 * var(--u)) 0;
       }
 
       /* S3 01 動力差異 / 02 駕馭體驗 */
+      #section-epower-s3 {
+        padding: calc(100 * var(--u)) 0 calc(40 * var(--u));
+      }
+
       .band {
         flex-direction: column;
-        gap: 28px;
-        margin-bottom: 110px;
+        gap: calc(28 * var(--u));
         text-align: center;
       }
 
@@ -2191,87 +2289,177 @@
         align-items: center;
       }
 
-      .band .tt .ep-logo {
-        width: 300px;
+      .band h3 {
+        font-size: 36px;
+        line-height: 1.4;
+        letter-spacing: 0.42em;
       }
 
-      .band h3 {
-        font-size: 28px;
+      /* S2 03 影片說明：平板維持原字級 */
+      .card .cap {
+        padding: 0;
+        font-size: 22px;
+        letter-spacing: 0.08em;
+      }
+
+      .card .cap .only {
+        font-size: 0.7em;
+        letter-spacing: 0.2em;
+        color: #136093;
+      }
+
+      .card p {
+        padding: 0;
+        font-size: 16px;
+        line-height: 1.7;
+        letter-spacing: 0.05em;
+        color: #2b3a44;
       }
 
       .band p {
-        font-size: 15px;
-      }
-
-      .pt-card h5 {
-        flex-wrap: wrap;
-        row-gap: 0;
-        height: auto;
-        white-space: normal;
-        font-size: 15px;
-      }
-
-      .pt-card li {
-        font-size: 13px;
         letter-spacing: 0.05em;
       }
 
+      .pt-cards {
+        width: calc(936 * var(--u));
+      }
+
+      .pt-card li {
+        font-size: 15px;
+      }
+
+      #section-benefit {
+        padding-bottom: calc(100 * var(--u));
+      }
+
+      .sk-hd {
+        margin-bottom: calc(10 * var(--u));
+      }
+
       .bf {
-        grid-template-columns: repeat(2, 1fr);
-        row-gap: 40px;
+        padding-top: 0;
+      }
+
+      .bf li,
+      .bf li:nth-child(odd) {
+        --x: calc(54.5 * var(--u));
+        width: calc(600 * var(--u));
+        margin-left: calc(50% - 300 * var(--u) + var(--x));
+        padding: calc(50 * var(--u)) 0 0;
+      }
+
+      .bf li:nth-child(even) {
+        --x: calc(-54.5 * var(--u));
+      }
+
+      .bf li + li {
+        margin-top: calc(54 * var(--u));
+      }
+
+      .bf .tag {
+        right: calc(-100 * var(--u));
+        gap: calc(8 * var(--u));
+        padding: calc(13 * var(--u));
+      }
+
+      .bf li:nth-child(even) .tag {
+        left: calc(-100 * var(--u));
+      }
+
+      .bf h5 {
+        gap: calc(15 * var(--u));
+        padding: 0 calc(27 * var(--u));
       }
 
       .bf h5 b {
-        font-size: 30px;
+        font-size: 49px;
       }
 
-      /* S6 04 搭載車型 */
-      .lu-cars {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        width: var(--wrap);
-        margin: 0 auto;
-        gap: 40px;
+      .bf h5 em {
+        font-size: 24px;
       }
 
-      .lu-spec h4 {
+      .bf p {
         font-size: 20px;
       }
 
-      .lu-spec .eg-row img {
-        width: 110px;
+      /* S6 04 搭載車型：平板不做捲動上蓋，規格、車款、影片同時顯示 */
+      .lu-cars {
+        grid-template-columns: repeat(2, calc(370 * var(--u)));
+        gap: calc(21 * var(--u));
       }
 
-      .lu-spec dt {
-        width: 60px;
+      .lu-spec .eg-row {
+        gap: calc(15 * var(--u));
       }
 
       .lu-img {
         width: 100%;
-        margin: -3% 0;
+        margin: calc(-11 * var(--u)) 0;
       }
 
       .lu-car:nth-child(2) .lu-img {
         width: 95%;
-        margin: -2% auto 1%;
+        margin: calc(-9 * var(--u)) auto calc(2 * var(--u));
       }
 
-      .lu-btn {
-        gap: 8px;
+      .lu-body::before {
+        bottom: calc(-46 * var(--u));
+        width: calc(375 * var(--u));
+        height: calc(200 * var(--u));
       }
 
-      .lu-btn a {
-        gap: 4px;
-        letter-spacing: 0;
+      .lu-car .lu-btn {
+        display: none;
       }
 
       .lu-vd .s6w {
-        width: var(--wrap);
-        margin: 40px auto 0;
+        width: calc(800 * var(--u));
+        padding: calc(30 * var(--u)) calc(80 * var(--u)) calc(20 * var(--u));
+        background: rgba(255, 255, 255, 0.5);
+        border-color: transparent;
+      }
+
+      .vc span:first-child {
+        font-weight: 700;
+      }
+
+      #sw6 .swiper-slide {
+        width: calc((100% - 20 * var(--u)) / 2);
+      }
+
+      .lu-btn-vd {
+        display: grid;
+        grid-template-columns: repeat(3, calc(160 * var(--u)));
+        justify-content: center;
+        gap: calc(9 * var(--u));
+        margin-top: calc(28 * var(--u));
       }
 
       /* S7 05 FAQ 與頁尾 */
       #section-question-s7 {
-        padding: 70px 0;
+        padding: calc(100 * var(--u)) 0;
+      }
+
+      #section-question-s7 .sec-hd {
+        width: calc(100% - 200 * var(--u));
+      }
+
+      /* FAQ：平板維持原字距與內距 */
+      .fi button {
+        padding: 16px 20px;
+        letter-spacing: 0.1em;
+      }
+
+      .fi .a {
+        padding: 0 20px;
+        line-height: 1.7;
+        letter-spacing: 0.1em;
+        color: #3e4a52;
+      }
+
+      .faq {
+        width: calc(811 * var(--u));
       }
 
       /* S0 Loading */
@@ -2528,11 +2716,23 @@
 
       .card .cap {
         margin-top: 14px;
+        padding: 0;
         font-size: 16px;
+        letter-spacing: 0.08em;
+      }
+
+      .card .cap .only {
+        font-size: 0.7em;
+        letter-spacing: 0.2em;
+        color: #136093;
       }
 
       .card p {
+        padding: 0;
         font-size: 13px;
+        line-height: 1.7;
+        letter-spacing: 0.05em;
+        color: #2b3a44;
       }
 
       .nav {
@@ -2562,12 +2762,14 @@
 
       .band h3 {
         font-size: 20px;
+        line-height: 1.4;
         letter-spacing: 0.3em;
       }
 
       .band p {
         font-size: 14px;
         line-height: 1.9;
+        letter-spacing: 0.05em;
       }
 
       .band p br {
@@ -2576,6 +2778,7 @@
 
       .pt-cards {
         grid-template-columns: 1fr;
+        width: var(--wrap);
         gap: 36px;
       }
 
@@ -2604,15 +2807,40 @@
         padding: 60px 0;
       }
 
+      /* 手機：標題不固定，圖卡改為上圖下標籤 */
+      .sk-hd {
+        position: relative;
+        padding: 0;
+        margin-bottom: 36px;
+      }
+
       .bf {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 28px 12px;
+        width: var(--wrap);
+        margin: 0 auto;
+        padding-top: 0;
+      }
+
+      .bf li,
+      .bf li:nth-child(n) {
+        width: auto;
+        margin-left: 0;
+        padding: 0;
+      }
+
+      .bf li + li {
+        margin-top: 20px;
+      }
+
+      .bf .tag,
+      .bf li:nth-child(even) .tag {
+        position: static;
+        gap: 4px;
+        padding: 8px 10px 10px;
       }
 
       .bf h5 {
-        flex-direction: column;
-        gap: 0;
-        margin-top: 8px;
+        gap: 8px;
+        padding: 0 10px 2px;
       }
 
       .bf h5 b {
@@ -2689,6 +2917,12 @@
         width: var(--wrap);
         margin: 36px auto 0;
         padding: 16px 32px 20px;
+        background: rgba(221, 242, 242, 0.3);
+        border: 2px solid #fff;
+      }
+
+      .vc span:first-child {
+        font-weight: 400;
       }
 
       #sw6 {
@@ -2720,15 +2954,27 @@
         padding: 60px 0;
       }
 
+      #section-question-s7 .sec-hd {
+        width: calc(100% - var(--gut) * 2);
+      }
+
+      .faq {
+        width: var(--wrap);
+      }
+
       .fi button {
         padding: 14px 16px;
         font-size: 16px;
+        letter-spacing: 0.1em;
       }
 
       .fi .a {
         font-size: 14px;
         padding-left: 16px;
         padding-right: 16px;
+        line-height: 1.7;
+        letter-spacing: 0.1em;
+        color: #3e4a52;
       }
 
       .fi.on .a {
@@ -2780,11 +3026,11 @@
   <header class="fixed top-0 left-0 w-full z-[100] bg-transparent transition-all duration-300">
     <div id="web-header" class="absolute w-full mx-auto flex flex-row items-center justify-between ps-10 pe-20  py-6 gap-x-0">
       <div id="web-logo" class="block">
-        <a href="https://new.nissan.com.tw/nissan" class="w-[96px] block transition-transform duration-300 hover:scale-105" aria-label="NISSAN LOGO">
+        <a href="https://new.nissan.com.tw/nissan" class="w-[120px] block transition-transform duration-300 hover:scale-105" aria-label="NISSAN LOGO">
           <span class="svg-mask svg-mask--logo" role="img" aria-label="NISSAN LOGO"></span>
         </a>
       </div>
-      <nav id="web-menu" class="flex items-center gap-x-12 md:order-2">
+      <nav id="web-menu" class="flex items-center gap-x-5 md:order-2">
         <a href="#section-epower-s3" class="menu-link">100% 純電驅動</a>
         <a href="#section-tvc-s2" class="menu-link">6大電驅科技</a>
         <a href="#section-car-s6" class="menu-link">搭載車型</a>
@@ -2901,34 +3147,44 @@
   </section>
 
   <section id="section-benefit">
+    <div class="sk-hd">
     <div class="sec-hd">
       <span class="no">02</span>
       <div class="tx">
         <i class="ln"></i>
         <h2 class="en">BENEFIT</h2>
-        <p class="zh">頂級純電駕馭體驗</p>
+        <p class="zh"><span class="ep-logo"><img src="./assets/img/s3/epower-logo.svg" alt="e-POWER" /></span>頂級純電駕馭體驗</p>
       </div>
+    </div>
     </div>
     <ul class="bf">
       <li>
         <div class="ph"><img src="./assets/img/benefit/performance.jpg" alt="QASHQAI 行駛於城市" loading="lazy" /></div>
-        <h5><b>強</b><em>PERFORMANCE</em></h5>
-        <p>100% 馬達驅動、線性扭力</p>
+        <div class="tag">
+          <h5><b>強</b><em>PERFORMANCE</em></h5>
+          <p>100% 馬達驅動、線性扭力</p>
+        </div>
       </li>
       <li>
         <div class="ph"><img src="./assets/img/benefit/efficiency.jpg" alt="5合1電驅模組" loading="lazy" /></div>
-        <h5><b>省</b><em>EFFICIENCY</em></h5>
-        <p>5合1電驅，最高熱效率 42%</p>
+        <div class="tag">
+          <h5><b>省</b><em>EFFICIENCY</em></h5>
+          <p>5合1電驅，最高熱效率 42%</p>
+        </div>
       </li>
       <li>
         <div class="ph"><img src="./assets/img/benefit/quietness.jpg" alt="靜謐車室" loading="lazy" /></div>
-        <h5><b>靜</b><em>QUIETNESS</em></h5>
-        <p>聲源抑制與聲音調校</p>
+        <div class="tag">
+          <h5><b>靜</b><em>QUIETNESS</em></h5>
+          <p>聲源抑制與聲音調校</p>
+        </div>
       </li>
       <li>
         <div class="ph"><img src="./assets/img/benefit/handling.jpg" alt="高剛性底盤" loading="lazy" /></div>
-        <h5><b>控</b><em>HANDLING</em></h5>
-        <p>高剛性底盤，轉向輕巧穩定</p>
+        <div class="tag">
+          <h5><b>控</b><em>HANDLING</em></h5>
+          <p>高剛性底盤，轉向輕巧穩定</p>
+        </div>
       </li>
     </ul>
   </section>
@@ -3108,6 +3364,7 @@
   </section>
 
   <section id="section-car-s6">
+    <div class="sk-hd">
     <div class="sec-hd">
       <span class="no">04</span>
       <div class="tx">
@@ -3115,6 +3372,7 @@
         <h2 class="en">LINEUP</h2>
         <p class="zh"><span class="ep-logo"><img src="./assets/img/s3/epower-logo.svg" alt="e-POWER" /></span>搭載車型</p>
       </div>
+    </div>
     </div>
     <div class="lu" id="lu">
       <div class="lu-cars">
@@ -3182,6 +3440,7 @@
               </div>
             </div>
             <button type="button" class="s6a r" id="s6n" aria-label="下一個"><svg viewBox="0 0 15 30" aria-hidden="true"><path d="M1 1l12.5 14L1 29" /></svg></button>
+            <div class="lu-btn lu-btn-vd"></div>
           </div>
         </div>
       </div>
@@ -3361,12 +3620,38 @@
       const mobileHeader = document.getElementById("mobile-header");
       const ePowerSection = document.getElementById("section-epower-s3");
 
+      const stickyHeads = ["section-benefit", "section-car-s6"]
+        .map((id) => document.getElementById(id))
+        .filter(Boolean)
+        .map((section) => ({ section, head: section.querySelector(".sk-hd") }))
+        .filter((item) => item.head);
+      let lastScrollY = window.scrollY;
+      let scrollingUp = false;
+
       const isMobilePortrait = () =>
         window.innerWidth <= 1199;
       const handleScrollToggles = () => {
         if (!ePowerSection) return;
         const rect = ePowerSection.getBoundingClientRect();
         const isPassed = rect.top <= window.innerHeight * 0.8;
+
+        // 捲動方向：往上滑一點才顯示小選單，再往下滑就隱藏
+        const y = window.scrollY;
+        if (Math.abs(y - lastScrollY) > 6) {
+          scrollingUp = y < lastScrollY;
+          lastScrollY = y;
+        }
+
+        // 02、04 區塊：標題固定並縮小，期間不顯示 header
+        let inSticky = false;
+        stickyHeads.forEach(({ section, head }) => {
+          const b = section.getBoundingClientRect();
+          if (b.top <= 0 && b.bottom > 0) inSticky = true;
+          const stuck = window.innerWidth >= 768 &&
+            head.getBoundingClientRect().top <= 1 &&
+            b.bottom > head.offsetHeight + 20;
+          head.classList.toggle("is-stuck", stuck);
+        });
 
         if (webHeader) {
           webHeader.style.transform = isPassed
@@ -3375,16 +3660,13 @@
           webHeader.style.opacity = isPassed ? "0" : "1";
           webHeader.style.pointerEvents = isPassed ? "none" : "auto";
         }
-        if (mobileHeader && !isMobilePortrait()) {
-          mobileHeader.style.transform = isPassed
-            ? "translateY(0)"
-            : "translateY(-100%)";
-          mobileHeader.style.opacity = isPassed ? "1" : "0";
-          mobileHeader.style.pointerEvents = isPassed ? "auto" : "none";
-        } else if (mobileHeader) {
-          mobileHeader.style.transform = "translateY(0)";
-          mobileHeader.style.opacity = "1";
-          mobileHeader.style.pointerEvents = "auto";
+        if (mobileHeader) {
+          let show = true;
+          if (!isMobilePortrait()) show = isPassed && scrollingUp && !inSticky;
+          else if (window.innerWidth >= 768) show = !inSticky;
+          mobileHeader.style.transform = show ? "translateY(0)" : "translateY(-100%)";
+          mobileHeader.style.opacity = show ? "1" : "0";
+          mobileHeader.style.pointerEvents = show ? "auto" : "none";
         }
 
         if (mobileHeader) {
@@ -3552,17 +3834,17 @@
         });
       })();
 
-      // S6 搭載車型：點車款切換影片；規格與車款完整顯示後再往下捲，04 標題固定，車款區塊上移蓋住規格，影片區塊出現
+      // S6 搭載車型：點車款切換影片；規格與車款完整顯示後再往下捲，04 標題固定（同 02），車款區塊上移蓋住規格，影片區塊出現
       (function () {
         var lu = document.getElementById("lu");
         if (!lu) return;
         var sec = document.getElementById("section-car-s6");
-        var head = sec.querySelector(".sec-hd");
         var cars = Array.prototype.slice.call(lu.querySelectorAll(".lu-car"));
         var bodies = Array.prototype.slice.call(lu.querySelectorAll(".lu-body"));
         var specs = Array.prototype.slice.call(lu.querySelectorAll(".lu-spec > div"));
         var vd = lu.querySelector(".lu-vd");
         var btnRow = lu.querySelector(".lu-btn");
+        var vdBtn = lu.querySelector(".lu-btn-vd");
         var sw6el = document.getElementById("sw6");
         var prev = document.getElementById("s6p"), next = document.getElementById("s6n");
 
@@ -3602,12 +3884,16 @@
         });
         function updNav() {
           if (!sw) return;
-          var few = sw.slides.length < 3;
+          // 影片數少於一屏可顯示的數量時隱藏箭頭（桌機 3 支、平板 2 支）
+          var first = sw.slides[0];
+          var per = first ? Math.round((sw.width + gap6()) / (first.offsetWidth + gap6())) : 1;
+          var few = sw.slides.length < per;
           prev.classList.toggle("is-off", few);
           next.classList.toggle("is-off", few);
           prev.disabled = sw.isLocked || sw.isBeginning;
           next.disabled = sw.isLocked || sw.isEnd;
         }
+        if (vdBtn) vdBtn.innerHTML = (lu.querySelector(".lu-car.on .lu-btn") || btnRow).innerHTML;
         prev.onclick = function () { sw.slidePrev(); };
         next.onclick = function () { sw.slideNext(); };
         updNav();
@@ -3631,6 +3917,7 @@
             var on = btn.getAttribute("data-car") === key;
             car.classList.toggle("on", on);
             btn.setAttribute("aria-pressed", on ? "true" : "false");
+            if (on && vdBtn) vdBtn.innerHTML = car.querySelector(".lu-btn").innerHTML;
           });
           sw.removeAllSlides();
           sw.appendSlide(videos[key].map(slideHTML));
@@ -3648,9 +3935,8 @@
         });
 
         // 捲動固定：以位移模擬固定，區塊多出 pin 段的捲動距離
-        var desk = window.matchMedia("(min-width: 768px)");
+        var desk = window.matchMedia("(min-width: 1200px)");
         var still = window.matchMedia("(prefers-reduced-motion: reduce)");
-        var siteHeader = document.getElementById("mobile-header");
         var basePad = 0, specH = 0, hold = 0, dist = 0, start = 0, active = false, frame = null;
         function pageY(el) {
           var y = 0;
@@ -3659,7 +3945,6 @@
         }
         function apply(pin, p) {
           var t = pin ? "translate3d(0," + pin + "px,0)" : "";
-          head.style.transform = t;
           lu.style.transform = t;
           var lift = p ? "translate3d(0," + (-specH * p) + "px,0)" : "";
           bodies.forEach(function (b) { b.style.transform = lift; });
@@ -3684,10 +3969,9 @@
           // 固定後先停一小段再開始上蓋，讓按鈕列完整停留在畫面上
           hold = Math.round(Math.min(160, vh * 0.15));
           dist = hold + Math.round(specH * 1.6);
-          // 開始固定：04 標題接近頂端（頁首下方 24px），且按鈕列完整進入視窗（底部留 40px）
+          // 開始固定：04 標題已固定在頂端，且按鈕列完整進入視窗（底部留 40px）
           var btnStart = pageY(btnRow) + btnRow.offsetHeight - vh + 40;
-          var headH = siteHeader ? siteHeader.offsetHeight : 0;
-          var titleStart = pageY(head) - headH - 24;
+          var titleStart = pageY(sec) + (parseFloat(getComputedStyle(sec).paddingTop) || 0);
           start = Math.max(btnStart, titleStart);
           sec.style.paddingBottom = basePad + dist - specH + "px";
         }
