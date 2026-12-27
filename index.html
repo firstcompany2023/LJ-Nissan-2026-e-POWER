@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css" />
   <script src="./assets/js/tailwindcss.js"></script>
   <script src="./assets/js/swiper-bundle.min.js"></script>
-  <!-- <version>20261227000000001</version> -->
+  <!-- <version>20261227000000002</version> -->
 
   <!-- Google Tag Manager -->
   <script>
@@ -1303,7 +1303,7 @@
     }
 
     .pt-card.on.in li.ok::before {
-      animation: tick-pop 2.6s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--rv-d, 0s) + 0.8s) both;
+      animation: tick-pop 2.2s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--rv-d, 0s) + 0.8s) both;
     }
 
     .pt-card.on.in li.ok + li.ok::before {
@@ -1319,7 +1319,7 @@
       0%, 100% {
         transform: scale(1);
       }
-      15%, 78% {
+      15%, 70% {
         transform: scale(1.8);
       }
     }
@@ -1395,6 +1395,7 @@
 
     .bf .ph {
       overflow: hidden;
+      transform: translate3d(0, calc(var(--py, 0px) * -1), 0);
     }
 
     .bf img {
@@ -1422,6 +1423,7 @@
       border: 1px solid #fff;
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
+      transform: translate3d(0, var(--py, 0px), 0);
     }
 
     .bf li:nth-child(even) .tag {
@@ -1499,7 +1501,7 @@
       position: absolute;
       z-index: 0;
       left: 50%;
-      bottom: calc(-46 * var(--u));
+      bottom: var(--stg-b, calc(-46 * var(--u)));
       width: calc(729 * var(--u));
       height: calc(201 * var(--u));
       background: url(./assets/img/lineup/stage.png) center / 100% 100% no-repeat;
@@ -1639,6 +1641,11 @@
       max-width: none;
       margin: calc(-14 * var(--u)) 0;
       pointer-events: none;
+      transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    .lu-pick:hover .lu-img {
+      transform: scale(1.04);
     }
 
     .lu-car:nth-child(2) .lu-img {
@@ -2177,13 +2184,13 @@
 
       #ep-progress {
         position: sticky;
-        top: var(--ep-stick, 0px);
+        top: auto;
         right: auto;
-        bottom: auto;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
         width: 285px;
         height: 54px;
-        margin: 6px 0 -60px calc(50% - 138.5px);
-        transition: top 0.4s ease, opacity 0.4s ease;
+        margin: -24px 0 6px calc(50% - 138.5px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
       }
 
       #ep-progress:not(.show) {
@@ -2191,15 +2198,21 @@
         opacity: 1;
       }
 
+      #ep-progress.pre {
+        opacity: 0;
+        transform: translateY(20px);
+        pointer-events: none;
+      }
+
       #ep-progress::before {
         content: "";
         position: absolute;
         z-index: -1;
-        top: calc(-6px - var(--ep-stick, 0px));
-        bottom: -20px;
+        top: -20px;
+        bottom: calc(-10px - env(safe-area-inset-bottom, 0px));
         left: 50%;
         width: 100vw;
-        background: linear-gradient(180deg, rgba(236, 248, 250, 0.97) 0%, rgba(236, 248, 250, 0.97) 72%, rgba(236, 248, 250, 0) 100%);
+        background: linear-gradient(0deg, rgba(236, 248, 250, 0.97) 0%, rgba(236, 248, 250, 0.97) 72%, rgba(236, 248, 250, 0) 100%);
         opacity: 0;
         transform: translateX(-50%);
         transition: opacity 0.4s ease;
@@ -2400,7 +2413,6 @@
       }
 
       .sk-hd {
-        top: 54px;
         margin-bottom: calc(10 * var(--u));
       }
 
@@ -2453,7 +2465,7 @@
       }
 
       .lu-body::before {
-        bottom: calc(-46 * var(--u));
+        bottom: var(--stg-b, calc(-46 * var(--u)));
         width: calc(375 * var(--u));
         height: calc(200 * var(--u));
       }
@@ -2546,13 +2558,13 @@
 
       #ep-progress {
         position: sticky;
-        top: var(--ep-stick, 0px);
+        top: auto;
         right: auto;
-        bottom: auto;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
         width: 285px;
         height: 54px;
-        margin: 6px 0 -60px calc(50% - 138.5px);
-        transition: top 0.4s ease, opacity 0.4s ease;
+        margin: -24px 0 6px calc(50% - 138.5px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
       }
 
       #ep-progress:not(.show) {
@@ -2560,15 +2572,21 @@
         opacity: 1;
       }
 
+      #ep-progress.pre {
+        opacity: 0;
+        transform: translateY(20px);
+        pointer-events: none;
+      }
+
       #ep-progress::before {
         content: "";
         position: absolute;
         z-index: -1;
-        top: calc(-6px - var(--ep-stick, 0px));
-        bottom: -20px;
+        top: -20px;
+        bottom: calc(-10px - env(safe-area-inset-bottom, 0px));
         left: 50%;
         width: 100vw;
-        background: linear-gradient(180deg, rgba(236, 248, 250, 0.97) 0%, rgba(236, 248, 250, 0.97) 72%, rgba(236, 248, 250, 0) 100%);
+        background: linear-gradient(0deg, rgba(236, 248, 250, 0.97) 0%, rgba(236, 248, 250, 0.97) 72%, rgba(236, 248, 250, 0) 100%);
         opacity: 0;
         transform: translateX(-50%);
         transition: opacity 0.4s ease;
@@ -2975,6 +2993,17 @@
         margin-bottom: 41px;
       }
 
+      #section-benefit .sk-hd {
+        position: sticky;
+        padding: 20px 0;
+        margin: -20px 0 21px;
+      }
+
+      #section-benefit .sk-hd::before {
+        inset: 0 0 -16px;
+        background: linear-gradient(180deg, rgba(236, 248, 250, 0.97) 0%, rgba(236, 248, 250, 0.97) 72%, rgba(236, 248, 250, 0) 100%);
+      }
+
       .bf {
         width: 323px;
         margin: 0 auto;
@@ -3052,8 +3081,8 @@
 
       .lu-body::before,
       .lu-car.on .lu-body::before {
-        top: -4px;
-        bottom: auto;
+        top: auto;
+        bottom: var(--stg-b, -12px);
         width: 393px;
         height: 205px;
         opacity: 1;
@@ -3270,18 +3299,6 @@
       <div class="s1-dots"></div>
     </div>
   </section>
-
-  <!-- 區塊導覽：桌機固定在右側由上往下；平板、手機在主視覺下方橫排，捲動時固定在頂端。href 對應各區塊的 id -->
-  <nav id="ep-progress" aria-label="頁面區塊導覽" hidden>
-    <span class="ep-track" aria-hidden="true"></span>
-    <span class="ep-fill" aria-hidden="true"></span>
-    <a href="#section-banner-s1" class="top" aria-label="回到頂端"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.1 2.3L14.9 8 1.1 13.7 4.5 8z" /></svg></a>
-    <a href="#section-epower-s3" aria-label="01 動力差異">01</a>
-    <a href="#section-benefit" aria-label="02 駕馭體驗">02</a>
-    <a href="#section-tvc-s2" aria-label="03 六大電驅科技">03</a>
-    <a href="#section-car-s6" aria-label="04 搭載車型">04</a>
-    <a href="#section-question-s7" aria-label="05 常見問題">05</a>
-  </nav>
 
   <section id="section-epower-s3">
     <div class="band">
@@ -3702,6 +3719,18 @@
     </div>
   </section>
 
+  <!-- 區塊導覽：桌機固定在右側由上往下；平板、手機橫排固定在畫面底部，捲到頁尾時停在 footer 上方。href 對應各區塊的 id -->
+  <nav id="ep-progress" aria-label="頁面區塊導覽" hidden>
+    <span class="ep-track" aria-hidden="true"></span>
+    <span class="ep-fill" aria-hidden="true"></span>
+    <a href="#section-banner-s1" class="top" aria-label="回到頂端"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.1 2.3L14.9 8 1.1 13.7 4.5 8z" /></svg></a>
+    <a href="#section-epower-s3" aria-label="01 動力差異">01</a>
+    <a href="#section-benefit" aria-label="02 駕馭體驗">02</a>
+    <a href="#section-tvc-s2" aria-label="03 六大電驅科技">03</a>
+    <a href="#section-car-s6" aria-label="04 搭載車型">04</a>
+    <a href="#section-question-s7" aria-label="05 常見問題">05</a>
+  </nav>
+
   <footer class="ft flex justify-center items-center">© Nissan Taiwan.</footer>
 
   <div class="side-btn" id="side-btn">
@@ -3822,8 +3851,9 @@
         let inSticky = false;
         stickyHeads.forEach(({ section, head }) => {
           const b = section.getBoundingClientRect();
-          if (b.top <= 0 && b.bottom > 0) inSticky = true;
-          const stuck = window.innerWidth >= 768 &&
+          const sticky = getComputedStyle(head).position === "sticky";
+          if (sticky && b.top <= 0 && b.bottom > 0) inSticky = true;
+          const stuck = sticky &&
             head.getBoundingClientRect().top <= (parseFloat(getComputedStyle(head).top) || 0) + 1 &&
             b.bottom > head.offsetHeight + 20;
           head.classList.toggle("is-stuck", stuck);
@@ -3841,7 +3871,7 @@
           if (!isMobilePortrait()) show = isPassed && scrollingUp && !inSticky;
           else {
             const past = banner ? banner.getBoundingClientRect().bottom < mobileHeader.offsetHeight : false;
-            show = (!past || scrollingUp) && !(window.innerWidth >= 768 && inSticky);
+            show = (!past || scrollingUp) && !inSticky;
             document.documentElement.style.setProperty("--ep-stick", show ? mobileHeader.offsetHeight + "px" : "0px");
           }
           mobileHeader.style.transform = show ? "translateY(0)" : "translateY(-100%)";
@@ -4190,10 +4220,33 @@
           for (; el; el = el.offsetParent) y += el.offsetTop;
           return y;
         }
+        function snap(v) {
+          var r = window.devicePixelRatio || 1;
+          return Math.round(v * r) / r;
+        }
+        function align() {
+          var r = window.devicePixelRatio || 1;
+          var vdBand = vd.querySelector(".s6w");
+          var bands = cars.map(function (car) {
+            return mob.matches ? car.querySelector(".lu-vm") : vdBand;
+          });
+          bands.forEach(function (band) { if (band) band.style.marginTop = ""; });
+          bands.forEach(function (band, i) {
+            if (!band || !band.offsetParent || bands.indexOf(band) !== i) return;
+            var y = band.getBoundingClientRect().top + window.scrollY;
+            var d = Math.ceil(y * r - 0.01) / r - y;
+            if (d > 0.001) band.style.marginTop = (parseFloat(getComputedStyle(band).marginTop) || 0) + d + "px";
+          });
+          bodies.forEach(function (body, i) {
+            var band = bands[i];
+            if (!band || !band.offsetParent) return body.style.removeProperty("--stg-b");
+            body.style.setProperty("--stg-b", body.getBoundingClientRect().bottom - band.getBoundingClientRect().top + "px");
+          });
+        }
         function apply(pin, p) {
-          var t = pin ? "translate3d(0," + pin + "px,0)" : "";
+          var t = pin ? "translate3d(0," + snap(pin) + "px,0)" : "";
           lu.style.transform = t;
-          var lift = p ? "translate3d(0," + (-specH * p) + "px,0)" : "";
+          var lift = p ? "translate3d(0," + snap(-specH * p) + "px,0)" : "";
           bodies.forEach(function (b) { b.style.transform = lift; });
           vd.style.transform = lift;
           vd.style.opacity = active ? String(Math.min(1, p * 1.4)) : "";
@@ -4205,6 +4258,7 @@
         function measure() {
           sec.style.paddingBottom = "";
           apply(0, 0);
+          align();
           active = desk.matches && !still.matches;
           if (!active) {
             vd.style.opacity = "";
@@ -4243,7 +4297,46 @@
         window.addEventListener("resize", debounce(reset, 150));
         if ("ResizeObserver" in window) new ResizeObserver(debounce(reset, 150)).observe(lu.querySelector(".lu-cars"));
         window.addEventListener("load", reset);
+        lu.addEventListener("animationend", function (e) {
+          if (e.target.classList.contains("lu-car")) reset();
+        });
         reset();
+      })();
+
+      (function () {
+        var lis = Array.prototype.slice.call(document.querySelectorAll(".bf li"));
+        if (!lis.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var cur = lis.map(function () { return 0; });
+        var frame = null;
+        function amp() {
+          return window.innerWidth >= 1200 ? 40 : window.innerWidth >= 768 ? 32 : 0;
+        }
+        function tick() {
+          frame = null;
+          var vh = window.innerHeight, a = amp(), moving = false;
+          lis.forEach(function (li, i) {
+            if (!a) {
+              cur[i] = 0;
+              li.style.removeProperty("--py");
+              return;
+            }
+            var r = li.getBoundingClientRect();
+            if (r.bottom < -vh || r.top > vh * 2) return;
+            var p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
+            var target = p * a;
+            cur[i] += (target - cur[i]) * 0.12;
+            if (Math.abs(target - cur[i]) > 0.05) moving = true;
+            else cur[i] = target;
+            li.style.setProperty("--py", cur[i].toFixed(2) + "px");
+          });
+          if (moving) frame = requestAnimationFrame(tick);
+        }
+        function queue() {
+          if (!frame) frame = requestAnimationFrame(tick);
+        }
+        window.addEventListener("scroll", queue, { passive: true });
+        window.addEventListener("resize", queue);
+        tick();
       })();
 
       (function () {
@@ -4323,6 +4416,7 @@
       const header = document.getElementById('mobile-header');
       const fill = rail.querySelector('.ep-fill');
       const sideBtn = document.getElementById('side-btn');
+      const footer = document.querySelector('footer.ft');
       const items = Array.from(rail.querySelectorAll('a[href^="#"]'), link => ({
         link,
         section: document.getElementById(link.hash.slice(1))
@@ -4349,6 +4443,7 @@
       let needsMeasure = true;
       let horizontal = false;
       let stuck = false;
+      let pre = false;
 
       function pageTop(element) {
         let y = 0;
@@ -4364,7 +4459,7 @@
 
         const railBox = rail.getBoundingClientRect();
         horizontal = railBox.width > railBox.height;
-        const offset = horizontal ? rail.offsetHeight + 6 : (header ? header.offsetHeight : 0);
+        const offset = horizontal ? 0 : (header ? header.offsetHeight : 0);
         const headerSize = offset + 'px';
         const style = document.documentElement.style;
         if (style.getPropertyValue('--ep-header-height') !== headerSize) {
@@ -4428,8 +4523,12 @@
           : 0;
         fill.style.setProperty('--ep-ratio', (index + fraction) / last);
 
-        const stickTop = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ep-stick')) || 0;
-        const isStuck = horizontal && items[0].section.getBoundingClientRect().bottom + 6 < stickTop - 0.5;
+        const isPre = horizontal && items[0].section.getBoundingClientRect().bottom + 60 > window.innerHeight;
+        if (isPre !== pre) {
+          rail.classList.toggle('pre', isPre);
+          pre = isPre;
+        }
+        const isStuck = horizontal && !isPre && !!footer && footer.getBoundingClientRect().top - rail.getBoundingClientRect().bottom > 7;
         if (isStuck !== stuck) {
           rail.classList.toggle('stuck', isStuck);
           stuck = isStuck;
