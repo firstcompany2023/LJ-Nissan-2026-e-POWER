@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css" />
   <script src="./assets/js/tailwindcss.js"></script>
   <script src="./assets/js/swiper-bundle.min.js"></script>
-  <!-- <version>20261227000000007</version> -->
+  <!-- <version>20261228000000001</version> -->
 
   <!-- Google Tag Manager -->
   <script>
@@ -255,6 +255,8 @@
       line-height: 1;
       letter-spacing: 0;
       color: #00a0df;
+      position: relative;
+      top: -4px;
     }
 
     .sec-hd .tx {
@@ -2406,8 +2408,84 @@
         letter-spacing: 0.05em;
       }
 
+      .pt-wrap {
+        position: relative;
+      }
+
       .pt-cards {
-        width: calc(936 * var(--u));
+        display: flex;
+        box-sizing: border-box;
+        width: 100%;
+        gap: calc(30 * var(--u));
+        padding: 2px calc(50% - 210 * var(--u)) 4px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        overscroll-behavior-x: contain;
+      }
+
+      .pt-cards::-webkit-scrollbar {
+        display: none;
+      }
+
+      .pt-card {
+        flex: none;
+        display: block;
+        width: calc(420 * var(--u));
+        grid-row: auto;
+        scroll-snap-align: center;
+      }
+
+      .pt-card > * {
+        opacity: 0.5;
+        transition: opacity 0.3s ease;
+      }
+
+      .pt-card.cur > * {
+        opacity: 1;
+      }
+
+      .pt-card ul {
+        display: block;
+      }
+
+      .pt-a {
+        position: absolute;
+        top: calc(117 * var(--u));
+        z-index: 3;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        background: none;
+        border: 0;
+        color: #29323d;
+        cursor: pointer;
+        transform: translate(-50%, -50%);
+        transition: opacity 0.3s;
+      }
+
+      .pt-a.l {
+        left: calc(40 * var(--u));
+      }
+
+      .pt-a.r {
+        left: calc(100% - 40 * var(--u));
+      }
+
+      .pt-a svg {
+        width: 12px;
+        height: 24px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 3;
+        overflow: visible;
+      }
+
+      .pt-a:disabled {
+        opacity: 0.25;
+        pointer-events: none;
       }
 
       .pt-card li {
