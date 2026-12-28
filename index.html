@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css" />
   <script src="./assets/js/tailwindcss.js"></script>
   <script src="./assets/js/swiper-bundle.min.js"></script>
-  <!-- <version>20261227000000004</version> -->
+  <!-- <version>20261227000000005</version> -->
 
   <!-- Google Tag Manager -->
   <script>
@@ -1303,7 +1303,7 @@
     }
 
     .pt-card.on.in li.ok::before {
-      animation: tick-pop 2.2s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--rv-d, 0s) + 0.8s) both;
+      animation: tick-pop 1.5s ease-in-out calc(var(--rv-d, 0s) + 0.8s) infinite;
     }
 
     .pt-card.on.in li.ok + li.ok::before {
@@ -1316,11 +1316,16 @@
     }
 
     @keyframes tick-pop {
-      0%, 100% {
+      0% {
         transform: scale(1);
       }
-      15%, 70% {
-        transform: scale(1.8);
+      33.33% {
+        transform: scale(1.6);
+        background-color: #51ceff;
+      }
+      66.67%,
+      100% {
+        transform: scale(1);
       }
     }
 
@@ -1683,8 +1688,8 @@
     }
 
     .lu-btn img {
-      width: 12px;
-      height: 12px;
+      width: 16px;
+      height: 16px;
       filter: brightness(0) opacity(0.85);
     }
 
@@ -2211,7 +2216,7 @@
         top: -20px;
         bottom: calc(-10px - env(safe-area-inset-bottom, 0px));
         left: 50%;
-        width: 100vw;
+        width: 110vw;
         background: linear-gradient(0deg, rgba(236, 248, 250, 0.97) 0%, rgba(236, 248, 250, 0.97) 72%, rgba(236, 248, 250, 0) 100%);
         opacity: 0;
         transform: translateX(-50%);
@@ -2466,7 +2471,7 @@
 
       .lu-body::before {
         bottom: var(--stg-b, calc(-46 * var(--u)));
-        width: calc(375 * var(--u));
+        width: calc(375 * var(--u) + 50px);
         height: calc(200 * var(--u));
       }
 
@@ -2585,7 +2590,7 @@
         top: -20px;
         bottom: calc(-10px - env(safe-area-inset-bottom, 0px));
         left: 50%;
-        width: 100vw;
+        width: 110vw;
         background: linear-gradient(0deg, rgba(236, 248, 250, 0.97) 0%, rgba(236, 248, 250, 0.97) 72%, rgba(236, 248, 250, 0) 100%);
         opacity: 0;
         transform: translateX(-50%);
