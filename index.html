@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css" />
   <script src="./assets/js/tailwindcss.js"></script>
   <script src="./assets/js/swiper-bundle.min.js"></script>
-  <!-- <version>20261228000000001</version> -->
+  <!-- <version>20261229000000001</version> -->
 
   <!-- Google Tag Manager -->
   <script>
@@ -219,6 +219,7 @@
       font-weight: 400;
       font-style: normal;
       font-display: swap;
+      unicode-range: U+0000-5142, U+5144-10FFFF;
     }
 
     @font-face {
@@ -227,6 +228,7 @@
       font-weight: 700;
       font-style: normal;
       font-display: swap;
+      unicode-range: U+0000-5142, U+5144-10FFFF;
     }
 
     :root {
@@ -1488,7 +1490,7 @@
     }
 
     .lu-car.on .lu-body::before {
-      opacity: 1;
+      opacity: var(--stg-o, 1);
     }
 
     .lu-pick {
@@ -1684,6 +1686,8 @@
 
 
     #sw6 {
+      width: calc(100% * var(--vdk, 1));
+      margin: 0 auto;
       column-gap: calc(20 * var(--u));
     }
 
@@ -2560,7 +2564,7 @@
       }
 
       #section-question-s7 {
-        padding: calc(100 * var(--u)) 0;
+        padding: calc(145 * var(--u)) 0;
       }
 
       #section-question-s7 .sec-hd {
@@ -3485,7 +3489,7 @@
               <b class="tn">e-Pedal</b>
               <span class="tz">電子油門煞車整合控制系統</span>
             </div>
-            <p>踩下踏板即可加速，鬆開踏板則啟動回生減速。輕鬆掌握走停節奏，享受自在順暢的駕馭體驗。</p>
+            <p>踩下踏板即可加速，鬆開踏板則平順減速。輕鬆掌握走停節奏，享受自在順暢的駕馭體驗。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="2">
@@ -3557,7 +3561,7 @@
               <b class="tn">e-Pedal</b>
               <span class="tz">電子油門煞車整合控制系統</span>
             </div>
-            <p>踩下踏板即可加速，鬆開踏板則啟動回生減速。輕鬆掌握走停節奏，享受自在順暢的駕馭體驗。</p>
+            <p>踩下踏板即可加速，鬆開踏板則平順減速。輕鬆掌握走停節奏，享受自在順暢的駕馭體驗。</p>
           </div>
         </div>
         <div class="swiper-slide" data-i="2">
@@ -4265,7 +4269,7 @@
 
         var desk = window.matchMedia("(min-width: 1200px)");
         var still = window.matchMedia("(prefers-reduced-motion: reduce)");
-        var basePad = 0, specH = 0, hold = 0, dist = 0, start = 0, active = false, frame = null;
+        var basePad = 0, specH = 0, lift = 0, hold = 0, dist = 0, start = 0, active = false, frame = null;
         function pageY(el) {
           var y = 0;
           for (; el; el = el.offsetParent) y += el.offsetTop;
@@ -4297,9 +4301,13 @@
         function apply(pin, p) {
           var t = pin ? "translate3d(0," + snap(pin) + "px,0)" : "";
           lu.style.transform = t;
-          var lift = p ? "translate3d(0," + snap(-specH * p) + "px,0)" : "";
-          bodies.forEach(function (b) { b.style.transform = lift; });
-          vd.style.transform = lift;
+          var up = p ? "translate3d(0," + snap(-lift * p) + "px,0)" : "";
+          bodies.forEach(function (b) {
+            b.style.transform = up;
+            if (active) b.style.setProperty("--stg-o", String(Math.min(1, p * 1.4)));
+            else b.style.removeProperty("--stg-o");
+          });
+          vd.style.transform = up;
           vd.style.opacity = active ? String(Math.min(1, p * 1.4)) : "";
           specs.forEach(function (d) {
             d.style.opacity = p ? String(Math.max(0, 1 - p * 1.6)) : "";
@@ -4308,6 +4316,8 @@
         }
         function measure() {
           sec.style.paddingBottom = "";
+          sw6el.style.removeProperty("--vdk");
+          active = false;
           apply(0, 0);
           align();
           active = desk.matches && !still.matches;
@@ -4318,12 +4328,25 @@
           basePad = parseFloat(getComputedStyle(sec).paddingBottom) || 0;
           specH = Math.max.apply(null, specs.map(function (d) { return d.offsetHeight; }));
           var vh = window.innerHeight;
-          hold = Math.round(Math.min(160, vh * 0.15));
-          dist = hold + Math.round(specH * 1.6);
-          var btnStart = pageY(btnRow) + btnRow.offsetHeight - vh + 40;
+          var head = sec.querySelector(".sk-hd");
+          var bandBottom = head ? head.offsetHeight - (parseFloat(getComputedStyle(head, "::before").bottom) || 0) : 0;
           var titleStart = pageY(sec) + (parseFloat(getComputedStyle(sec).paddingTop) || 0);
+          var btnStart = pageY(btnRow) + btnRow.offsetHeight - vh + 40;
           start = Math.max(btnStart, titleStart);
-          sec.style.paddingBottom = basePad + dist - specH + "px";
+          var logo = lu.querySelector(".lu-logo");
+          lift = specH;
+          if (logo) lift = Math.max(0, Math.min(specH, pageY(logo) - start - bandBottom - 16));
+          var band = vd.querySelector(".s6w");
+          var room = vh - (pageY(band) - start - lift) - 24;
+          if (band.offsetHeight > room) {
+            var vids = sw6el.offsetHeight;
+            var k = Math.max(0.8, Math.min(1, 1 - (band.offsetHeight - room) / Math.max(1, vids * 0.8)));
+            sw6el.style.setProperty("--vdk", k.toFixed(3));
+            sw.update();
+          }
+          hold = Math.round(Math.min(160, vh * 0.15));
+          dist = hold + Math.round(lift * 1.6);
+          sec.style.paddingBottom = basePad + dist - lift + "px";
         }
         function draw() {
           frame = null;
@@ -4352,6 +4375,60 @@
           if (e.target.classList.contains("lu-car")) reset();
         });
         reset();
+      })();
+
+      (function () {
+        var header = document.getElementById("mobile-header");
+        var root = document.scrollingElement || document.documentElement;
+        function pageY(el) {
+          var y = 0;
+          for (; el; el = el.offsetParent) y += el.offsetTop;
+          return y;
+        }
+        function gap() {
+          var h = document.querySelector("#section-benefit .sk-hd");
+          return h ? parseFloat(getComputedStyle(h).paddingTop) || 0 : 0;
+        }
+        function target(id) {
+          var sec = document.getElementById(id);
+          var max = root.scrollHeight - window.innerHeight;
+          if (!sec) return null;
+          if (id === "section-banner-s1") return 0;
+          var y;
+          var head = sec.querySelector(".sk-hd");
+          if (head && getComputedStyle(head).position === "sticky") {
+            var hs = getComputedStyle(head);
+            y = pageY(sec) + (parseFloat(getComputedStyle(sec).paddingTop) || 0) + (parseFloat(hs.marginTop) || 0) - (parseFloat(hs.top) || 0);
+          } else if (id === "section-epower-s3") {
+            y = pageY(sec);
+          } else {
+            var hd = sec.querySelector(".sec-hd");
+            y = (hd ? pageY(hd) : pageY(sec)) - gap();
+          }
+          if (y < window.scrollY && header && !head) y -= header.offsetHeight;
+          return Math.max(0, Math.min(max, Math.round(y)));
+        }
+        function go(id) {
+          var y = target(id);
+          if (y === null) return;
+          window.scrollTo({ top: y, behavior: "smooth" });
+          var done = function () {
+            window.removeEventListener("scrollend", done);
+            clearTimeout(timer);
+            var again = target(id);
+            if (again !== null && Math.abs(again - window.scrollY) > 2) window.scrollTo({ top: again, behavior: "smooth" });
+          };
+          var timer = setTimeout(done, 1500);
+          window.addEventListener("scrollend", done);
+        }
+        document.addEventListener("click", function (e) {
+          var a = e.target.closest('a[href^="#section-"]');
+          if (!a) return;
+          var id = a.getAttribute("href").slice(1);
+          if (!document.getElementById(id)) return;
+          e.preventDefault();
+          go(id);
+        });
       })();
 
       (function () {
