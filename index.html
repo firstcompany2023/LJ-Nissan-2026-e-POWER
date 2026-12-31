@@ -4291,7 +4291,7 @@
           pick(btn.getAttribute("data-car"));
         });
 
-        var desk = window.matchMedia("(min-width: 1200px)");
+        var desk = window.matchMedia("(min-width: 768px)");
         var still = window.matchMedia("(prefers-reduced-motion: reduce)");
         var basePad = 0, specH = 0, lift = 0, hold = 0, dist = 0, start = 0, active = false, frame = null;
         function pageY(el) {
@@ -4371,6 +4371,15 @@
           hold = Math.round(Math.min(160, vh * 0.15));
           dist = hold + Math.round(lift * 1.6);
           sec.style.paddingBottom = basePad + dist - lift + "px";
+          var capB = 0;
+          sw6el.querySelectorAll(".vc").forEach(function (c) {
+            var s = c.children, b = pageY(c) + c.offsetHeight;
+            if (s.length > 1) b = Math.max(b, pageY(c) + s[0].offsetHeight + 2 * (parseFloat(getComputedStyle(s[1]).lineHeight) || s[1].offsetHeight));
+            capB = Math.max(capB, b);
+          });
+          stopY = Math.round(start + dist + Math.max(0, capB - lift - start - (vh - 24)));
+          zoneTop = start - vh * 0.5;
+          engineY = Math.round(start);
         }
         function draw() {
           frame = null;
@@ -4385,6 +4394,163 @@
         function queue() {
           if (!frame) frame = requestAnimationFrame(draw);
         }
+        (function () {
+          var tk = document.createElement("i");
+          tk.hidden = true;
+          tk.className = "in on show hidden is-off is-stuck stuck pre over-dark is-phone is-moving cur playing ep-rail-ready scrolled swiper-slide-active swiper-slide-prev swiper-slide-next swiper-slide-visible swiper-slide-fully-visible swiper-button-disabled swiper-button-lock";
+          document.body.appendChild(tk);
+        })();
+        var stopY = 0, engineY = 0, zoneTop = 0, nativeAt = -1e9, settled = null, gliding = false, lockUntil = 0, quietAt = -1e9, peTimer = null;
+        var touchY = null, touchDone = false, touchAt = 0;
+        function current() {
+          var on = lu.querySelector('.lu-pick[aria-pressed="true"]');
+          return on ? on.getAttribute("data-car") : "q";
+        }
+        function gap() {
+          var h = document.querySelector("#section-benefit .sk-hd");
+          return h ? parseFloat(getComputedStyle(h).paddingTop) || 0 : 0;
+        }
+        function exitY() {
+          var faq = document.getElementById("section-question-s7");
+          var hd = faq && faq.querySelector(".sec-hd");
+          var max = (document.scrollingElement || document.documentElement).scrollHeight - window.innerHeight;
+          return Math.min(max, Math.round((hd ? pageY(hd) : pageY(sec) + sec.offsetHeight) - gap()));
+        }
+        function framesOff(off) {
+          clearTimeout(peTimer);
+          sw6el.querySelectorAll("iframe").forEach(function (f) {
+            f.style.pointerEvents = off ? "none" : "";
+          });
+        }
+        window.addEventListener("mousemove", function () {
+          clearTimeout(peTimer);
+          peTimer = setTimeout(function () {
+            if (!gliding) framesOff(false);
+          }, 300);
+        }, { passive: true });
+        function glide(to, dur) {
+          var from = window.scrollY, t0 = null;
+          gliding = true;
+          settled = to;
+          framesOff(true);
+          function step(now) {
+            if (t0 === null) t0 = now;
+            var k = Math.min(1, (now - t0) / dur);
+            var e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+            window.scrollTo({ top: from + (to - from) * e, behavior: "instant" });
+            if (k < 1) return requestAnimationFrame(step);
+            gliding = false;
+            lockUntil = performance.now() + 80;
+          }
+          requestAnimationFrame(step);
+        }
+        function swap(key) {
+          framesOff(true);
+          pick(key);
+          if (playing) setPlaying(true);
+          lockUntil = performance.now() + 450;
+        }
+        function at(y) {
+          return Math.abs(y - stopY) <= 2;
+        }
+        function step(down, y) {
+          var vh = window.innerHeight, ex = exitY();
+          if (down) {
+            if (at(y)) {
+              if (current() === "q") swap("x");
+              else glide(ex, 1000);
+              return true;
+            }
+            if (y >= zoneTop && y < engineY - 2) {
+              if (current() !== "q") pick("q");
+              glide(engineY, 600);
+              return true;
+            }
+            if (y >= engineY - 2 && y < stopY) {
+              if (current() !== "q") pick("q");
+              glide(stopY, 700);
+              return true;
+            }
+          } else {
+            if (at(y) && current() === "x") {
+              swap("q");
+              return true;
+            }
+            if (y > engineY + 2 && y <= stopY + 2) {
+              if (current() !== "q") pick("q");
+              glide(engineY, 700);
+              return true;
+            }
+            if (y > stopY + 2 && y <= ex + vh * 0.25) {
+              if (current() !== "x") pick("x");
+              glide(stopY, y > ex - 2 ? 1000 : 600);
+              return true;
+            }
+          }
+          return false;
+        }
+        function busy(now) {
+          return gliding || now < lockUntil;
+        }
+        function inZone(y) {
+          var vh = window.innerHeight;
+          return y >= zoneTop && y <= exitY() + vh * 0.25;
+        }
+        window.addEventListener("wheel", function (e) {
+          if (!active || e.ctrlKey || !e.deltaY) return;
+          var y = window.scrollY, now = e.timeStamp;
+          var wait = busy(now) || now - quietAt < 120;
+          if (wait) {
+            if (inZone(y)) {
+              e.preventDefault();
+              quietAt = now;
+            }
+            return;
+          }
+          if (step(e.deltaY > 0, y)) {
+            e.preventDefault();
+            quietAt = now;
+          } else nativeAt = now;
+        }, { passive: false });
+        window.addEventListener("scroll", function () {
+          var now = performance.now();
+          if (!active || gliding || settled === null || touchY !== null || busy(now) || now - quietAt < 250 || now - nativeAt < 600 || now - touchAt < 600) return;
+          var y = window.scrollY;
+          if (Math.abs(y - settled) < 3) return;
+          var from = settled;
+          settled = null;
+          if (Math.abs(from - stopY) > 2) return;
+          window.scrollTo({ top: stopY, behavior: "instant" });
+          step(y > from, stopY);
+        }, { passive: true });
+        window.addEventListener("touchstart", function (e) {
+          touchY = active && e.touches.length === 1 ? e.touches[0].clientY : null;
+          touchDone = false;
+          touchAt = e.timeStamp;
+        }, { passive: true });
+        window.addEventListener("touchmove", function (e) {
+          if (touchY === null) return;
+          touchAt = e.timeStamp;
+          var y = window.scrollY, dy = touchY - e.touches[0].clientY;
+          if (!inZone(y)) return;
+          if (touchDone || busy(e.timeStamp)) {
+            if (e.cancelable) e.preventDefault();
+            return;
+          }
+          if (Math.abs(dy) < 24) {
+            if ((at(y) || (dy < 0 && y > stopY && y <= exitY() + 2) || (dy > 0 && y < stopY)) && e.cancelable) e.preventDefault();
+            return;
+          }
+          if (step(dy > 0, y)) {
+            touchDone = true;
+            if (e.cancelable) e.preventDefault();
+          }
+        }, { passive: false });
+        function touchOff() {
+          touchY = null;
+        }
+        window.addEventListener("touchend", touchOff, { passive: true });
+        window.addEventListener("touchcancel", touchOff, { passive: true });
         function reset() {
           measure();
           draw();
