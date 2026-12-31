@@ -1267,6 +1267,7 @@
       background: #718188 center / contain no-repeat;
       -webkit-mask: var(--ic) center / contain no-repeat;
       mask: var(--ic) center / contain no-repeat;
+      transition: background-color 0.3s;
     }
 
     .pt-card li.ok::before {
@@ -1279,6 +1280,10 @@
 
     .pt-card.on li.ok::before {
       background-color: #00a0df;
+    }
+
+    .pt-card li.on-dark::before {
+      background-color: #fff;
     }
 
     .pt-card.on.in li.ok::before {
@@ -3987,6 +3992,28 @@
       handleScrollToggles();
 
       (function () {
+        var card = document.querySelector(".pt-card");
+        if (!card) return;
+        var desk = window.matchMedia("(min-width: 1200px)");
+        var icons = [].slice.call(card.querySelectorAll("li.ok, li.ng"));
+        var raf = 0;
+        function tone() {
+          raf = 0;
+          var h = window.innerHeight;
+          icons.forEach(function (li) {
+            var r = li.getBoundingClientRect(), y = (r.top + r.height / 2) / h;
+            li.classList.toggle("on-dark", desk.matches && y > 0.55);
+          });
+        }
+        function req() {
+          if (!raf) raf = requestAnimationFrame(tone);
+        }
+        window.addEventListener("scroll", req, { passive: true });
+        window.addEventListener("resize", req);
+        tone();
+      })();
+
+      (function () {
         var box = document.querySelector(".pt-cards");
         var prev = document.getElementById("ptp"), next = document.getElementById("ptn");
         if (!box || !prev || !next) return;
@@ -4452,7 +4479,7 @@
         (function () {
           var tk = document.createElement("i");
           tk.hidden = true;
-          tk.className = "in on show hidden is-off is-stuck stuck pre over-dark is-phone is-moving cur playing ep-rail-ready scrolled swiper-slide-active swiper-slide-prev swiper-slide-next swiper-slide-visible swiper-slide-fully-visible swiper-button-disabled swiper-button-lock";
+          tk.className = "in on show hidden is-off is-stuck stuck pre over-dark on-dark is-phone is-moving cur playing ep-rail-ready scrolled swiper-slide-active swiper-slide-prev swiper-slide-next swiper-slide-visible swiper-slide-fully-visible swiper-button-disabled swiper-button-lock";
           document.body.appendChild(tk);
         })();
         var stopY = 0, engineY = 0, zoneTop = 0, nativeAt = -1e9, settled = null, gliding = false, lockUntil = 0, quietAt = -1e9, peTimer = null;
@@ -4658,6 +4685,10 @@
             y = (hd ? pageY(hd) : pageY(sec)) - gap();
           }
           if (y < window.scrollY && header && !head) y -= header.offsetHeight;
+          if (id === "section-tvc-s2" && window.innerWidth >= 1200) {
+            var nav = document.getElementById("nav");
+            if (nav) y = Math.max(y, pageY(nav) + nav.offsetHeight + 16 - window.innerHeight);
+          }
           return Math.max(0, Math.min(max, Math.round(y)));
         }
         function go(id) {
@@ -4772,6 +4803,14 @@
         var observeAll = function () {
           started = true;
           els.forEach(function (el) { io.observe(el); });
+          if (nav && window.matchMedia("(min-width: 1200px)").matches) {
+            var navIo = new IntersectionObserver(function (es) {
+              if (!es[0].isIntersecting) return;
+              navIo.disconnect();
+              if (!nav.classList.contains("in")) show([nav]);
+            }, { threshold: 1 });
+            navIo.observe(nav);
+          }
         };
         if (document.getElementById("loading")) {
           document.addEventListener("intro:done", observeAll, { once: true });
