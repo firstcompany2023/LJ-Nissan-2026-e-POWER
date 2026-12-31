@@ -1691,14 +1691,25 @@
     }
 
 
-    #sw6 {
+    #sw6,
+    #sw6x {
       width: calc(100% * var(--vdk, 1));
       margin: 0 auto;
       column-gap: calc(20 * var(--u));
     }
 
-    #sw6 .swiper-slide {
+    #sw6 .swiper-slide,
+    #sw6x .swiper-slide {
       width: calc((100% - 40 * var(--u)) / 3);
+    }
+
+    #sw6x {
+      position: absolute;
+    }
+
+    .s6-off {
+      opacity: 0;
+      pointer-events: none;
     }
 
     .vc {
@@ -2572,7 +2583,8 @@
         font-weight: 700;
       }
 
-      #sw6 .swiper-slide {
+      #sw6 .swiper-slide,
+      #sw6x .swiper-slide {
         width: calc((100% - 20 * var(--u)) / 2);
       }
 
@@ -4189,7 +4201,8 @@
         function gap6() {
           return parseFloat(getComputedStyle(sw6el).columnGap) || 0;
         }
-        var sw = new Swiper("#sw6", {
+        function mkSwiper(el) {
+          return new Swiper(el, {
           slidesPerView: "auto",
           spaceBetween: gap6(),
           centerInsufficientSlides: true,
@@ -4207,6 +4220,8 @@
             reachEnd: function () { updNav(); },
           },
         });
+        }
+        var swQ = mkSwiper(sw6el), swX = null, sw = swQ, sw6x = null;
         function updNav() {
           if (!sw) return;
           var first = sw.slides[0];
@@ -4228,7 +4243,11 @@
         }
         function setPlaying(v) {
           playing = v;
-          sw6el.querySelectorAll("iframe.yt").forEach(function (f) { command(f, v ? "playVideo" : "pauseVideo"); });
+          [sw6el, sw6x].forEach(function (box) {
+            if (!box) return;
+            var on = v && !box.classList.contains("s6-off");
+            box.querySelectorAll("iframe.yt").forEach(function (f) { command(f, on ? "playVideo" : "pauseVideo"); });
+          });
         }
         function slideHTML(v) {
           var src = "https://www.youtube.com/embed/" + v.id + "?autoplay=1&mute=1&loop=1&playlist=" + v.id + "&playsinline=1&rel=0&enablejsapi=1";
@@ -4243,13 +4262,46 @@
             btn.setAttribute("aria-pressed", on ? "true" : "false");
             if (on && vdBtn) vdBtn.innerHTML = car.querySelector(".lu-btn").innerHTML;
           });
-          sw.removeAllSlides();
-          sw.appendSlide(videos[key].map(slideHTML));
+          preload();
+          if (!sw6x) return updNav();
+          sw6el.classList.toggle("s6-off", key !== "q");
+          sw6x.classList.toggle("s6-off", key === "q");
+          sw = key === "q" ? swQ : swX;
           sw.slideTo(0, 0);
-          sw6el.querySelectorAll("iframe.yt").forEach(function (f) {
-            f.addEventListener("load", function () { if (!playing) command(f, "pauseVideo"); }, { once: true });
-          });
+          setPlaying(playing);
           updNav();
+        }
+        function placeX() {
+          if (!sw6x) return;
+          sw6x.style.left = sw6el.offsetLeft + "px";
+          sw6x.style.top = sw6el.offsetTop + "px";
+          sw6x.style.width = sw6el.offsetWidth + "px";
+          swX.update();
+        }
+        function preload() {
+          if (sw6x || window.matchMedia("(max-width: 767px)").matches) return;
+          sw6x = document.createElement("div");
+          sw6x.className = "swiper s6-off";
+          sw6x.id = "sw6x";
+          sw6x.innerHTML = '<div class="swiper-wrapper">' + videos.x.map(function (v) { return slideHTML(v).replace(' loading="lazy"', ""); }).join("") + "</div>";
+          sw6el.parentNode.insertBefore(sw6x, sw6el.nextSibling);
+          sw6x.querySelectorAll("iframe.yt").forEach(function (f) {
+            f.addEventListener("load", function () { if (!playing || sw6x.classList.contains("s6-off")) command(f, "pauseVideo"); }, { once: true });
+          });
+          swX = mkSwiper(sw6x);
+          placeX();
+          if ("ResizeObserver" in window) new ResizeObserver(placeX).observe(sw6el);
+        }
+        window.addEventListener("load", function () {
+          (window.requestIdleCallback || setTimeout)(preload, { timeout: 3000 });
+        });
+        window.addEventListener("resize", debounce(function () {
+          preload();
+          if (sw6x && current6() !== "q") pick("x");
+        }, 200));
+        function current6() {
+          var on = lu.querySelector('.lu-pick[aria-pressed="true"]');
+          return on ? on.getAttribute("data-car") : "q";
         }
         var mob = window.matchMedia("(max-width: 767px)");
         var vmBuilt = false;
