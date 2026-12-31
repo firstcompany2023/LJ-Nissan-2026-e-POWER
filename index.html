@@ -3947,7 +3947,7 @@
           const stuck = sticky &&
             head.getBoundingClientRect().top <= (parseFloat(getComputedStyle(head).top) || 0) + 1 &&
             b.bottom > head.offsetHeight + 20;
-          head.classList.toggle("is-stuck", stuck);
+          if (!section.__hold) head.classList.toggle("is-stuck", stuck);
         });
 
         if (webHeader) {
@@ -3983,6 +3983,7 @@
         passive: true,
       });
       window.addEventListener("resize", debounce(handleScrollToggles, 100));
+      window.addEventListener("lu:settle", handleScrollToggles);
       handleScrollToggles();
 
       (function () {
@@ -4345,7 +4346,7 @@
 
         var desk = window.matchMedia("(min-width: 768px)");
         var still = window.matchMedia("(prefers-reduced-motion: reduce)");
-        var basePad = 0, specH = 0, lift = 0, hold = 0, dist = 0, start = 0, active = false, frame = null;
+        var specH = 0, lift = 0, hold = 0, dist = 0, start = 0, active = false, frame = null;
         function pageY(el) {
           var y = 0;
           for (; el; el = el.offsetParent) y += el.offsetTop;
@@ -4390,8 +4391,10 @@
             d.style.transform = p ? "scale(" + (1 - 0.04 * p) + ")" : "";
           });
         }
+        var tail = document.createElement("div");
+        tail.setAttribute("aria-hidden", "true");
+        lu.parentNode.appendChild(tail);
         function measure() {
-          sec.style.paddingBottom = "";
           sw6el.style.removeProperty("--vdk");
           active = false;
           apply(0, 0);
@@ -4399,9 +4402,9 @@
           active = desk.matches && !still.matches;
           if (!active) {
             vd.style.opacity = "";
+            tail.style.height = "";
             return;
           }
-          basePad = parseFloat(getComputedStyle(sec).paddingBottom) || 0;
           specH = Math.max.apply(null, specs.map(function (d) { return d.offsetHeight; }));
           var vh = window.innerHeight;
           var head = sec.querySelector(".sk-hd");
@@ -4422,7 +4425,7 @@
           }
           hold = Math.round(Math.min(160, vh * 0.15));
           dist = hold + Math.round(lift * 1.6);
-          sec.style.paddingBottom = basePad + dist - lift + "px";
+          tail.style.height = Math.max(0, dist - lift) + "px";
           var capB = 0;
           sw6el.querySelectorAll(".vc").forEach(function (c) {
             var s = c.children, b = pageY(c) + c.offsetHeight;
@@ -4484,14 +4487,18 @@
           var from = window.scrollY, t0 = null;
           gliding = true;
           settled = to;
+          sec.__hold = true;
           framesOff(true);
           function step(now) {
             if (t0 === null) t0 = now;
             var k = Math.min(1, (now - t0) / dur);
             var e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
             window.scrollTo({ top: from + (to - from) * e, behavior: "instant" });
+            draw();
             if (k < 1) return requestAnimationFrame(step);
             gliding = false;
+            sec.__hold = false;
+            window.dispatchEvent(new Event("lu:settle"));
             lockUntil = performance.now() + 80;
           }
           requestAnimationFrame(step);
@@ -4614,7 +4621,10 @@
         if ("ResizeObserver" in window) new ResizeObserver(debounce(reset, 150)).observe(lu.querySelector(".lu-cars"));
         window.addEventListener("load", reset);
         lu.addEventListener("animationend", function (e) {
-          if (e.target.classList.contains("lu-car")) reset();
+          if (e.target.classList.contains("lu-car")) {
+            align();
+            draw();
+          }
         });
         reset();
       })();
